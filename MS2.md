@@ -218,3 +218,36 @@ _(same structure)_
 
 ### Interview 6 – [Student Name]
 _(same structure)_
+
+
+## 5. Journey Maps
+
+Based on the conducted interviews and the identified situations,
+two journey maps were created following the observational methodologies
+described in O1.  
+These journey maps reflect the real experiences of the interviewed users.
+
+---
+
+### Journey Map 1 – [Context / Problem]
+
+![Journey Map 1](link-to-image)
+
+**Description:**  
+This journey map represents the experience of a user when facing
+[brief description of the situation].  
+It was built using information collected from the interviews and highlights
+key actions, emotions, and pain points.
+
+---
+
+### Journey Map 2 – [Context / Problem]
+
+![Journey Map 2](link-to-image)
+
+**Description:**  
+This journey map represents the experience of a user when facing
+[brief description of the situation].  
+It was built using information collected from the interviews and highlights
+key actions, emotions, and pain points.
+
