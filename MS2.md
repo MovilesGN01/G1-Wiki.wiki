@@ -177,7 +177,7 @@ interview are provided below.
 > The transcript and analysis were translated into English for reporting purposes.
 
 - 🎧 **Full interview audio:** [Interview 1](https://drive.google.com/file/d/1donqPe_rnhSb4pVsXHKhCOM_NsTfeLnG/view?usp=drive_link)
-- 📝 **Complete transcript:** [link or embedded transcript]
+- 📝 **Complete transcript:** [transcript 1](https://drive.google.com/file/d/1epryZZCL9lnabVYbyRqZPPGaGF-3LUCU/view?usp=drive_link)
 
 ---
 
