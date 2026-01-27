@@ -141,3 +141,80 @@ These files have **no length restrictions**.
 - 🎧 **Full interview audio:** [link]
 - 📝 **Complete transcript:** [link or embedded transcript]
 
+
+
+## 4. Situations – What / How / Why
+
+Below, we present four complete situations identified for each interview,
+following the **What / How / Why** methodology described in O1.
+
+---
+
+### Interview 1 – [Student Name]
+
+#### Situation 1
+- **What:**  
+  Describe objectively what the interviewee is doing in the situation.
+- **How:**  
+  Describe how the interviewee behaves, including emotions or difficulties.
+- **Why:**  
+  Interpret why the interviewee behaves in this way, based on assumptions
+  derived from the interview.
+
+#### Situation 2
+- **What:**  
+  ...
+- **How:**  
+  ...
+- **Why:**  
+  ...
+
+#### Situation 3
+- **What:**  
+  ...
+- **How:**  
+  ...
+- **Why:**  
+  ...
+
+#### Situation 4
+- **What:**  
+  ...
+- **How:**  
+  ...
+- **Why:**  
+  ...
+
+---
+
+### Interview 2 – [Student Name]
+
+#### Situation 1
+- **What:**  
+  ...
+- **How:**  
+  ...
+- **Why:**  
+  ...
+
+_(repeat until Situation 4)_
+
+---
+
+### Interview 3 – [Student Name]
+_(same structure)_
+
+---
+
+### Interview 4 – [Student Name]
+_(same structure)_
+
+---
+
+### Interview 5 – [Student Name]
+_(same structure)_
+
+---
+
+### Interview 6 – [Student Name]
+_(same structure)_
