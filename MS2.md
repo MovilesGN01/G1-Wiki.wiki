@@ -86,3 +86,58 @@ _(same structure)_
 _(same structure)_
 
 
+## 3. Interview Summary
+
+A single summary audio was created, containing the most relevant audio segments
+from **each conducted interview**.  
+The total duration of this summary audio is **no longer than 5 minutes**.
+
+---
+
+### Summary Audio
+- 🎧 **Interview Summary Audio (≤ 5 minutes):** [link to summary audio]
+
+---
+
+### Individual Interview Evidence
+
+For verification purposes, the complete audio and full transcription of each
+interview are provided below.  
+These files have **no length restrictions**.
+
+---
+
+#### Interview 1 – [Student Name]
+- 🎧 **Full interview audio:** [link]
+- 📝 **Complete transcript:** [link or embedded transcript]
+
+---
+
+#### Interview 2 – [Student Name]
+- 🎧 **Full interview audio:** [link]
+- 📝 **Complete transcript:** [link or embedded transcript]
+
+---
+
+#### Interview 3 – [Student Name]
+- 🎧 **Full interview audio:** [link]
+- 📝 **Complete transcript:** [link or embedded transcript]
+
+---
+
+#### Interview 4 – [Student Name]
+- 🎧 **Full interview audio:** [link]
+- 📝 **Complete transcript:** [link or embedded transcript]
+
+---
+
+#### Interview 5 – [Student Name]
+- 🎧 **Full interview audio:** [link]
+- 📝 **Complete transcript:** [link or embedded transcript]
+
+---
+
+#### Interview 6 – [Student Name]
+- 🎧 **Full interview audio:** [link]
+- 📝 **Complete transcript:** [link or embedded transcript]
+
