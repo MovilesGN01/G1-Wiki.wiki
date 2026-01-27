@@ -36,9 +36,6 @@ structure, which is presented below.
 
 ### Interview 1 – Edward Camilo Sánchez Novoa
 
-> **Note:** The interview was conducted in Spanish.  
-> The transcript and analysis were translated into English for reporting purposes.
-
 **Problem addressed:** Fair Ride Price
 
 #### Questions and Purpose
@@ -172,12 +169,14 @@ The total duration of this summary audio is **no longer than 5 minutes**.
 
 For verification purposes, the complete audio and full transcription of each
 interview are provided below.  
-These files have **no length restrictions**.
-
 ---
 
 #### Interview 1 – [Student Name]
-- 🎧 **Full interview audio:** [link]
+
+> **Note:** The interview was conducted in Spanish.  
+> The transcript and analysis were translated into English for reporting purposes.
+
+- 🎧 **Full interview audio:** [Interview 1](https://drive.google.com/file/d/1donqPe_rnhSb4pVsXHKhCOM_NsTfeLnG/view?usp=drive_link)
 - 📝 **Complete transcript:** [link or embedded transcript]
 
 ---
