@@ -171,7 +171,7 @@ For verification purposes, the complete audio and full transcription of each
 interview are provided below.  
 ---
 
-#### Interview 1 – [Student Name]
+#### Interview 1 – Edward Camilo Sánchez Novoa
 
 > **Note:** The interview was conducted in Spanish.  
 > The transcript and analysis were translated into English for reporting purposes.
