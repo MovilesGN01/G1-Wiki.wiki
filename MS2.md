@@ -36,6 +36,9 @@ structure, which is presented below.
 
 ### Interview 1 – Eward Camilo Sánchez Novoa
 
+> Note: The interviews were conducted in Spanish.  
+> The transcripts and analysis were translated into English for reporting purposes
+
 **Problem addressed:** Fair Ride Price
 
 #### Questions and Purpose
