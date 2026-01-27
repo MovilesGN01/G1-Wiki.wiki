@@ -2,7 +2,25 @@
 
 Below is the list of the four problems selected during O1:
 
-1. **Problem 1:** Brief description of the problem.
+1. **Problem 1: **Fair Ride Price**
+
+In Colombia, ride-hailing platforms such as Uber, DiDi, Cabify, Picap, and Yango
+use dynamic pricing models based on distance, traffic, demand, and other factors.
+However, users do not have visibility into whether a fare is expensive or cheap
+compared to other platforms or historical prices.
+
+This problem mainly affects people who rely on ride-hailing services daily for
+work or study, often leading them to overpay without realizing it. Over time,
+these small overpayments can accumulate into a significant monthly expense.
+
+Currently, the only way to compare prices is by manually opening multiple apps
+and requesting the same ride on each platform. Even then, users can only compare
+current prices and have no access to historical data or insights about cheaper
+times to request a ride.
+
+This lack of transparency prevents users from making informed decisions about
+which platform to use or when to request a ride.
+
 2. **Problem 2:** Brief description of the problem.
 3. **Problem 3:** Brief description of the problem.
 4. **Problem 4:** Brief description of the problem.
