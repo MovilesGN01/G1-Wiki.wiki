@@ -1,7 +1,5 @@
 ## 1. Selected Problems
 
-Below is the list of the four problems selected during O1:
-
 1. **Problem 1:** Fair Ride Price
 
 In Colombia, ride-hailing platforms such as Uber, DiDi, Cabify, Picap, and Yango
@@ -26,11 +24,6 @@ which platform to use or when to request a ride.
 4. **Problem 4:** Brief description of the problem.
 
 ## 2. Interview Structure
-
-Each team member designed and conducted **one interview** based on the techniques
-learned in class (C1).  
-Since the interviews addressed **different problems**, each interview had its own
-structure, which is presented below.
 
 ---
 
@@ -218,42 +211,56 @@ following the **What / How / Why** methodology described in O1.
 
 ---
 
-### Interview 1 – [Student Name]
+### Interview 1 – Edward Camilo Sánchez Novoa
 
 #### Situation 1
 - **What:**  
-  Describe objectively what the interviewee is doing in the situation.
+  The interviewee requests rides using a single ride-hailing application (Uber) without comparing prices with other platforms.
+
 - **How:**  
-  Describe how the interviewee behaves, including emotions or difficulties.
+  He behaves in a confident and routine manner, relying on the familiarity and perceived safety of the platform rather than actively searching for cheaper alternatives.
+
 - **Why:**  
-  Interpret why the interviewee behaves in this way, based on assumptions
-  derived from the interview.
+  The interviewee trusts the application due to previous positive experiences, driver ratings, and reviews, which reduces his motivation to compare prices across platforms.
+
+---
 
 #### Situation 2
 - **What:**  
-  ...
+  Before confirming a ride, the interviewee checks the estimated price, the vehicle’s license plate, and the driver’s rating.
+
 - **How:**  
-  ...
+  He performs this evaluation quickly and pragmatically, accepting the ride as long as the price falls within a range he considers reasonable.
+
 - **Why:**  
-  ...
+  The interviewee has a mental reference price for his frequent trips (between 16,000 and 20,000 COP), which he uses as a benchmark to decide whether to proceed with the ride.
+
+---
 
 #### Situation 3
 - **What:**  
-  ...
+  When the interviewee encounters a ride price that is significantly higher than expected, he considers using other ride-hailing applications.
+
 - **How:**  
-  ...
+  He reacts with discomfort and distrust, questioning the fairness of the price increase and becoming more cautious about confirming the ride.
+
 - **Why:**  
-  ...
+  Although he recognizes that external factors such as rain or traffic can affect prices, he believes that platforms sometimes take advantage of these situations to excessively increase fares.
+
+---
 
 #### Situation 4
 - **What:**  
-  ...
+  The interviewee avoids requesting rides during certain times of the day, such as early morning hours, due to extremely high prices.
+
 - **How:**  
-  ...
+  He feels frustrated and constrained, as prices during these hours can rise to amounts that exceed what he can afford.
+
 - **Why:**  
-  ...
+  The interviewee lacks clear information to anticipate when prices will increase or decrease, which creates uncertainty and limits his ability to plan his transportation effectively.
 
 ---
+
 
 ### Interview 2 – [Student Name]
 
