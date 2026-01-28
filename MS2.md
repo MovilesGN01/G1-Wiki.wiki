@@ -223,7 +223,7 @@ following the **What / How / Why** methodology described in O1.
 - **Why:**  
   The interviewee trusts the application due to previous positive experiences, driver ratings, and reviews, which reduces his motivation to compare prices across platforms.
 
----
+
 
 #### Situation 2
 - **What:**  
@@ -235,7 +235,7 @@ following the **What / How / Why** methodology described in O1.
 - **Why:**  
   The interviewee has a mental reference price for his frequent trips (between 16,000 and 20,000 COP), which he uses as a benchmark to decide whether to proceed with the ride.
 
----
+
 
 #### Situation 3
 - **What:**  
@@ -247,7 +247,7 @@ following the **What / How / Why** methodology described in O1.
 - **Why:**  
   Although he recognizes that external factors such as rain or traffic can affect prices, he believes that platforms sometimes take advantage of these situations to excessively increase fares.
 
----
+
 
 #### Situation 4
 - **What:**  
