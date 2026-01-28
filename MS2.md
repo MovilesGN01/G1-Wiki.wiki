@@ -235,8 +235,8 @@ interview are provided below.
 
 
 #### Interview 2 – [Student Name]
-- 🎧 **Full interview audio:** [link]
-- 📝 **Complete transcript:** [link or embedded transcript]
+- 🎧 **Full interview audio:** [Interview 2]https://uniandes-my.sharepoint.com/:u:/g/personal/af_garciag1_uniandes_edu_co/IQDEwyZ30aFuQba66J0x0DKNAR4ySlM0Dp6FX5q_bBcZEJM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=tbQg3a
+- 📝 **Complete transcript:** [transcript 2]
 
 
 
