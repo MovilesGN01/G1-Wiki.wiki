@@ -178,6 +178,12 @@ which platform to use or when to request a ride.
 
     **Purpose:**  
     To identify the main pain points related to pricing and gather high-level insights that summarize the user’s experience.
+
+11. **Question:**  
+    Can you walk me through, step by step, the last time you needed to request a ride in an urgent or emergency situation? What did you do from the moment you realized you needed the ride until you finally took it or decided not to?  
+    **Purpose:**  
+    To obtain a detailed narrative of a complete user journey during a high-stress situation, which will help in constructing accurate journey maps and identifying specific pain points that occur at each stage of the decision-making process.
+
 ---
 
 ### Interview 3 – [Student Name]
