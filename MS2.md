@@ -315,13 +315,43 @@ following the **What / How / Why** methodology described in O1.
 
 #### Situation 1
 - **What:**  
-  ...
+  The interviewee compares prices across multiple ride-hailing applications (DiDi, Cabify, Yango) before confirming a ride when the initial price seems elevated.
 - **How:**  
-  ...
+  She behaves methodically and economically-conscious, opening multiple apps to check the same route, comparing prices, and making calculated decisions before committing to a service.
 - **Why:**  
-  ...
+  The interviewee lacks transparency about whether a given price is fair for the distance. Without a reference point or historical data, she must manually verify across platforms to avoid overpaying, as she has experienced situations where apps charge "very high prices when the distance isn't that long."
+- **Who:**  
+  Young adult user who regularly uses ride-hailing services (spending 100,000-120,000 pesos monthly). Primarily uses DiDi but maintains multiple apps installed. Price-conscious but willing to pay for convenience when the cost difference is justified. Uses rides for shopping, medical appointments, and trips with luggage.
 
-_(repeat until Situation 4)_
+#### Situation 2
+- **What:**  
+  The interviewee encountered a driver who demanded additional payment beyond the app's displayed price, claiming the fare shown in his app was different from what passengers saw.
+- **How:**  
+  She felt confused and frustrated by the price discrepancy between what the app promised (30,000 pesos) and what the driver demanded. Despite the disagreement, she felt pressured to pay extra to resolve the situation.
+- **Why:**  
+  The lack of price transparency and standardization across the platform created distrust. The interviewee couldn't verify whether the original price was fair or if the driver was exploiting an information asymmetry. This experience reinforced her perception that platforms may not always protect users from price manipulation.
+- **Who:**  
+  User who needed late-night transportation when driver availability was limited. In a vulnerable position due to time constraints and fewer alternatives, making her more susceptible to accepting unfavorable conditions.
+
+#### Situation 3
+- **What:**  
+  The interviewee expresses frustration with Cabify's price range system that displays fares as "from 20,000 to 27,000 pesos" without showing a fixed final price upfront.
+- **How:**  
+  She reacts with confusion and distrust toward the pricing mechanism, feeling uncertain about what she will actually pay until the trip is completed. This uncertainty causes her to prefer apps with fixed pricing.
+- **Why:**  
+  The variable pricing creates anxiety because she cannot budget accurately or make informed decisions about whether a trip is worth taking. She perceives this as the platform withholding information that should be transparent, making it difficult to compare options or plan expenses. A fixed price would allow her to evaluate the fairness of the fare before committing.
+- **Who:**  
+  Budget-conscious user who values predictability in pricing. Tracks her monthly transportation spending (approximately 100,000-120,000 pesos) and makes decisions based on price-to-distance ratios. Prefers transparency over uncertainty.
+
+#### Situation 4
+- **What:**  
+  When facing urgent situations where she needs to arrive quickly (running late for appointments), the interviewee prioritizes service speed over price comparison and accepts higher fares without verification.
+- **How:**  
+  She experiences anxiety and tension while waiting for a driver to accept the ride request. Her decision-making shifts from price-conscious to time-sensitive, focusing solely on availability and arrival time rather than cost optimization.
+- **Why:**  
+  The urgency of the situation creates a psychological shift where the immediate need (arriving on time) outweighs financial considerations. However, this behavioral change makes her vulnerable to surge pricing or elevated fares, as she lacks the time or emotional bandwidth to verify if the price is fair. The stress of uncertainty about whether a driver will accept the ride compounds the pressure.
+- **Who:**  
+  Time-pressured user who occasionally faces urgent transportation needs. Normally price-conscious and methodical in comparing options, but willing to abandon her usual decision-making process when facing deadlines or emergencies. Experiences heightened anxiety during the waiting period for driver acceptance.
 
 ---
 
