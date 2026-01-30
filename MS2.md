@@ -258,49 +258,61 @@ following the **What / How / Why** methodology described in O1.
 
 #### Situation 1
 - **What:**  
-  The interviewee requests rides using a single ride-hailing application (Uber) without comparing prices with other platforms.
+  The interviewee compares prices across different ride-hailing applications (Uber and DiDi) and across service types within the same app (e.g., normal vs. fast) before confirming a ride.
 
 - **How:**  
-  He behaves in a confident and routine manner, relying on the familiarity and perceived safety of the platform rather than actively searching for cheaper alternatives.
+  The interviewee behaves in a deliberate and cost-aware manner, checking multiple options and prioritizing small price differences when deciding which service to request.
 
 - **Why:**  
-  The interviewee trusts the application due to previous positive experiences, driver ratings, and reviews, which reduces his motivation to compare prices across platforms.
+  The interviewee is aware that prices fluctuate significantly and wants to ensure she is not overpaying when the cost difference is small, especially since price variability is common in her daily usage.
 
+- **Who:**  
+  The interviewee is a young adult who regularly uses ride-hailing applications for longer trips, uses both Uber and DiDi, is highly price-aware, and actively evaluates service options before confirming a ride.
 
+---
 
 #### Situation 2
 - **What:**  
-  Before confirming a ride, the interviewee checks the estimated price, the vehicle’s license plate, and the driver’s rating.
+  The interviewee verifies the accuracy of the pickup location pin before requesting a ride.
 
 - **How:**  
-  He performs this evaluation quickly and pragmatically, accepting the ride as long as the price falls within a range he considers reasonable.
+  The interviewee behaves cautiously and attentively, double-checking the map and correcting the pin placement when necessary.
 
 - **Why:**  
-  The interviewee has a mental reference price for his frequent trips (between 16,000 and 20,000 COP), which he uses as a benchmark to decide whether to proceed with the ride.
+  The interviewee has experienced issues with the app automatically moving the pin to incorrect locations, which could affect price estimates or pickup accuracy.
 
+- **Who:**  
+  The interviewee is an experienced ride-hailing participant who frequently interacts with app interfaces and has developed strategies to avoid errors during the ride request process.
 
+---
 
 #### Situation 3
 - **What:**  
-  When the interviewee encounters a ride price that is significantly higher than expected, he considers using other ride-hailing applications.
+  When encountering very high prices, the interviewee switches between applications or repeatedly opens and closes the app to check if prices decrease.
 
 - **How:**  
-  He reacts with discomfort and distrust, questioning the fairness of the price increase and becoming more cautious about confirming the ride.
+  The interviewee behaves opportunistically and patiently when possible, monitoring price changes and waiting for notifications that indicate lower fares.
 
 - **Why:**  
-  Although he recognizes that external factors such as rain or traffic can affect prices, he believes that platforms sometimes take advantage of these situations to excessively increase fares.
+  The interviewee has learned through experience that prices can decrease after some time or repeated app interactions, allowing her to reduce costs when she is not in a hurry.
 
+- **Who:**  
+  The interviewee is a price-sensitive individual who has adapted her behavior to cope with dynamic pricing and actively looks for signals that indicate when fares may drop.
 
+---
 
 #### Situation 4
 - **What:**  
-  The interviewee avoids requesting rides during certain times of the day, such as early morning hours, due to extremely high prices.
+  The interviewee avoids unfamiliar or less trusted applications even when they offer significantly lower prices, particularly in high-risk contexts such as airport pickups.
 
 - **How:**  
-  He feels frustrated and constrained, as prices during these hours can rise to amounts that exceed what he can afford.
+  The interviewee behaves cautiously and prioritizes trust and safety over cost savings, choosing official or well-known transportation options instead.
 
 - **Why:**  
-  The interviewee lacks clear information to anticipate when prices will increase or decrease, which creates uncertainty and limits his ability to plan his transportation effectively.
+  Extremely low prices from unknown platforms reduce the interviewee’s trust and create uncertainty about service quality and safety, especially in unfamiliar environments.
+
+- **Who:**  
+  The interviewee is a risk-aware ride-hailing participant who values platform reputation and safety and is willing to pay a higher price to reduce uncertainty during sensitive trips.
 
 ---
 
