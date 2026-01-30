@@ -33,75 +33,70 @@ which platform to use or when to request a ride.
 
 #### Questions and Purpose
 
+#### Questions and Purpose
+
 1. **Question:**  
-   What ride-hailing applications do you currently have installed on your phone, and which ones have you used during the last week?  
+   What ride-hailing applications do you currently have installed?  
 
    **Purpose:**  
-   To identify the platforms the user is familiar with and determine whether the user relies on a single application or has experience with multiple ride-hailing services.
+   To identify which ride-hailing platforms the interviewee uses and assess her exposure to multiple applications that allow price comparison.
 
+---
 
 2. **Question:**  
-   For what types of trips do you usually use ride-hailing applications (e.g., social activities, shopping, sports, emergencies)?  
+   For what types of trips do you usually use ride-hailing applications?  
 
    **Purpose:**  
-   To understand the main usage context of ride-hailing services and assess how trip purpose may influence price sensitivity.
+   To understand the main usage contexts of ride-hailing services and how trip purpose may influence urgency and price sensitivity.
 
+---
 
 3. **Question:**  
-   Can you describe step by step what you usually do when requesting a ride?  
+   What is your step-by-step process when requesting a ride, and what do you check before confirming it?  
 
    **Purpose:**  
-   To understand the user’s real interaction flow when requesting a ride and identify which factors are evaluated before confirming the trip.
+   To understand the user’s decision-making process and identify which elements (price, location accuracy, service type) influence the final choice.
 
+---
 
 4. **Question:**  
-   Do you ever compare prices between different ride-hailing applications before requesting a trip? Why or why not?  
+   Do you have an estimated price range for your frequent trips? Have you encountered excessively high prices?  
 
    **Purpose:**  
-   To determine whether price comparison is part of the user’s behavior and, regardless of the answer, understand the motivations or barriers behind that behavior.
+   To identify whether the interviewee has a mental reference of a “fair” price and to explore awareness of price variability.
 
+---
 
 5. **Question:**  
-   For your frequent trips, do you have a price range in mind of how much a ride usually costs?  
+   What do you usually do when you encounter very high prices?  
 
    **Purpose:**  
-   To identify whether the user has a mental reference of a “fair” or expected price for common routes.
+   To analyze the user’s behavior when facing high or dynamic pricing, including strategies such as switching applications or accepting the price due to urgency.
 
+---
 
 6. **Question:**  
-   Can you tell me about the last time you encountered a very high price when requesting a ride? What did you do in that situation?  
+   Can you describe a specific situation in which you compared prices across different ride-hailing applications?  
 
    **Purpose:**  
-   To understand the user’s reaction and decision-making process when facing dynamic or unexpectedly high prices.
+   To validate whether price comparison occurs in real situations and to understand how trust and perceived risk affect the final decision.
 
+---
 
 7. **Question:**  
-   When you see very high prices, do you perceive them as a normal result of factors like traffic or rain, or do you feel that the platform is taking advantage of the situation? Why?  
+   Would you be willing to change applications if another one offered a lower price? Under what conditions would you switch?  
 
    **Purpose:**  
-   To explore the user’s perception of fairness and trust regarding dynamic pricing mechanisms.
+   To explore brand loyalty and identify the trade-offs between price savings, trust, service quality, and trip length.
 
+---
 
 8. **Question:**  
-   If a ride-hailing application that you use less frequently offered a better price than Uber, would you be willing to switch? What factors would influence your decision?  
+   Is there anything that frustrates or bothers you about using ride-hailing applications?  
 
    **Purpose:**  
-   To understand the trade-off between price savings and trust, safety, or reputation of the platform.
+   To identify key pain points related to pricing fairness, waiting times, usability issues, and communication with drivers.
 
-
-9. **Question:**  
-   Do you have an idea of how much you spend monthly on ride-hailing services? Have you ever been surprised by that amount?  
-
-   **Purpose:**  
-   To assess the perceived economic impact of ride-hailing expenses on the user.
-
-
-10. **Question:**  
-    Thinking only about prices, what currently causes you the most confusion or frustration when using these applications?  
-
-    **Purpose:**  
-    To identify the main pain points related to pricing and gather high-level insights that summarize the user’s experience.
----
 
 ### Interview 2 – Andres Felipe Garcia 
 
