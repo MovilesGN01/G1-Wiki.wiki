@@ -19,7 +19,7 @@ times to request a ride.
 This lack of transparency prevents users from making informed decisions about
 which platform to use or when to request a ride.
 
-2. **Problem 2:** Brief description of the problem.
+#### 2. Problem 2: Sustainable transportation on a university campus
 3. **Problem 3:** Brief description of the problem.
 4. **Problem 4:** Brief description of the problem.
 
