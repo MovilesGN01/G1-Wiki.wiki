@@ -33,8 +33,6 @@ which platform to use or when to request a ride.
 
 #### Questions and Purpose
 
-#### Questions and Purpose
-
 1. **Question:**  
    What ride-hailing applications do you currently have installed?  
 
@@ -213,8 +211,8 @@ interview are provided below.
 > **Note:** The interview was conducted in Spanish.  
 > The transcript and analysis were translated into English for reporting purposes.
 
-- 🎧 **Full interview audio:** [Interview 1](https://drive.google.com/file/d/1donqPe_rnhSb4pVsXHKhCOM_NsTfeLnG/view?usp=drive_link)
-- 📝 **Complete transcript:** [transcript 1](https://drive.google.com/file/d/1epryZZCL9lnabVYbyRqZPPGaGF-3LUCU/view?usp=drive_link)
+- 🎧 **Full interview audio:** [Interview 1](https://drive.google.com/file/d/1NJiN7fBPYgnkgJY5N5Hq4XO7CT1LHxFu/view?usp=sharing)
+- 📝 **Complete transcript:** [transcript 1](https://drive.google.com/file/d/1IMbwjkiXvSxYTH_Bkmt-slPuzT4sVWCk/view?usp=drive_link)
 - **Interview Summary:**[Summary 1]()
 
 
