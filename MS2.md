@@ -172,7 +172,7 @@ which platform to use or when to request a ride.
 
 ---
 
-### Interview 3 – [Student Name]
+### Interview 3 – Carlos Daniel Santoyo Sanchez
 _(same structure)_
 
 ---
@@ -216,7 +216,7 @@ interview are provided below.
 
 ---
 
-#### Interview 3 – [Student Name]
+#### Interview 3 – Carlos Daniel Santoyo Sanchez
 - 🎧 **Full interview audio:** [link]
 - 📝 **Complete transcript:** [link or embedded transcript]
 
