@@ -1,6 +1,6 @@
 ## 1. Selected Problems
 
-1. **Problem 1:** Fair Ride Price
+#### 1. Problem 1: Fair Ride Price
 
 In Colombia, ride-hailing platforms such as Uber, DiDi, Cabify, Picap, and Yango
 use dynamic pricing models based on distance, traffic, demand, and other factors.
