@@ -174,7 +174,10 @@ which platform to use or when to request a ride.
 
 ### Interview 3 – Carlos Daniel Santoyo Sanchez
 
-Questions and Purpose
+
+**Problem addressed:** Sustainable transportation on a university campus
+
+**Questions and Purpose**
 
 1. **Question:**
 What is your role at the university and how often do you commute to campus each week?
