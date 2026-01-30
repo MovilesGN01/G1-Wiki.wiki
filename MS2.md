@@ -177,7 +177,7 @@ which platform to use or when to request a ride.
 
 **Problem addressed:** Sustainable transportation on a university campus
 
-####**Questions and Purpose**
+#### Questions and Purpose
 
 1. **Question:**
    What is your role at the university and how often do you commute to campus each week?
