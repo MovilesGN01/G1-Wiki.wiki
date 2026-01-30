@@ -39,7 +39,6 @@ which platform to use or when to request a ride.
    **Purpose:**  
    To identify which ride-hailing platforms the interviewee uses and assess her exposure to multiple applications that allow price comparison.
 
----
 
 2. **Question:**  
    For what types of trips do you usually use ride-hailing applications?  
@@ -47,7 +46,6 @@ which platform to use or when to request a ride.
    **Purpose:**  
    To understand the main usage contexts of ride-hailing services and how trip purpose may influence urgency and price sensitivity.
 
----
 
 3. **Question:**  
    What is your step-by-step process when requesting a ride, and what do you check before confirming it?  
@@ -55,7 +53,6 @@ which platform to use or when to request a ride.
    **Purpose:**  
    To understand the user’s decision-making process and identify which elements (price, location accuracy, service type) influence the final choice.
 
----
 
 4. **Question:**  
    Do you have an estimated price range for your frequent trips? Have you encountered excessively high prices?  
@@ -63,7 +60,6 @@ which platform to use or when to request a ride.
    **Purpose:**  
    To identify whether the interviewee has a mental reference of a “fair” price and to explore awareness of price variability.
 
----
 
 5. **Question:**  
    What do you usually do when you encounter very high prices?  
@@ -71,7 +67,6 @@ which platform to use or when to request a ride.
    **Purpose:**  
    To analyze the user’s behavior when facing high or dynamic pricing, including strategies such as switching applications or accepting the price due to urgency.
 
----
 
 6. **Question:**  
    Can you describe a specific situation in which you compared prices across different ride-hailing applications?  
@@ -79,7 +74,6 @@ which platform to use or when to request a ride.
    **Purpose:**  
    To validate whether price comparison occurs in real situations and to understand how trust and perceived risk affect the final decision.
 
----
 
 7. **Question:**  
    Would you be willing to change applications if another one offered a lower price? Under what conditions would you switch?  
@@ -87,7 +81,6 @@ which platform to use or when to request a ride.
    **Purpose:**  
    To explore brand loyalty and identify the trade-offs between price savings, trust, service quality, and trip length.
 
----
 
 8. **Question:**  
    Is there anything that frustrates or bothers you about using ride-hailing applications?  
@@ -95,7 +88,7 @@ which platform to use or when to request a ride.
    **Purpose:**  
    To identify key pain points related to pricing fairness, waiting times, usability issues, and communication with drivers.
 
-
+---
 ### Interview 2 – Andres Felipe Garcia 
 
 
@@ -214,38 +207,38 @@ interview are provided below.
 - 🎧 **Full interview audio:** [Interview 1](https://drive.google.com/file/d/1NJiN7fBPYgnkgJY5N5Hq4XO7CT1LHxFu/view?usp=sharing)
 - 📝 **Complete transcript:** [transcript 1](https://drive.google.com/file/d/1IMbwjkiXvSxYTH_Bkmt-slPuzT4sVWCk/view?usp=drive_link)
 - **Interview Summary:**[Summary 1]()
-
+---
 
 
 #### Interview 2 – Andres Felipe Garcia
 - 🎧 **Full interview audio:** [Interview 2](https://uniandes-my.sharepoint.com/:u:/g/personal/af_garciag1_uniandes_edu_co/IQDEwyZ30aFuQba66J0x0DKNAR4ySlM0Dp6FX5q_bBcZEJM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=tbQg3a)
 - 📝 **Complete transcript:** [Transcript 2](https://uniandes-my.sharepoint.com/:w:/g/personal/af_garciag1_uniandes_edu_co/IQApMduezVLaSYAxdF3OoqZfATt2qQWlt4ePK25e8-f9yPw?e=a6vSrQ)
 
-
+---
 
 #### Interview 3 – [Student Name]
 - 🎧 **Full interview audio:** [link]
 - 📝 **Complete transcript:** [link or embedded transcript]
 
-
+---
 
 #### Interview 4 – [Student Name]
 - 🎧 **Full interview audio:** [link]
 - 📝 **Complete transcript:** [link or embedded transcript]
 
-
+---
 
 #### Interview 5 – [Student Name]
 - 🎧 **Full interview audio:** [link]
 - 📝 **Complete transcript:** [link or embedded transcript]
 
-
+---
 
 #### Interview 6 – [Student Name]
 - 🎧 **Full interview audio:** [link]
 - 📝 **Complete transcript:** [link or embedded transcript]
 
-
+---
 
 ## 4. Situations – What / How / Why
 
@@ -269,7 +262,6 @@ following the **What / How / Why** methodology described in O1.
 - **Who:**  
   The interviewee is a young adult who regularly uses ride-hailing applications for longer trips, uses both Uber and DiDi, is highly price-aware, and actively evaluates service options before confirming a ride.
 
----
 
 #### Situation 2
 - **What:**  
@@ -284,7 +276,6 @@ following the **What / How / Why** methodology described in O1.
 - **Who:**  
   The interviewee is an experienced ride-hailing participant who frequently interacts with app interfaces and has developed strategies to avoid errors during the ride request process.
 
----
 
 #### Situation 3
 - **What:**  
@@ -299,7 +290,6 @@ following the **What / How / Why** methodology described in O1.
 - **Who:**  
   The interviewee is a price-sensitive individual who has adapted her behavior to cope with dynamic pricing and actively looks for signals that indicate when fares may drop.
 
----
 
 #### Situation 4
 - **What:**  
@@ -391,14 +381,10 @@ These journey maps reflect the real experiences of the interviewed users.
 
 ### Journey Map 1 – [Context / Problem]
 
-![Journey Map 1](link-to-image)
+![Journey Map 1 Canva Link](https://www.canva.com/design/DAG_1boeGaQ/8x_5_v2DOKoOWvLGyL4yng/edit?utm_content=DAG_1boeGaQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
 **Description:**  
-This journey map represents the experience of a user when facing
-[brief description of the situation].  
-It was built using information collected from the interviews and highlights
-key actions, emotions, and pain points.
-
+The journey map illustrates the experience of a frequent ride-hailing user who relies on multiple applications to evaluate whether a price is fair. Due to the lack of price transparency, the interviewee manually compares the same trip across platforms, increasing effort and frustration. Although price is important, trust, safety, and urgency strongly influence the final decision. In time-sensitive situations, the interviewee prioritizes reliability over cost savings. The journey highlights opportunities to reduce uncertainty through clearer price indicators and integrated comparison.
 ---
 
 ### Journey Map 2 – [Context / Problem]
