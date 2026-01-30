@@ -385,7 +385,8 @@ These journey maps reflect the real experiences of the interviewed users.
 
 **Description:**  
 
-The journey map illustrates the experience of a frequent ride-hailing user who relies on multiple applications to evaluate whether a price is fair. Due to the lack of price transparency, the interviewee manually compares the same trip across platforms, increasing effort and frustration. Although price is important, trust, safety, and urgency strongly influence the final decision. In time-sensitive situations, the interviewee prioritizes reliability over cost savings. The journey highlights opportunities to reduce uncertainty through clearer price indicators and integrated comparison.
+ The journey map illustrates the experience of a frequent ride-hailing user who relies on multiple applications to evaluate whether a price is fair. Due to the lack of price transparency, the interviewee manually compares the same trip across platforms, increasing effort and frustration. Although price is important, trust, safety, and urgency strongly influence the final decision. In time-sensitive situations, the interviewee prioritizes reliability over cost savings. The journey highlights opportunities to reduce uncertainty through clearer price indicators and integrated comparison.
+
 ---
 
 ### Journey Map 2 – [Context / Problem]
