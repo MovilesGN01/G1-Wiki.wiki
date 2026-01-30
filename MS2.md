@@ -173,7 +173,68 @@ which platform to use or when to request a ride.
 ---
 
 ### Interview 3 – Carlos Daniel Santoyo Sanchez
-_(same structure)_
+
+Questions and Purpose
+
+1. **Question:**
+What is your role at the university and how often do you commute to campus each week?
+
+   **Purpose:** 
+To understand the interviewee’s relationship with the campus and the frequency of commuting, which directly influences transportation needs and pain points.
+
+2. **Question:**
+What transportation methods do you currently use to commute to campus?
+
+   **Purpose:** 
+To identify the main transportation options used by the interviewee and assess dependence on specific mobility modes.
+
+3. **Question:**
+Can you describe your most recent commute to campus step by step, from leaving home to arriving?
+
+   **Purpose:** 
+To understand the full commuting experience and identify critical moments, emotions, and friction points during the journey.
+
+4. **Question:**
+At what point during your commute do you feel the most uncomfortable or stressed?
+
+   **Purpose:** 
+To identify specific pain points in the commuting process that negatively affect the user experience.
+
+5. **Question:**
+How does your daily commute affect your mood, energy level, or performance once you arrive on campus?
+
+   **Purpose:** 
+To explore the emotional and functional impact of transportation on academic or work-related activities.
+
+6. **Question:**
+Have you ever considered changing your way of commuting to a more sustainable option? Why or why not?
+
+   **Purpose:** 
+To understand awareness, motivation, and barriers related to adopting sustainable transportation alternatives.
+
+7. **Question:**
+Have you tried or considered options such as carpooling, biking, electric scooters, or alternative public transportation?
+
+   **Purpose:** 
+To identify prior experiences with sustainable mobility options and perceived advantages or limitations.
+
+8. **Question:**
+Would you use a university-based app to coordinate carpooling or shared rides with other members of the campus community?
+
+   **Purpose:** 
+To evaluate openness to digital solutions for sustainable transportation and identify potential adoption drivers.
+
+9. **Question:**
+What concerns or risks would you associate with using a transportation-sharing app within the university?
+
+   **Purpose:** 
+To identify trust, safety, and reliability concerns that may prevent users from adopting shared mobility solutions.
+
+10. **Question:**
+What features would be most valuable to you in an app designed to promote sustainable transportation on campus?
+
+   **Purpose:** 
+To identify user needs and expectations that could inform the design of an effective and user-centered mobility solution.
 
 ---
 
