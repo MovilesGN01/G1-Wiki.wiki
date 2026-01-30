@@ -206,7 +206,7 @@ interview are provided below.
 
 - 🎧 **Full interview audio:** [Interview 1](https://drive.google.com/file/d/1NJiN7fBPYgnkgJY5N5Hq4XO7CT1LHxFu/view?usp=sharing)
 - 📝 **Complete transcript:** [transcript 1](https://drive.google.com/file/d/1IMbwjkiXvSxYTH_Bkmt-slPuzT4sVWCk/view?usp=drive_link)
-- **Interview Summary:**[Summary 1]()
+- **Interview Summary:**[Summary 1](https://drive.google.com/file/d/1f7WAk0HYTdhWNEsuWjILEU2cpKvA9EBD/view?usp=drive_link)
 ---
 
 
@@ -381,7 +381,7 @@ These journey maps reflect the real experiences of the interviewed users.
 
 ### Journey Map 1 – [Context / Problem]
 
-**Journey Map Interview 2:**[Journey Map 1 Canva Link](https://www.canva.com/design/DAG_1boeGaQ/8x_5_v2DOKoOWvLGyL4yng/edit?utm_content=DAG_1boeGaQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+**Journey Map Interview 2: **[Journey Map 1 Canva Link](https://www.canva.com/design/DAG_1boeGaQ/8x_5_v2DOKoOWvLGyL4yng/edit?utm_content=DAG_1boeGaQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
 **Description:**  
 
