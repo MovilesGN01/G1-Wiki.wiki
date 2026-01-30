@@ -381,7 +381,7 @@ These journey maps reflect the real experiences of the interviewed users.
 
 ### Journey Map 1 – [Context / Problem]
 
-**Journey Map Interview 2: **[Journey Map 1 Canva Link](https://www.canva.com/design/DAG_1boeGaQ/8x_5_v2DOKoOWvLGyL4yng/edit?utm_content=DAG_1boeGaQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+**Journey Map Interview 2:** [Journey Map 1 Canva Link](https://www.canva.com/design/DAG_1boeGaQ/8x_5_v2DOKoOWvLGyL4yng/edit?utm_content=DAG_1boeGaQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
 **Description:**  
 
