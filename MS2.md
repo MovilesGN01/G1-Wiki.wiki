@@ -281,8 +281,8 @@ interview are provided below.
 ---
 
 #### Interview 3 – Carlos Daniel Santoyo Sanchez
-- 🎧 **Full interview audio:** [link]
-- 📝 **Complete transcript:** [link or embedded transcript]
+- 🎧 **Full interview audio:** [Interview 3](https://drive.google.com/file/d/1PWoTzch6jK3LAxrVGt8JDUVIzjgEbytP/view?usp=sharing)
+- 📝 **Interview Summary:** [Summary 3](https://drive.google.com/file/d/1oPcEZ2k-72p2FdZl7RdeJ5Xvr-C6FpJh/view?usp=sharing)
 
 ---
 
