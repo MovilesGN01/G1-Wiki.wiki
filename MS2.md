@@ -543,6 +543,10 @@ After generating ideas for both problems, we used a classification system to eva
 
 **The Long Shot** involves great risk but equally great rewards if successful. These are the ambitious ideas that would be amazing if they worked but might be too complex or dependent on factors outside our control.
 
+**Evidence:**
+<img width="1280" height="829" alt="image" src="https://github.com/user-attachments/assets/061a2558-8fed-4e7b-a836-271c78f12229" />
+
+
 ### Key Pain Points for Campus Transportation
 
 From Interview 3 with Carlos Daniel Santoyo Sanchez and our analysis of sustainable transportation needs, we identified the main problems students face:
@@ -554,9 +558,6 @@ The second major problem is the informal nature of current carpooling. Students 
 Safety concerns prevent many students from adopting sustainable options like biking or walking. The distance between home and campus is often long, and students worry about traveling with valuable items like laptops and textbooks. For female students especially, safety concerns are even more significant.
 
 There's also a lack of visibility into transportation options. Students don't know when other people from their community are traveling to campus, what routes they're taking, or how they could coordinate sharing rides more efficiently.
-
-<img width="1280" height="829" alt="image" src="https://github.com/user-attachments/assets/061a2558-8fed-4e7b-a836-271c78f12229" />
-
 
 ### Generated Solutions and Selection
 
