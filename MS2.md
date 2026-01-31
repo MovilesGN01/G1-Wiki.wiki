@@ -346,7 +346,7 @@ interview are provided below.
 
 #### Interview 4 – Daniel Alfonso Rudas Bohorquez
 - 🎧 **Full interview audio:** [Interview 4](https://drive.google.com/file/d/17YzNKiYPq0yWTfbNePM1ZW2-Apgc76e8/view?usp=sharing)
-- 📝 **Complete transcript:** [Summary 4](https://drive.google.com/file/d/1a-yvWs-l95Dx7M16D-GV97Esbp7MTe32/view?usp=sharing)
+- 📝 **Interview Summary audio:** [Summary 4](https://drive.google.com/file/d/1a-yvWs-l95Dx7M16D-GV97Esbp7MTe32/view?usp=sharing)
 
 ---
 
@@ -539,6 +539,8 @@ The interviewee is a daily commuter who values predictability, security, and eas
 
 ### Interview 4 – Daniel Alfonso Rudas Bohorquez
 
+#### Situation 1: The user is willing to try new transportation options only if they are guaranteed to arrive and depart at a specific time
+
 - **What:**  
 The user sticks to TransMilenio as their main transportation option, even when it is uncomfortable, and is hesitant to try new alternatives.
 
@@ -551,7 +553,7 @@ The user values certainty and predictability over comfort. Any new transportatio
 - **Who:**  
 The user is a university student who depends on public transportation daily, has little tolerance for uncertainty, and prioritizes arriving on time over having a pleasant commute.
 
-#### Situation 2
+#### Situation 2: Users avoid carpooling options not out of distrust, but because they don't want to interact or negotiate with other people for short trips.
 
 - **What:**  
 The user actively avoids carpooling options, even when they could be faster or more comfortable.
@@ -566,7 +568,7 @@ For short trips, the social and cognitive effort of interacting with other peopl
 The user is an independent persona who prefers low-effort, low interaction systems and feels more comfortable using impersonal, public transportation options.
 
 
-#### Situation 3
+#### Situation 3: Although Transmilenio is uncomfortable and stressful, users prefer it because it is predictable and familiar.
 
 - **What:**  
 Despite recognizing TransMilenio as stressful and physically uncomfortable, the user continues to choose it as their primary mode of transport.
@@ -581,7 +583,7 @@ Familiarity and perceived efficiency make TransMilenio feel like the “safest b
 The user is a frequent TransMilenio rider who has normalized discomfort as part of commuting and measures success mainly by “getting there.”
 
 
-#### Situation 4
+#### Situation 4: The problem is not a lack of interest in cycling, but a lack of access.
 
 - **What:**  
 The user is open to cycling as a transportation option but does not currently use it.
