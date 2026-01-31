@@ -343,8 +343,8 @@ interview are provided below.
 ---
 
 #### Interview 4 – Daniel Alfonso Rudas Bohorquez
-- 🎧 **Full interview audio:** [Interview 4](https://drive.google.com/drive/folders/1Lb-_TQrtsuiE4B8vxLzIhzkOuXfm1Xc3?usp=sharing)
-- 📝 **Complete transcript:** [Summary 4](https://drive.google.com/drive/folders/1Lb-_TQrtsuiE4B8vxLzIhzkOuXfm1Xc3?usp=sharing)
+- 🎧 **Full interview audio:** [Interview 4](https://drive.google.com/file/d/17YzNKiYPq0yWTfbNePM1ZW2-Apgc76e8/view?usp=sharing)
+- 📝 **Complete transcript:** [Summary 4](https://drive.google.com/file/d/1a-yvWs-l95Dx7M16D-GV97Esbp7MTe32/view?usp=sharing)
 
 ---
 
