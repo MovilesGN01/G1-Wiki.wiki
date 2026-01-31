@@ -279,6 +279,7 @@ interview are provided below.
 
 #### Interview 2 – Andres Felipe Garcia
 - 🎧 **Full interview audio:** [Interview 2](https://uniandes-my.sharepoint.com/:u:/g/personal/af_garciag1_uniandes_edu_co/IQDEwyZ30aFuQba66J0x0DKNAR4ySlM0Dp6FX5q_bBcZEJM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=tbQg3a)
+- 🎧 **Interview summary audio:** [Interview 2](https://uniandes-my.sharepoint.com/:u:/g/personal/af_garciag1_uniandes_edu_co/IQC6uawYPiZ0S7HZhBhDN5AoAa7mQXtq_P6Oq0DY9P9CeEQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=c021sJ)
 - 📝 **Complete transcript:** [Transcript 2](https://uniandes-my.sharepoint.com/:w:/g/personal/af_garciag1_uniandes_edu_co/IQApMduezVLaSYAxdF3OoqZfATt2qQWlt4ePK25e8-f9yPw?e=a6vSrQ)
 
 ---
