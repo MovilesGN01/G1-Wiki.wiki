@@ -419,61 +419,61 @@ following the **What / How / Why** methodology described in O1.
 
 #### Situation 1
 
-**What:**  
+-**What:**  
 The interviewee relies on a mix of informal carpooling communities and public transportation to commute to campus on a daily basis.
 
-**How:**  
+-**How:**  
 He actively checks whether someone in his community has an available private car seat and only uses public transportation when no carpool option is available.
 
-**Why:**  
+-**Why:**  
 The interviewee prioritizes comfort and convenience, using carpooling when possible to avoid the stress and overcrowding of public transportation.
 
-**Who:**  
+-**Who:**  
 The interviewee is a full-time university student who commutes to campus every weekday, does not own a car, and depends on shared transportation options.
 
 
 #### Situation 2
 
-**What:**  
+-**What:**  
 The interviewee experiences the highest levels of stress during the public transportation segment of his commute.
 
-**How:**  
+-**How:**  
 He feels uncomfortable due to overcrowded buses, lack of personal space, and tense social interactions during peak hours.
 
-**Why:**  
+-**Why:**  
 Public transportation conditions such as crowding and conflicts over seating increase stress and negatively affect the commuting experience.
 
-**Who:**  
+-**Who:**  
 The interviewee is a frequent public transportation user who regularly travels during busy hours and has become accustomed, but not indifferent, to stressful commuting conditions.
 
 
 #### Situation 3
 
-**What:**  
+-**What:**  
 The interviewee has considered sustainable transportation options but does not perceive them as viable for his current situation.
 
-**How:**  
+-**How:**  
 He evaluates alternatives like biking or other green transportation methods and dismisses them due to long distance and safety concerns.
 
-**Why:**  
+-**Why:**  
 The long distance between home and campus, combined with perceived insecurity while commuting with personal belongings, discourages the adoption of sustainable options.
 
-**Who:**  
+-**Who:**  
 The interviewee is a student living several kilometers away from campus who values safety and practicality over environmental benefits.
 
 
 #### Situation 4
 
-**What:**  
+-**What:**  
 The interviewee shows strong interest in a university-based transportation app focused on carpooling.
 
-**How:**  
+-**How:**  
 He expresses willingness to use an app that provides advance information about ride availability, schedules, seat reservations, and security validation.
 
-**Why:**  
+-**Why:**  
 Such an app would reduce uncertainty, improve planning, increase perceived safety, and offer a more comfortable alternative to public transportation.
 
-**Who:**  
+-**Who:**  
 The interviewee is a daily commuter who values predictability, security, and ease of use when choosing transportation solutions.
 
 
