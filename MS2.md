@@ -570,7 +570,7 @@ These journey maps reflect the real experiences of the interviewed users.
 
 ### Journey Map 2 – [Context / Problem]
 
-![Journey Map 2](link-to-image)
+![Journey Map 2](https://www.canva.com/design/DAG_1awPmfI/4rRZ0B5uJhF4TERAgDCb6A/edit?utm_content=DAG_1awPmfI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
 **Description:**  
 This journey map represents the experience of a user when facing
