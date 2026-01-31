@@ -1,4 +1,4 @@
-# Welcome to the G1-Wiki wiki!
+# Welcome to the G1 wiki!
 
 This wiki contains all deliverables for the ISIS-3510 Mobile App Development course.
 
