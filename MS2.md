@@ -244,8 +244,55 @@ The problem of sustainable transportation on a university campus is very common.
 
 ---
 
-### Interview 4 – [Student Name]
-_(same structure)_
+### Interview 4 – Daniel Alfonso Rudas Bohorquez
+1. **Question:**
+   How do you usually get to the university, or your house after class?
+
+   **Purpose:** 
+   Understand the stating point of the persona, identifies the user’s primary transportation method, helps segment users by habits and constraints.
+
+2. **Question:**
+   Have you ever struggled to move from your house to the university, or from the university to your house? If you have, please tell  me why
+
+   **Purpose:** 
+   Identify real pain points, reveals concrete obstacles (protests, road closures, delays), we are looking for root causes.
+
+3. **Question:**
+   Have you considered other options, such as bicycles, or electric scooters?
+
+   **Purpose:** 
+   Measure openness to alternative solutions, exposes barriers like cost, access, safety, or habits.
+
+4. **Question:**
+   What do you think about Wheels? The carpooling option offer on whatsapp groups
+   Have you ever tried Wheels?
+
+   **Purpose:** 
+   Evaluate existing solutions emotionally and experientially and differentiate perception from lived experience; this enables comparison between expectations and reality.
+
+5. **Question:**
+   Which ones do you think are the most efficient options to move from the university to your house, and vice versa?
+
+   **Purpose:** 
+   Understand how users define “efficiency”, aligns the product with user priorities, not technical metrics.
+
+6. **Question:**
+   Using transmilenio, have you ever had issues with the schedules, routes of the bus, or other problems on transmilenio?
+
+   **Purpose:** 
+   Deep dive into the main transportation method of the persona, Identifies limitations of the most used option, reveals opportunities to support or optimize existing infrastructure.
+
+7. **Question:**
+   For these problems that you have faced; which solutions have you come up with? Which strategies would you recommend for someone that does not want to                get late to class, and live far from Uniandes?
+
+   **Purpose:** 
+   Discover the user solutions, users can create workarounds that reveal unmet needs; this can be used in ideation process.
+
+8. **Question:**
+   How do you feel about this situation?
+
+   **Purpose:** 
+   Capture the emotional layer of the problem, surfaces emotions like stress, frustration, or resignation.
 
 ---
 
