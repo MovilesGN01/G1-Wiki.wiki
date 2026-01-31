@@ -537,8 +537,64 @@ The interviewee is a daily commuter who values predictability, security, and eas
 
 ---
 
-### Interview 4 – [Student Name]
-_(same structure)_
+### Interview 4 – Daniel Alfonso Rudas Bohorquez
+
+- **What:**  
+The user sticks to TransMilenio as their main transportation option, even when it is uncomfortable, and is hesitant to try new alternatives.
+
+- **How:**  
+They plan their trips with extra buffer time and rely on TransMilenio because it is always available and follows a known system, even if schedules are imperfect.
+
+- **Why:**  
+The user values certainty and predictability over comfort. Any new transportation option must guarantee arrival and departure times to be considered trustworthy.
+
+- **Who:**  
+The user is a university student who depends on public transportation daily, has little tolerance for uncertainty, and prioritizes arriving on time over having a pleasant commute.
+
+#### Situation 2
+
+- **What:**  
+The user actively avoids carpooling options, even when they could be faster or more comfortable.
+
+- **How:**  
+They reject solutions like WhatsApp carpool groups because these require messaging, coordinating, negotiating, or interacting with strangers.
+
+- **Why:**  
+For short trips, the social and cognitive effort of interacting with other people feels disproportionate to the benefit, making carpooling feel inefficient rather than convenient.
+
+- **Who:**  
+The user is an independent persona who prefers low-effort, low interaction systems and feels more comfortable using impersonal, public transportation options.
+
+
+#### Situation 3
+
+- **What:**  
+Despite recognizing TransMilenio as stressful and physically uncomfortable, the user continues to choose it as their primary mode of transport.
+
+- **How:**  
+They endure overcrowding, lack of personal space, and physical discomfort while minimizing interaction and emotionally detaching during the ride.
+
+- **Why:**  
+Familiarity and perceived efficiency make TransMilenio feel like the “safest bet,” even when the experience itself is negative.
+
+- **Who:**  
+The user is a frequent TransMilenio rider who has normalized discomfort as part of commuting and measures success mainly by “getting there.”
+
+
+#### Situation 4
+
+- **What:**  
+The user is open to cycling as a transportation option but does not currently use it.
+
+- **How:**  
+They mentally consider biking as a possibility but dismiss it due to not owning a bicycle and lacking affordable, convenient rental options.
+
+- **Why:**  
+The barrier is access, not motivation. Without easy and fairly priced availability, cycling never becomes a realistic choice.
+
+- **Who:**  
+The user is a student with limited resources who is willing to adopt alternative mobility options if the entry cost and effort are low.
+
 
 ---
 
