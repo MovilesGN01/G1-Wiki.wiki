@@ -303,14 +303,78 @@ Food waste is a major problem and one of the main sources of waste. Businesses i
 
 ---
 
-### Interview 5 – [Student Name]
-_(same structure)_
+### Interview 5 – Juan Sebastian Ojeda Romero
+1. **Question:**
+   Would you consider yourself a person who really likes going out to buy clothes?
 
----
+   **Purpose:**
+   To start the interview by empathizing with the feeling of buying clothes, and getting in touch with the interviewed.
 
-### Interview 6 – [Student Name]
-_(same structure)_
+2. **Question:**
+   Do you do this regularly? Is it something you do very often?
 
+   **Purpose:**
+   To know better the interviewed and to know if they are part of the target audience of the solution of the problem.
+
+3. **Question:**
+   Do you think you actually enjoy the act of changing clothes itself?
+
+   **Purpose:**
+   Used to then follow up with a question about taking clothes out of their closet.
+
+4. **Question:**
+   I’d like you to think about the last time you took clothes out of your closet because you weren’t going to use them anymore or you didn’t like them as much as when you first bought them. What was the reason you decided to remove those clothes from your closet?
+
+   **Purpose:**
+   To empathize with what are the reasons for someone to decide why they want to remove clothes from their closet.
+
+5. **Question:**
+   What did you decide to do with those clothes? Did you throw them away, give them away, or donate them?
+
+   **Purpose:**
+   To lead the interviewed to talk about giving away or donating clothes.
+
+6. **Question:**
+   What is the key aspect that makes you decide between giving them away, donating them, or throwing them away?
+
+   **Purpose:**
+   To better know the reasons why a regular client of clothes shops decides to give away, throw away or donate clothes that they no longer use. In addittion.
+
+7. **Question:**
+   Which option do you think you usually choose?
+
+   **Purpose:**
+   This idea focuses on people wanting to donate clothes, so it helps to understand if this idea is viable for the target audience.
+
+8. **Question:**
+   Has there ever been a time when you wanted to do something with those clothes, but in the end you didn’t?
+
+   **Purpose:**
+   To understand if there are reasons that prevent them from donating/giving away their clothes.
+
+9. **Question:**
+   Where do you usually learn about these ways of reusing clothes?
+
+   **Purpose:**
+   To know the sources of knowledge of where to donate/give away or reuse clothes.
+
+10. **Question:**
+   When you get rid of clothes, what is the most important thing for you when deciding whether to throw them away or give them away?
+
+   **Purpose:**
+   Understand the reason that motivates them on giving away clothes.
+
+11. **Question:**
+   If you could change something about the process of getting rid of clothes, what would you change?
+
+   **Purpose:**
+   Understand the barriers or obstacles that make hard the process of giving away clothes.
+
+12. **Question:**
+    What do you think is important about this topic that people usually don’t talk about?
+
+   **Purpose:**
+   To empathize with an unspoken problem/topic about the idea that the interviewer didn't think about.
 
 ## 3. Interview Summary
 
