@@ -806,11 +806,11 @@ We built a medium-fidelity prototype showing the main user flows for our campus 
 
 All team members contributed to developing this prototype. Some of us focused on the user research that identified these needs, others worked on the information architecture and screen flows, and we all participated in decisions about which features to prioritize and how to present them clearly.
 
-Link: [Link to prototype]
+Link: [Link to prototype](https://www.figma.com/make/9Xpvtk8FlkVl431B9thQO4/Untitled?t=KzygXYRUsuPvOPwt-1&preview-route=%2Fhome)
 
 ### Video Demonstration
 
-**🎥 Prototype demonstration video:** [Link to video]
+**🎥 Prototype demonstration video:** [Link to video](https://youtu.be/B4EUqo2iwd4)
 
 The video walks through our campus carpooling app prototype. It shows that our solution is feasible to implement with existing technology, directly addresses real problems students told us about in interviews, and includes genuinely innovative features that differentiate it from generic ride-sharing platforms.
 
