@@ -555,6 +555,9 @@ Safety concerns prevent many students from adopting sustainable options like bik
 
 There's also a lack of visibility into transportation options. Students don't know when other people from their community are traveling to campus, what routes they're taking, or how they could coordinate sharing rides more efficiently.
 
+<img width="1280" height="829" alt="image" src="https://github.com/user-attachments/assets/061a2558-8fed-4e7b-a836-271c78f12229" />
+
+
 ### Generated Solutions and Selection
 
 After brainstorming, we evaluated multiple solutions and ultimately decided to focus on developing a university-based carpooling app with some innovative features that differentiate it from generic ride-sharing platforms.
