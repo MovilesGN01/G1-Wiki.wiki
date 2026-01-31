@@ -246,8 +246,8 @@ Food waste is a major problem and one of the main sources of waste. Businesses i
 10. **Question:**
     What features would be most valuable to you in an app designed to promote sustainable transportation on campus?
 
-   **Purpose:** 
-   To identify user needs and expectations that could inform the design of an effective and user-centered mobility solution.
+    **Purpose:** 
+    To identify user needs and expectations that could inform the design of an effective and user-centered mobility solution.
 
 ---
 
@@ -308,13 +308,13 @@ Food waste is a major problem and one of the main sources of waste. Businesses i
    Would you consider yourself a person who really likes going out to buy clothes?
 
    **Purpose:**
-   To start the interview by empathizing with the feeling of buying clothes, and getting in touch with the interviewed.
+   To start the interview by empathizing with the feeling of buying clothes, and getting in touch with the interviewee.
 
 2. **Question:**
    Do you do this regularly? Is it something you do very often?
 
    **Purpose:**
-   To know better the interviewed and to know if they are part of the target audience of the solution of the problem.
+   To know better the interviewee and to know if they are part of the target audience of the solution of the problem.
 
 3. **Question:**
    Do you think you actually enjoy the act of changing clothes itself?
@@ -332,13 +332,13 @@ Food waste is a major problem and one of the main sources of waste. Businesses i
    What did you decide to do with those clothes? Did you throw them away, give them away, or donate them?
 
    **Purpose:**
-   To lead the interviewed to talk about giving away or donating clothes.
+   To lead the interviewee to talk about giving away or donating clothes.
 
 6. **Question:**
    What is the key aspect that makes you decide between giving them away, donating them, or throwing them away?
 
    **Purpose:**
-   To better know the reasons why a regular client of clothes shops decides to give away, throw away or donate clothes that they no longer use. In addittion.
+   To better know the reasons why a regular client of clothes shops decides to give away, throw away or donate clothes that they no longer use.
 
 7. **Question:**
    Which option do you think you usually choose?
@@ -359,22 +359,22 @@ Food waste is a major problem and one of the main sources of waste. Businesses i
    To know the sources of knowledge of where to donate/give away or reuse clothes.
 
 10. **Question:**
-   When you get rid of clothes, what is the most important thing for you when deciding whether to throw them away or give them away?
+    When you get rid of clothes, what is the most important thing for you when deciding whether to throw them away or give them away?
 
-   **Purpose:**
-   Understand the reason that motivates them on giving away clothes.
+    **Purpose:**
+    Understand the reason that motivates them on giving away clothes.
 
 11. **Question:**
-   If you could change something about the process of getting rid of clothes, what would you change?
+    If you could change something about the process of getting rid of clothes, what would you change?
 
-   **Purpose:**
-   Understand the barriers or obstacles that make hard the process of giving away clothes.
+    **Purpose:**
+    Understand the barriers or obstacles that make hard the process of giving away clothes.
 
 12. **Question:**
     What do you think is important about this topic that people usually don’t talk about?
 
-   **Purpose:**
-   To empathize with an unspoken problem/topic about the idea that the interviewer didn't think about.
+    **Purpose:**
+    To empathize with an unspoken problem/topic about the idea that the interviewer didn't think about.
 
 ## 3. Interview Summary
 
