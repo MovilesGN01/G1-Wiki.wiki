@@ -660,14 +660,63 @@ The user is a student with limited resources who is willing to adopt alternative
 
 ---
 
-### Interview 5 – [Student Name]
-_(same structure)_
+### Interview 5 – Juan Sebastian Ojeda Romero
 
+#### Situation 1
+- **What:**
+The interviewee decides to buy new clothes, but realizes that she may have to throw away some that she already has to have enough space in their closet.
+
+- **How:**
+The interviewee is excited to buy new clothes, but is also frustrated by the idea of throwing away or gifting away their older clothes.
+
+- **Why:**
+The interviewee loves to acquire new pieces of clothes.
+
+- **Who:**
+The interviewee is a student who loves fast-fashion but is also conscious about excessive consumerism and reusing old clothes.
+
+#### Situation 2
+
+- **What:**
+The interviewee is deciding whether to donate or sell their clothes.
+
+- **How:**
+The interviewee feels obligated to empty their closet because they have clothes they no longer use.
+
+- **Why:**
+Depends. If the interviewee needs money, they will sell the clothes. If they don't, they gift it away.
+
+- **Who:**
+The interviewee is a person who bases their decisions on economical status rather than waiting for the clothes to get older to gift them away.
+
+#### Situation 3
+
+- **What:**
+The interviewee wishes to upcycle their clothes, but decides not to.
+
+- **How:**
+The interviewee feels frustrated because she cannot upcycle their clothes because of time and resources, but is also positive on more sustainable ideas like gifting them away.
+
+- **Why:**
+The interviewee recognizes that the clothes do not have to be thrown away to the garbage just because a stain or because they get older. They also recognize that there are other ways to give some clothes use, but they depend on the time and resources that they have.
+
+- **Who:**
+The interviewee who is influenced by a community that encourage her to not just throw away their clothes.
+
+#### Situation 4
+
+- **What:**
+The interviewee takes their clothes to recycling places or sustainable stores.
+
+- **How:**
+The interviewee is very enthusiastic about gifting away clothes to people in need. However, she sometimes feel tired on having to go to recycling points that are too far away from their home.
+
+- **Why:**
+The interviewee likes to help people in need, and likes the feeling on having a positive impact on sustainable activities like recycling/reusing clothes.
+
+- **Who:**
+The interviewee who is a environmentalist.
 ---
-
-### Interview 6 – [Student Name]
-_(same structure)_
-
 
 ## 5. Journey Maps
 
