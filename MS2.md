@@ -526,3 +526,87 @@ This journey map represents the experience of a user when facing
 It was built using information collected from the interviews and highlights
 key actions, emotions, and pain points.
 
+
+## 6. Brainstorming Process and Solutions
+
+### Brainstorming Methodology
+
+We conducted our brainstorming session in class, working with post-its to generate and organize ideas for both Problem 1 (Fair Ride Price) and Problem 2 (Sustainable Transportation on Campus). The process was pretty straightforward: first we threw out as many ideas as possible without judging them, then we grouped similar concepts together, and finally we evaluated which solutions made the most sense to pursue.
+
+After generating ideas for both problems, we used a classification system to evaluate our solutions. We organized ideas into four categories that helped us think about different aspects of each solution:
+
+**The Rational Choice** represents the solution that seems most feasible and achievable, the one that adapts best to present conditions and available resources. We looked at what we could realistically build given our skills, time constraints, and the technology we have access to.
+
+**The Most Likely to Delight** is the people's favorite, or the one we think will engage users the most. This category helped us focus on actual user value rather than just technical coolness. We looked back at our interview insights to see which problems really frustrated people and which solutions would make the biggest difference in their daily experience.
+
+**The Darling** is our team's favorite, the one we would personally like to build because of our own preferences and interests. Sometimes the solution you're most excited about isn't necessarily the most practical, but passion matters too when you're going to spend weeks developing something.
+
+**The Long Shot** involves great risk but equally great rewards if successful. These are the ambitious ideas that would be amazing if they worked but might be too complex or dependent on factors outside our control.
+
+### Key Pain Points for Campus Transportation
+
+From Interview 3 with Carlos Daniel Santoyo Sanchez and our analysis of sustainable transportation needs, we identified the main problems students face:
+
+The biggest issue is the unreliability and stress of public transportation. Students deal with overcrowded buses during peak hours, lack of personal space, and unpredictable schedules that make it hard to arrive on campus on time. This creates anxiety and negatively affects their mood before classes even start.
+
+The second major problem is the informal nature of current carpooling. Students already try to share rides with friends or community members who have cars, but there's no organized system. You have to manually ask around or check group chats to see if anyone is going your way, and there's no way to plan ahead or have reliable backup options.
+
+Safety concerns prevent many students from adopting sustainable options like biking or walking. The distance between home and campus is often long, and students worry about traveling with valuable items like laptops and textbooks. For female students especially, safety concerns are even more significant.
+
+There's also a lack of visibility into transportation options. Students don't know when other people from their community are traveling to campus, what routes they're taking, or how they could coordinate sharing rides more efficiently.
+
+### Generated Solutions and Selection
+
+After brainstorming, we evaluated multiple solutions and ultimately decided to focus on developing a university-based carpooling app with some innovative features that differentiate it from generic ride-sharing platforms.
+
+The core concept is a campus-specific carpooling platform where students, faculty, and staff can coordinate shared rides to and from university. But what makes our solution different are several key innovations:
+
+**NFC Identity Verification with University ID:** Instead of relying on uploaded photos or documents that could be fake, our system uses NFC technology built into university ID cards for identity verification. Students and staff already carry their university carnet, and these cards have NFC chips. When you first register, you tap your physical university card to your phone to verify you're actually part of the university community. This creates a trusted network where everyone is verified as a real university member, addressing the safety concerns that came up strongly in our interviews.
+
+**Zone-Based Pricing:** Rather than calculating prices for every possible route individually, we divide the city into zones like Chapinero, Usaquén, Kennedy, etc. Prices are set per zone, making it simpler and more transparent. For example, if you live in Chapinero and the university is in the same zone or adjacent zone, there's a base price. This eliminates the complexity and uncertainty of dynamic pricing that frustrated users in the Fair Ride Price interviews.
+
+**Safety Features for Women:** We're including a purple panic button specifically designed based on safety concerns female students expressed. If a passenger feels unsafe during a ride, pressing this button immediately alerts university security with the car's location, driver information, and opens a direct line to campus security. The driver is also notified that security has been contacted. This feature came directly from our understanding that safety, especially for women, is a major barrier to carpooling adoption.
+
+**Automated Waiting Queue System:** This is probably our most innovative feature. Drivers can post their schedule in advance, saying something like "I'm driving from Chapinero to campus Monday, Wednesday, and Friday at 7:30 AM, I have two seats available." Students who live in Chapinero and need rides at that time can join the waiting queue. When the driver confirms they're actually driving that day, the system automatically matches them with people from the queue who requested rides, no need for manual back-and-forth. This solves the planning and coordination problem that makes informal carpooling so unreliable currently.
+
+We chose this solution after mapping it to our four categories. It scored well as The Rational Choice because it's technically feasible with current technology and doesn't require cooperation from transportation companies or government. It was The Most Likely to Delight because it directly solves the problems students told us about in interviews, especially reliability and safety concerns. Several team members picked it as The Darling because we're all students dealing with these same transportation frustrations daily. It's not really The Long Shot because we're leveraging existing infrastructure (university NFC cards, mobile GPS, notification systems) rather than depending on unproven technology.
+
+---
+
+## 7. Solution Prototype and Video Demonstration
+
+### Prototype Description
+
+We built a medium-fidelity prototype showing the main user flows for our campus carpooling app. The prototype has six key screens that demonstrate how students would actually use the system:
+
+**Registration and Verification Screen:** This is where the NFC identity verification happens. When you first download the app, you enter your university email, then the app prompts you to hold your university ID card to the back of your phone. The NFC chip in the carnet communicates with your phone and verifies you're a real university community member. This whole process takes like five seconds and immediately builds trust because everyone in the system is verified.
+
+**Home Screen:** The main screen shows two big options, Request a Ride if you need transportation and Offer a Ride if you're driving and have space. It also shows a Quick View of your upcoming scheduled rides, both ones you're taking as a passenger and ones you're driving. At the bottom there's access to your ride history and the zone map showing how pricing works.
+
+**Request Ride Flow:** When you tap Request a Ride, you select your pickup zone (the app can detect this automatically using GPS), your destination (almost always the university campus), and when you need the ride. You can request for right now or schedule for a future date and time. The app then shows available drivers going that route, or if you're scheduling ahead, it lets you join the waiting queue for drivers who have posted their regular schedules. You see the zone-based price upfront, no surprises.
+
+**Driver Schedule Screen:** For students who drive, this screen lets them post their recurring schedule. You can say "I drive from Chapinero to campus Monday through Friday at 7:30 AM, I have two seats available, price is fifteen thousand pesos per person." This schedule stays active, and the system automatically matches you with passengers from the waiting queue when you confirm each trip. You don't have to manually coordinate every single ride.
+
+**Active Ride Screen:** When you're actually in a ride, this screen shows the route on a map, estimated arrival time, and information about who you're riding with (driver and other passengers if applicable). Most importantly, this is where the purple panic button is located. It's prominently displayed so any passenger who feels unsafe can immediately alert security. The screen also has a button to contact the driver through in-app messaging.
+
+**Safety Features Screen:** This explains the safety systems in detail, including how the NFC verification works, what happens when someone presses the panic button, how rides are tracked by the university security office, and the rating system that helps maintain community standards. We want users to understand the security measures so they feel confident using the service.
+
+The prototype demonstrates features that came directly from our user research. The NFC verification solves the trust problem that came up in Interview 3 when discussing concerns about transportation-sharing apps. The zone-based pricing addresses the transparency issues we saw in Fair Ride Price research where users hated uncertainty about costs. The purple panic button responds to safety concerns female students have about sharing rides. The automated queue system solves the unreliability problem where informal carpooling depends on manually asking around.
+
+All team members contributed to developing this prototype. Some of us focused on the user research that identified these needs, others worked on the information architecture and screen flows, and we all participated in decisions about which features to prioritize and how to present them clearly.
+
+### Video Demonstration
+
+**🎥 Prototype demonstration video:** [Link to video]
+
+**Video duration:** Approximately 4-5 minutes
+
+The video walks through our campus carpooling app prototype, showing how students would use it in real scenarios. We demonstrate both the passenger experience of requesting a ride and the driver experience of offering rides and managing their schedule.
+
+The walkthrough emphasizes our key innovations, particularly the NFC verification with the university carnet, the zone-based pricing system that makes costs transparent and predictable, the purple panic button for safety, and the automated waiting queue that matches drivers and passengers efficiently.
+
+Throughout the video, we connect each feature back to specific problems we identified in our user research. For example, when showing the NFC verification, we reference Interview 3 where Carlos mentioned concerns about safety and trust when using transportation-sharing apps with strangers, and explain how verification with official university IDs creates a trusted community.
+
+The video shows that our solution is feasible to implement with existing technology, directly addresses real problems students told us about in interviews, and includes genuinely innovative features that differentiate it from generic ride-sharing platforms.
+
+---
