@@ -17,9 +17,9 @@ This MS includes:
 ---
 
 ## Team Members
-- Edward Camilo Sánchez Novoa
 - Andres Felipe Garcia
+- Edward Camilo Sánchez Novoa
 - Carlos Daniel Santoyo Sanchez
-- [Other team members]
-
+- Rudas Bohorquez, Daniel Alfonso
+- Ojeda Romero, Juan Sebastian
 ---
