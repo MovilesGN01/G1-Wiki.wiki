@@ -342,9 +342,9 @@ interview are provided below.
 
 ---
 
-#### Interview 4 – [Student Name]
-- 🎧 **Full interview audio:** [link]
-- 📝 **Complete transcript:** [link or embedded transcript]
+#### Interview 4 – Daniel Alfonso Rudas Bohorquez
+- 🎧 **Full interview audio:** [Interview 4]  (https://drive.google.com/file/d/1kFo9-Xfu1e7Fc063INN9qeJl8W0_MbR4/view?usp=sharing)
+- 📝 **Complete transcript:** [Summary 4] (https://drive.google.com/file/d/1a-yvWs-l95Dx7M16D-GV97Esbp7MTe32/view?usp=sharing)
 
 ---
 
