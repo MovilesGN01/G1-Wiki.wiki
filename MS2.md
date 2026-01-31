@@ -549,7 +549,7 @@ After generating ideas for both problems, we used a classification system to eva
 
 ### Key Pain Points for Campus Transportation
 
-From Interview 3 with Carlos Daniel Santoyo Sanchez and our analysis of sustainable transportation needs, we identified the main problems students face:
+From Interviews of problem 2 and our analysis of sustainable transportation needs, we identified the main problems students face:
 
 The biggest issue is the unreliability and stress of public transportation. Students deal with overcrowded buses during peak hours, lack of personal space, and unpredictable schedules that make it hard to arrive on campus on time. This creates anxiety and negatively affects their mood before classes even start.
 
@@ -581,36 +581,16 @@ We chose this solution after mapping it to our four categories. It scored well a
 
 ### Prototype Description
 
-We built a medium-fidelity prototype showing the main user flows for our campus carpooling app. The prototype has six key screens that demonstrate how students would actually use the system:
-
-**Registration and Verification Screen:** This is where the NFC identity verification happens. When you first download the app, you enter your university email, then the app prompts you to hold your university ID card to the back of your phone. The NFC chip in the carnet communicates with your phone and verifies you're a real university community member. This whole process takes like five seconds and immediately builds trust because everyone in the system is verified.
-
-**Home Screen:** The main screen shows two big options, Request a Ride if you need transportation and Offer a Ride if you're driving and have space. It also shows a Quick View of your upcoming scheduled rides, both ones you're taking as a passenger and ones you're driving. At the bottom there's access to your ride history and the zone map showing how pricing works.
-
-**Request Ride Flow:** When you tap Request a Ride, you select your pickup zone (the app can detect this automatically using GPS), your destination (almost always the university campus), and when you need the ride. You can request for right now or schedule for a future date and time. The app then shows available drivers going that route, or if you're scheduling ahead, it lets you join the waiting queue for drivers who have posted their regular schedules. You see the zone-based price upfront, no surprises.
-
-**Driver Schedule Screen:** For students who drive, this screen lets them post their recurring schedule. You can say "I drive from Chapinero to campus Monday through Friday at 7:30 AM, I have two seats available, price is fifteen thousand pesos per person." This schedule stays active, and the system automatically matches you with passengers from the waiting queue when you confirm each trip. You don't have to manually coordinate every single ride.
-
-**Active Ride Screen:** When you're actually in a ride, this screen shows the route on a map, estimated arrival time, and information about who you're riding with (driver and other passengers if applicable). Most importantly, this is where the purple panic button is located. It's prominently displayed so any passenger who feels unsafe can immediately alert security. The screen also has a button to contact the driver through in-app messaging.
-
-**Safety Features Screen:** This explains the safety systems in detail, including how the NFC verification works, what happens when someone presses the panic button, how rides are tracked by the university security office, and the rating system that helps maintain community standards. We want users to understand the security measures so they feel confident using the service.
-
-The prototype demonstrates features that came directly from our user research. The NFC verification solves the trust problem that came up in Interview 3 when discussing concerns about transportation-sharing apps. The zone-based pricing addresses the transparency issues we saw in Fair Ride Price research where users hated uncertainty about costs. The purple panic button responds to safety concerns female students have about sharing rides. The automated queue system solves the unreliability problem where informal carpooling depends on manually asking around.
+We built a medium-fidelity prototype showing the main user flows for our campus carpooling app. The prototype has six key screens that demonstrate how students would actually use the system
 
 All team members contributed to developing this prototype. Some of us focused on the user research that identified these needs, others worked on the information architecture and screen flows, and we all participated in decisions about which features to prioritize and how to present them clearly.
+
+Link: [Link to prototype]
 
 ### Video Demonstration
 
 **🎥 Prototype demonstration video:** [Link to video]
 
-**Video duration:** Approximately 4-5 minutes
-
-The video walks through our campus carpooling app prototype, showing how students would use it in real scenarios. We demonstrate both the passenger experience of requesting a ride and the driver experience of offering rides and managing their schedule.
-
-The walkthrough emphasizes our key innovations, particularly the NFC verification with the university carnet, the zone-based pricing system that makes costs transparent and predictable, the purple panic button for safety, and the automated waiting queue that matches drivers and passengers efficiently.
-
-Throughout the video, we connect each feature back to specific problems we identified in our user research. For example, when showing the NFC verification, we reference Interview 3 where Carlos mentioned concerns about safety and trust when using transportation-sharing apps with strangers, and explain how verification with official university IDs creates a trusted community.
-
-The video shows that our solution is feasible to implement with existing technology, directly addresses real problems students told us about in interviews, and includes genuinely innovative features that differentiate it from generic ride-sharing platforms.
+The video walks through our campus carpooling app prototype. It shows that our solution is feasible to implement with existing technology, directly addresses real problems students told us about in interviews, and includes genuinely innovative features that differentiate it from generic ride-sharing platforms.
 
 ---
