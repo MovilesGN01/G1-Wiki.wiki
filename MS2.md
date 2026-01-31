@@ -23,7 +23,12 @@ which platform to use or when to request a ride.
 
 The problem of sustainable transportation on a university campus is very common. Many universities have a high number of students, faculty, and staff who commute to and from campus daily, resulting in a large carbon footprint and traffic congestion. An app could address this problem by providing a convenient and easy-to-use platform for coordinating carpooling and ride sharing, which can reduce the number of single-occupancy vehicles on the road, thus reducing the university's carbon footprint and traffic congestion. The app also could aim to promote active transportation by providing a feature for renting or borrowing bicycles or electric scooters from the university or from other users. Additionally, the app could aim to make it easier for users to find and use sustainable transportation options, such as public transportation, by providing real-time information on schedules and routes and integrating with local car-sharing services.
 
-#### 3. Problem 3: Brief description of the problem.
+#### 3. Problem 3: Reuse of clothes in Bogotá
+
+The fashion industry is one of the most polluting industries in the world, most of the clothes people use end up in landfills which can be really contaminating. Many times, the disposed items are still in good conditions, and can be used more times. Giving them to the right people or institutions to be reused can help reduce the contamination problem. 
+
+This issue could be solved by connecting people who want to get rid of clothes with charities who can reuse or repurpose them. By knowing the right places and information more people can participate in helping alleviate the problem.
+
 #### 4. Problem 4: Brief description of the problem.
 
 ## 2. Interview Structure
