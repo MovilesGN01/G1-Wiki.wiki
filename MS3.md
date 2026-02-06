@@ -42,7 +42,7 @@ Explain why this idea was chosen over the others, based on the applied decision 
 
 ### 3.1 Empathy Map 1 – Daniel Alfonso Rudas Bohorquez
 
-- User: Naomy Moreno
+- **User: Naomy Moreno**
 
 > **Empathy Map:** [Empathy Map 1](https://www.canva.com/design/DAHAa02bkCM/xeWmX4--4ih1UaxPa-IjHg/edit)
 
