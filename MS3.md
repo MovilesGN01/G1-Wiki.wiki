@@ -42,15 +42,8 @@ Explain why this idea was chosen over the others, based on the applied decision 
 
 ### 3.1 Empathy Map 1 – [User Type]
 
-- **Who is the user?**
-- **What does the user say?**
-- **What does the user think?**
-- **What does the user do?**
-- **What does the user feel?**
-- **Pain points**
-- **Needs / Opportunities**
 
-> ![Empathy Map 1](link_to_image)
+> **Empathy Map:** [Empathy Map 1](https://www.canva.com/design/DAHAa02bkCM/xeWmX4--4ih1UaxPa-IjHg/edit)
 
 ---
 
