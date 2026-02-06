@@ -67,11 +67,16 @@ This empathy map represents a **different situation**, where Naomi reflects on w
 
 ---
 
-### 3.3 Empathy Map 3 – [User Type]
+### 3.3 Empathy Map 3 – Carlos Daniel Santoyo Sanchez
 
-(Content following the same template)
+- **User: Daniel Santoyo**
 
-> ![Empathy Map 3](link_to_image)
+**Situation description**
+
+This empathy map represents a **different situation**, where Naomi reflects on whether her current commuting strategy is sustainable after repeatedly experiencing transportation uncertainty. Instead of focusing on a specific trip, this map explores her thoughts, emotions, and behaviors when considering whether to change her commuting habits or continue adapting to an unreliable system.
+
+
+> **Empathy Map:** [Empathy Map 3](https://www.canva.com/design/DAHAkkSjoDQ/qE0pbaLSKqNLHLDAr29CPw/edit?utm_content=DAHAkkSjoDQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
 ---
 
