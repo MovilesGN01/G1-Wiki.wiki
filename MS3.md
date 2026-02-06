@@ -73,8 +73,9 @@ This empathy map represents a **different situation**, where Naomi reflects on w
 
 **Situation description**
 
-This empathy map represents a **different situation**, where Naomi reflects on whether her current commuting strategy is sustainable after repeatedly experiencing transportation uncertainty. Instead of focusing on a specific trip, this map explores her thoughts, emotions, and behaviors when considering whether to change her commuting habits or continue adapting to an unreliable system.
+This empathy map represents the situation of a university student at Universidad de los Andes who reflects on his daily commuting experience after repeatedly facing overcrowded public transportation, safety concerns, and uncertainty in ride availability. Rather than focusing on a single trip, the map captures his thoughts, emotions, and behaviors as he evaluates whether to continue relying on informal carpooling and public transportation or switch to a more structured and secure carpooling solution within the university community.
 
+The situation highlights how recurring stress, lack of predictability, and safety considerations influence his motivation to seek a more comfortable and reliable transportation alternative, even if sustainability is a secondary concern compared to practicality and security.
 
 > **Empathy Map:** [Empathy Map 3](https://www.canva.com/design/DAHAkkSjoDQ/qE0pbaLSKqNLHLDAr29CPw/edit?utm_content=DAHAkkSjoDQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
