@@ -44,6 +44,11 @@ Explain why this idea was chosen over the others, based on the applied decision 
 
 - **User: Naomy Moreno**
 
+**Situation description**
+
+This empathy map describes Naomi’s **daily commuting routine** to and from Uniandes under normal conditions. It focuses on her usual experience using Transmilenio, including overcrowding, discomfort, and the strategies she has developed over time to adapt to an unreliable transportation system. The map captures how she navigates her routine commute despite these challenges.
+
+
 > **Empathy Map:** [Empathy Map 1](https://www.canva.com/design/DAHAa02bkCM/xeWmX4--4ih1UaxPa-IjHg/edit)
 
 ---
@@ -52,7 +57,13 @@ Explain why this idea was chosen over the others, based on the applied decision 
 
 - **User: Naomy Moreno**
 
+**Situation description**
+
+This empathy map represents a **different situation**, where Naomi reflects on whether her current commuting strategy is sustainable after repeatedly experiencing transportation uncertainty. Instead of focusing on a specific trip, this map explores her thoughts, emotions, and behaviors when considering whether to change her commuting habits or continue adapting to an unreliable system.
+
+
 > **Empathy Map:** [Empathy Map 2](https://www.canva.com/design/DAHAlJ_iiVU/h8oXYVelZrWJEVBsBnas5A/edit?utm_content=DAHAlJ_iiVU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
 
 ---
 
