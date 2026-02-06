@@ -89,17 +89,29 @@ The situation highlights how recurring stress, lack of predictability, and safet
 
 > Personas are derived from the empathy maps and interviews, following the **C2 workshop template**.
 
-### 4.1 Persona 1 – [Name]
+### 4.1 Persona 1 – Daniel Cardozo
 
-- **Age:**
-- **Occupation / Context:**
-- **Goals:**
-- **Motivations:**
-- **Frustrations / Pain points:**
-- **Needs:**
-- **Relation to the problem:**
+- **Age:** 23  
 
-> ![Persona 1](link_to_image)
+- **Occupation / Context:**  
+  Undergraduate student at Universidad de los Andes. Commutes daily to campus from home and occasionally stays late due to classes, sports practice, or group work.  
+
+- **Goals:**  
+  Arrive on time to classes every day, reduce commuting costs, and have a reliable transportation option within the university community.  
+
+- **Motivations:**  
+  Save money compared to ride-hailing apps, travel with people from Uniandes he can trust, and avoid the uncertainty of public transportation.  
+
+- **Frustrations / Pain points:**  
+  Unpredictable delays in public transportation, traffic congestion, sudden road closures, and lack of affordable transportation options during peak hours.  
+
+- **Needs:**  
+  A safe, reliable, and low-cost transportation alternative, with clear pickup times, trusted drivers, and routes aligned with university schedules.  
+
+- **Relation to the problem:**  
+  Daniel frequently experiences uncertainty and delays when commuting to campus. A university-based carpooling app would directly address his need for reliable, safe, and affordable transportation within a trusted academic community.
+
+> [Persona 1](https://drive.google.com/file/d/1YTnrqfEaitaC7qmrAyI4AXhviKyojS1u/view?usp=sharing)
 
 ---
 
@@ -107,7 +119,7 @@ The situation highlights how recurring stress, lack of predictability, and safet
 
 (Content following the same template)
 
-> ![Persona 2](link_to_image)
+> [Persona 2](link_to_image)
 
 ---
 
