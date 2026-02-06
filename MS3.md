@@ -48,7 +48,7 @@ Explain why this idea was chosen over the others, based on the applied decision 
 
 ---
 
-### 3.2 Empathy Map 2 – [User Type]
+### 3.2 Empathy Map 2 – Edward Camilo Sánchez Novoa
 
 - **User: Naomy Moreno**
 
