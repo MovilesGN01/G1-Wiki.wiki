@@ -40,7 +40,7 @@ Explain why this idea was chosen over the others, based on the applied decision 
 
 > Each empathy map corresponds to a **different prospective user** and follows the **official course template**.
 
-### 3.1 Empathy Map 1 – [User Type]
+### 3.1 Empathy Map 1 – Daniel
 
 
 > **Empathy Map:** [Empathy Map 1](https://www.canva.com/design/DAHAa02bkCM/xeWmX4--4ih1UaxPa-IjHg/edit)
