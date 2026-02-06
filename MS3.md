@@ -50,9 +50,9 @@ Explain why this idea was chosen over the others, based on the applied decision 
 
 ### 3.2 Empathy Map 2 – [User Type]
 
-(Content following the same template)
+- **User: Naomy Moreno**
 
-> ![Empathy Map 2](link_to_image)
+> **Empathy Map:** [Empathy Map 2](https://www.canva.com/design/DAHAlJ_iiVU/h8oXYVelZrWJEVBsBnas5A/edit?utm_content=DAHAlJ_iiVU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
 ---
 
