@@ -13,7 +13,7 @@ List and briefly describe the main ideas generated during the brainstorming proc
 - Idea 2:
 - Idea 3:
 - Idea 4:
-- (Optional) Other ideas
+- Idea 5:
 
 ### 1.4 Evidence
 Include screenshots or images of the brainstorming process (boards, notes, sketches, etc.).
