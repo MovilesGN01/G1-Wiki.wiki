@@ -6,6 +6,7 @@ This wiki contains all deliverables for the ISIS-3510 Mobile App Development cou
 
 ### Micro sprint 2 - User Research and Design Thinking
 [📋 Go to MS2 Deliverable](MS2)
+[📋 Go to MS3 Deliverable](MS3)
 
 This MS includes:
 - Problem identification
