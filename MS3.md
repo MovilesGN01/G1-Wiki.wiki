@@ -4,12 +4,27 @@
 Brief description of the problem space explored during the brainstorming session and how it relates to the findings from MS2.
 
 ### 1.2 Methodology
-Describe the brainstorming technique(s) used (e.g., divergence and convergence, brainstorming rules, dot voting, clustering, etc.) as explained in class (C2).
+Our brainstorming session followed a structured divergent-convergent approach taught in class. The process unfolded in three distinct phases:
+Phase 1: Individual Ideation (Divergent Thinking)
+Each team member was tasked with generating two smart feature ideas that could leverage mobile capabilities to solve the sustainable campus transportation problem. This individual brainstorming phase lasted approximately 20 minutes, during which we focused on quantity over quality, avoiding any premature judgment of ideas.
+The key instruction was to think about features or innovative—ideas that would genuinely differentiate our solution from existing ride-sharing apps like Uber or DiDi. We specifically focused on mobile-specific capabilities: sensors, APIs, context-awareness, and automation.
+
+
+Phase 2: In-Class Discussion with Professor (Convergent Thinking)
+We brought all 10 generated ideas to class and worked through them collaboratively with our professor's guidance. During this session, the professor helped us evaluate each idea and complement it.
+
+Phase 3: Final Selection
+After mapping our ideas to these categories, the professor guided us to select features that:
+
+Address real pain points from our Interviews
+Are technically feasible within our semester timeline
+Differentiate us from generic ride-sharing apps
+Leverage the university context specifically
 
 ### 1.3 Generated Ideas
 List and briefly describe the main ideas generated during the brainstorming process.
 
-- Idea 1:
+- Idea 1: 
 - Idea 2:
 - Idea 3:
 - Idea 4:
