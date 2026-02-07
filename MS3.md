@@ -120,7 +120,7 @@ The situation highlights how recurring stress, lack of predictability, and safet
 This empathy map represents the planning moment that occurs the evening before Daniel Cardozo's afternoon commute to Universidad de los Andes. It is Monday evening at 9 PM, and he needs to attend classes Tuesday afternoon starting at 2 PM. He opens the informal carpooling WhatsApp group to check if anyone is offering rides for Tuesday afternoon from his neighborhood to campus. After scrolling through recent messages, he realizes there are no available seats for the time window he needs (around 12:30 PM - 1:30 PM departure). He now faces the decision of what to do: should he keep checking the group periodically hoping someone posts availability, or should he accept that he'll need to use public transportation and start planning that route instead?
 Unlike empathy map 3 which captures post-experience reflection about whether to change his overall transportation approach, this map captures Daniel Cardozo's pre-commute planning anxiety and decision-making process—the mental and emotional load that happens every single evening as he tries to coordinate the next day's transportation. This situation highlights how the lack of structured, predictable carpooling creates ongoing cognitive stress and forces daily logistical problem-solving, even during personal time that should be used for rest or study.
 
-> **Empathy Map:** [Empathy Map 4]()
+> **Empathy Map:** [Empathy Map 4](https://www.canva.com/design/DAHAmNjzHUM/fH2XEkhI783OX0B1pXXABA/edit?utm_content=DAHAmNjzHUM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
 
 ## 4. YX Personas
