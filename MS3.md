@@ -24,21 +24,22 @@ Leverage the university context specifically
 ### 1.3 Generated Ideas
 List and briefly describe the main ideas generated during the brainstorming process.
 
-- Idea 1: 
+- Idea 1: The app integrates with real-time weather APIs (such as OpenWeatherMap) to automatically adjust ride recommendations, pricing transparency, and proactive notifications based on current and forecasted weather conditions. This feature recognizes that in Bogotá, weather dramatically impacts transportation decisions—when it rains, public transit becomes overcrowded, and students who normally bike or walk suddenly need rides.
 
-The app integrates with real-time weather APIs (such as OpenWeatherMap) to automatically adjust ride recommendations, pricing transparency, and proactive notifications based on current and forecasted weather conditions. This feature recognizes that in Bogotá, weather dramatically impacts transportation decisions—when it rains, public transit becomes overcrowded, and students who normally bike or walk suddenly need rides.
 How it works technically:
 
-Automatic Weather Monitoring: The app queries OpenWeatherMap API every 30 minutes for Bogotá's weather forecast
-Demand Prediction Algorithm: Historical data correlates weather patterns with ride demand (e.g., rain = 40% increase in ride requests)
-Proactive Notifications:
+- **Automatic Weather Monitoring:** The app queries OpenWeatherMap API every 30 minutes for Bogotá's weather forecast
 
-To passengers: "Heavy rain forecasted tomorrow 7-9 AM. Ride demand will be high. Pre-book your ride now?"
-To drivers: "Rain forecasted tomorrow morning. Expected high demand. Consider offering rides for premium pricing."
+- **Demand Prediction Algorithm:** Historical data correlates weather patterns with ride demand (e.g., rain = 40% increase in ride requests)
+
+- **Proactive Notifications:**
+  - To passengers: "Heavy rain forecasted tomorrow 7-9 AM. Ride demand will be high. Pre-book your ride now?"
+  - To drivers: "Rain forecasted tomorrow morning. Expected high demand. Consider offering rides for premium pricing."
+
+- **Dynamic Availability Display:** Shows predicted wait times based on weather-adjusted demand
 
 
-Dynamic Availability Display: Shows predicted wait times based on weather-adjusted demand
-
+- Idea 2:
 - Idea 2:
 - Idea 3:
 - Idea 4:
