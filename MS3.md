@@ -154,6 +154,15 @@ Unlike empathy map 3 which captures post-experience reflection about whether to 
 
 > **Empathy Map:** [Empathy Map 4](https://www.canva.com/design/DAHAmNjzHUM/fH2XEkhI783OX0B1pXXABA/edit?utm_content=DAHAmNjzHUM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
+### 3.5 Empathy Map 5 – Juan Sebastian Ojeda Romero 
+
+- **User: Darwin Torres**
+
+**Situation description**
+
+This empathy map represents a typical day in the life of Darwin, a student who mainly uses carpooling services via WhatsApp groups to commute to campus, but also uses public transport only when is really necessary (because he does not like it). This map shows his gratification on using a service that adapts to his budget that also is secure, but also shows his dissatisfaction with the discomfort of using WhatsApp groups to ask for carpooling services, and some difficulties on the process itself.
+
+> **Empathy Map:** [Empathy Map 5](https://www.canva.com/design/DAHAjHsq8rs/np8rMKWD6F3NeCSruX2CnQ/edit?utm_content=DAHAjHsq8rs&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
 ## 4. YX Personas
 
