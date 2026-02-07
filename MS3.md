@@ -96,9 +96,11 @@ To converge on a single idea, the team used group discussion and informal voting
 
 The selected idea for the semester project is a university-based carpooling application that connects students traveling to and from campus within a trusted academic community.
 
-### 2.3 
+### 2.3
+
 
 This idea was chosen because it directly responds to recurring transportation issues identified during user research, such as cost, reliability, and safety. Additionally, it was considered feasible to implement within the semester while providing clear value to the target users.
+
 ---
 
 ## 3. XY Empathy Maps
