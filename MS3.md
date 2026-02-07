@@ -25,6 +25,7 @@ Leverage the university context specifically
 List and briefly describe the main ideas generated during the brainstorming process.
 
 - Idea 1: 
+
 The app integrates with real-time weather APIs (such as OpenWeatherMap) to automatically adjust ride recommendations, pricing transparency, and proactive notifications based on current and forecasted weather conditions. This feature recognizes that in Bogotá, weather dramatically impacts transportation decisions—when it rains, public transit becomes overcrowded, and students who normally bike or walk suddenly need rides.
 How it works technically:
 
