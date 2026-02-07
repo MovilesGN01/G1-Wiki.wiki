@@ -121,7 +121,7 @@ The situation highlights how recurring stress, lack of predictability, and safet
 
 > Personas are derived from the empathy maps and interviews, following the **C2 workshop template**.
 
-### 4.1 Persona 1 – Daniel Cardozo
+### 4.1 Persona 1 – Student Passenger
 
 - **Age:** 23  
 
