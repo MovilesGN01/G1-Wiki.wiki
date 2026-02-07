@@ -86,20 +86,31 @@ List and briefly describe the main ideas generated during the brainstorming proc
 
 
 ---
+
 ## 2. Idea Selection
 
-### 2.1 Convergence Strategy
+From the MS2 deliverable, we had 4 different problems with feasible solutions. However, to decide which was the optimal to develop, we used the converge and diverge strategies.
 
-To converge on a single idea, the team used group discussion and informal voting. Ideas were compared based on how well they addressed user needs identified during interviews, empathy maps, and journey maps, as well as their feasibility within the course scope.
+### 2.1 Divergence
 
-### 2.2 Selected Idea
+This stage started with the MS2 deliverable, and the 4 problems described in there. During this stage we prioritized quantity over quality, without taking into account yet which one was more suitable for the project. 
 
+### 2.2 First Convergence
+ 
+With the 4 problems totally defined, taking into account factors such as feasibility, interesting and suitable for the time of the semester, the members of the group voted for Fair Ride Price and Sustainable transportation on university campus.
+
+### 2.3 Second Convergence
+
+To decide between the 2 resulting problems, we followed the class instructions for the MS2 and we made the brainstorm process (the complete process can be found on the [MS2 deliverable on Section 6](https://github.com/MovilesGN01/G1-Wiki/wiki/MS2#6-brainstorming-process-and-solutions)) to detect possible features that solve the problems, and then we classified them in the next groups to evaluate the solution: **The Rational Choice, The Most Likely to Delight, The Darling and The Long Shot**. With this classification, the team justified that due to the scope of the class, a solution with more **Rational** and **Most Likely to Delight**, and less **Long Shot** features was more suitable for the project of the semester. 
+
+Fair Ride Price had a lot of Long Shot features that led the team to feel like the scope of the class would not be enough, and there would not be enough time to make a meaningful solution to the users. On the other hand, for Sustainable transportation on university campus the team concluded that the Rational Choices were meaningful solutions to the problem that the users although they knew would be basic functionalities, they would love them anyway. In addition, the situations resulted from the interviews gave the insights to also conclude that a solution for sustainable transportation on the university would bring a significant value to the community.
+
+
+### 2.4 Selected Idea
 The selected idea for the semester project is a university-based carpooling application that connects students traveling to and from campus within a trusted academic community.
 
-### 2.3
-
-
-This idea was chosen because it directly responds to recurring transportation issues identified during user research, such as cost, reliability, and safety. Additionally, it was considered feasible to implement within the semester while providing clear value to the target users.
+### 2.5 Justification
+This idea was chosen because it showed the highest balance between feasibility and impact. User research revealed recurring pain points related to transportation cost, reliability, and safety. Compared to other alternatives, the selected solution directly addresses these issues while remaining technically achievable within the course scope and timeline.
 
 ---
 
