@@ -123,12 +123,15 @@ The situation highlights how recurring stress, lack of predictability, and safet
 
 ### 4.1 Persona 1 – Student Passenger
 
+This persona represents a Uniandes undergraduate student who relies mainly on public transportation to commute to campus. She values predictability and simplicity in her daily routine, as frequent delays, overcrowding, and route disruptions directly affect her academic schedule and stress levels. Although she is open to alternative transportation options, she tends to avoid solutions that require excessive coordination or uncertainty, preferring reliable and low-effort ways to move within the university context.
+
 > [Persona 1](https://drive.google.com/file/d/1YTnrqfEaitaC7qmrAyI4AXhviKyojS1u/view?usp=sharing)
 
 ---
 
 ### 4.2 Persona 2 – Student Driver
 
+This persona represents a Uniandes undergraduate student who commutes daily to campus using his own car. He is motivated to reduce commuting costs and avoid driving alone, but is cautious about offering carpooling due to the lack of structured coordination and fear of losing control over his schedule. Reliability and clear expectations are essential for him, as any delay can impact his academic responsibilities. A trusted, university-based environment would make carpooling a more viable and attractive option for this profile.
 
 > [Persona 2](link_to_image)
 
