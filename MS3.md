@@ -1,7 +1,7 @@
 ## 1. Brainstorming Process
 
 ### 1.1 Context
-Brief description of the problem space explored during the brainstorming session and how it relates to the findings from MS2.
+The problem of sustainable transportation on a university campus is very common. Many universities have a high number of students, faculty, and staff who commute to and from campus daily, resulting in a large carbon footprint and traffic congestion. An app could address this problem by providing a convenient and easy-to-use platform for coordinating carpooling and ride sharing, which can reduce the number of single-occupancy vehicles on the road, thus reducing the university's carbon footprint and traffic congestion. The app also could aim to promote active transportation by providing a feature for renting or borrowing bicycles or electric scooters from the university or from other users. Additionally, the app could aim to make it easier for users to find and use sustainable transportation options, such as public transportation, by providing real-time information on schedules and routes and integrating with local car-sharing services.
 
 ### 1.2 Methodology
 Our brainstorming session followed a structured divergent-convergent approach taught in class. The process unfolded in three distinct phases:
@@ -101,7 +101,7 @@ This empathy map represents a **different situation**, where Naomi reflects on w
 
 ### 3.3 Empathy Map 3 – Carlos Daniel Santoyo Sanchez
 
-- **User: Daniel Santoyo**
+- **User: Daniel Cardozo**
 
 **Situation description**
 
