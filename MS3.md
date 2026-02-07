@@ -188,4 +188,20 @@ This persona represents a Uniandes undergraduate student who commutes daily to c
 ## 5. Solution Description
 
 ### 5.1 Problem Summary
-Briefly restate the selected problem, supported by i
+
+With universities having a large number of students commute daily to the campus, the usage of individual transportation contributes to large carbon footprint and traffic congestion. In addition, many students are searching for transportation methods that can offer security, comfort, and a low impact on their budget.
+
+### 5.2 General description
+The proposed solution is a carpooling application designed to improve access to transportation options. The app provides a centralized and user-friendly platform where students can offer and request shared rides within the university community, thereby replacing the informal and inefficient coordination methods such as WhatsApp groups. This approach is focused on the trust and safety of the students, by limiting the access of the app to users that only have the official e-mail.
+
+The application works as a real-time display of nearby and upcoming ride options. Drivers can publish ride offers indicating date, time, route, and available seats, while passengers can browse from the list of available offers and select the option that best fits their needs in terms of schedule, cost, and preferences.
+
+Furthermore, with the aim of enhance decision-making and usability, the app incorporates smart features that adapt to the users’ context. Weather-aware scheduling adjusts ride recommendations and availability based on real-time and forecasted weather conditions, recognizing that rain and adverse weather significantly increase demand for motorized transport in cities like Bogotá. Additionally, a conversational AI assistant helps users compare transportation alternatives—such as carpooling versus public transport—based on time constraints, location, weather, and personal preferences.
+
+The platform also includes an intelligent matching system that recommends carpooling partners by analyzing route compatibility, schedules, preferences, social connections within the university, and past behavior. Moreover, to encourage sustained use and responsible behavior, the app integrates a gamification and reputation system that rewards punctuality, reliability, and environmentally friendly actions through points, badges, and tangible university-related benefits.
+
+In addition, during periods of high demand, a queue priority system ensures fair and efficient ride allocation by considering user reputation and urgency, while smart balance management minimizes cancellations and no-shows by handling payment notifications and confirmations automatically.
+
+Moreover, the application places special emphasis on safety, particularly for female users due to the actual conditions on social security. Female passengers are allowed to know whether other women are part of the ride, and if any of them feels vulnerated by any user, they can use an emergency button to alert the authorities.
+
+Finally, this application focuses on the commodity of the user. With the aforementioned features, the app can ease the students lives by offering a coordinated and personalized carpooling system by giving them matching rides based on necessities, preferences and demand. It can also highly impact on the reduction of carbon footprint by offering joint transportation, and encouraging students to take more environmentally friendly transportation options. 
