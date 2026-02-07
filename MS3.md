@@ -22,29 +22,61 @@ Differentiate us from generic ride-sharing apps
 Leverage the university context specifically
 
 ### 1.3 Generated Ideas
+
 List and briefly describe the main ideas generated during the brainstorming process.
 
-- **Idea 1:** The app integrates with real-time weather APIs (such as OpenWeatherMap) to automatically adjust ride recommendations, pricing transparency, and proactive notifications based on current and forecasted weather conditions. This feature recognizes that in Bogotá, weather dramatically impacts transportation decisions—when it rains, public transit becomes overcrowded, and students who normally bike or walk suddenly need rides.
-
-  How it works technically:
-
+- **Idea 1: Weather-Aware Smart Scheduling**  
+  The app integrates with real-time weather APIs (such as OpenWeatherMap) to automatically adjust ride recommendations, pricing transparency, and proactive notifications based on current and forecasted weather conditions. This feature recognizes that in Bogotá, weather dramatically impacts transportation decisions—when it rains, public transit becomes overcrowded, and students who normally bike or walk suddenly need rides.
+  
+  **How it works technically:**
   - **Automatic Weather Monitoring:** The app queries OpenWeatherMap API every 30 minutes for Bogotá's weather forecast
-
   - **Demand Prediction Algorithm:** Historical data correlates weather patterns with ride demand (e.g., rain = 40% increase in ride requests)
-
   - **Proactive Notifications:**
     - To passengers: "Heavy rain forecasted tomorrow 7-9 AM. Ride demand will be high. Pre-book your ride now?"
     - To drivers: "Rain forecasted tomorrow morning. Expected high demand. Consider offering rides for premium pricing."
-
   - **Dynamic Availability Display:** Shows predicted wait times based on weather-adjusted demand
 
-- **Idea 2:** The application includes a conversational assistant that provides personalized mobility suggestions based on the user’s current context. This chatbot helps users evaluate available transportation alternatives by considering factors such as location, time constraints, disruptions, and personal preferences. Instead of forcing users to manually compare options, the chatbot guides decision-making by suggesting the most convenient and reliable routes or alternatives for each situation, helping reduce uncertainty and stress during daily commuting.
+- **Idea 2: Conversational AI Assistant for Route Optimization**  
+  The application includes a conversational AI chatbot that provides personalized mobility suggestions based on the user's current context. This assistant helps users evaluate available transportation alternatives by considering factors such as location, time constraints, weather conditions, and personal preferences. Instead of forcing users to manually compare options across multiple apps, the chatbot guides decision-making through natural language interaction, reducing uncertainty and decision fatigue during daily commuting.
+  
+  **How it works technically:**
+  - **Natural Language Processing:** Uses Dialogflow to understand queries like "I need to get to campus by 2 PM, what's my best option?"
+  - **Context-Aware Recommendations:** Considers current location (GPS), time constraints, weather forecast, and available transportation modes (carpooling, TransMilenio, SITP, walking)
+  - **Multi-Modal Comparison:** Presents options with trade-offs: "Option 1: Carpool with Juan (fastest, $12,000). Option 2: TransMilenio + 10 min walk (cheapest, $3,500). Option 3: Wait 20 min for next carpool (balanced)"
+  - **Proactive Assistance:** Sends alerts when usual routes are disrupted: "Heavy traffic on your normal route. Suggest alternative via Calle 100? Saves 15 minutes"
+  - **Learning User Preferences:** Remembers past choices to improve future suggestions (e.g., if user consistently prefers cost over speed, prioritize cheaper options)
 
-- **Idea 3:**
+- **Idea 3: Smart Matching Algorithm - Intelligent Carpooling Recommendations**  
+  The app employs a machine learning-powered matching algorithm that analyzes multiple compatibility factors to suggest optimal carpooling matches. Beyond simple route and time coordination, the system evaluates behavioral patterns, social connections within the university, preferences, and historical ratings to create personalized carpooling experiences that increase satisfaction and reduce friction in shared rides.
+  
+  **How it works technically:**
+  - **Multi-Factor Analysis:** Evaluates route/schedule compatibility, preference alignment (music, conversation style, temperature), social graph (shared classes, mutual friends), and behavioral scoring (punctuality, ratings, response time)
+  - **Personalized Match Ranking:** Results ranked by compatibility score (0-100%): "Andrea (98% match) - Systems Engineering classmate, prefers indie music like you, 3 previous rides with 5★ ratings"
+  - **Gender-Based Safety Filters:** Optional setting allowing female students to filter for female drivers/passengers, addressing safety concerns from interviews
+  - **Continuous Learning:** Tracks which matches result in completed rides vs. cancellations, analyzes post-ride ratings to refine predictions
+  - **Automated Suggestions:** Proactive notifications: "You usually ride with Andrea on Wednesdays. She just posted availability for tomorrow 7 AM. Reserve now?"
 
-- **Idea 4:**
+- **Idea 4: Comprehensive Gamification System - Social Carpooling Score**  
+  The application implements a gamification system that incentivizes sustainable transportation behaviors and rewards reliability through points, badges, leaderboards, and tangible benefits. Users earn rewards for trip completion, punctuality, high ratings, and environmental impact, transforming carpooling from a transactional service into an engaging community experience that motivates continued participation.
+  
+  **How it works technically:**
+  - **Point System:** Earn points for completed rides (+10), punctuality (+5), 5-star ratings (+15), environmental impact (+3 per km shared), referrals (+50), and consistency streaks (multipliers for consecutive weeks)
+  - **Badge & Achievement System:** Unlock badges like Eco-Warrior (100 trips), Reliable Rider (50 on-time pickups), Community Builder (25 different companions), Road Scholar (1000 km carpooled)
+  - **Tiered Reputation Levels:** Bronze/Silver/Gold/Platinum tiers unlock progressive benefits: priority queue access, enhanced profile visibility, discounted zone pricing (-10% for Gold), and exclusive features
+  - **Leaderboard & Social Competition:** Weekly top carpoolers, faculty/department competitions, environmental impact tracking, friend comparisons
+  - **Penalty System:** Negative points for late cancellations (-20), no-shows (-50), low ratings (-10), with temporary suspension below -100 points
+  - **Tangible Rewards:** University partnerships offer cafeteria discounts, library credits, gym membership discounts, monthly prize drawings for top users
 
-- **Idea 5:** To encourage responsible and reliable carpooling behavior, the app assigns students a reputation score derived from their past trips. This score unlocks different advantages, such as priority access to rides during high-demand periods, creating an incentive structure that benefits both drivers and passengers while strengthening trust within the university community.
+- **Idea 5: Queue Priority System with Smart Balance Management**  
+  Building on the reputation system, this feature implements queue-based ride allocation during high-demand periods where users with higher reliability scores receive priority access. The system also manages trip formation and sends intelligent balance notifications to ensure users have sufficient funds for confirmed rides, eliminating payment friction and reducing no-shows.
+  
+  **How it works technically:**
+  - **Priority Queue Algorithm:** During peak demand (rain, events), requests sorted by 60% reputation score + 25% request time + 15% urgency flags. Users see position: "You are #3 in queue. Your Gold status moved you up 5 positions"
+  - **Automatic Trip Formation:** When driver posts availability, system automatically selects highest-scored compatible passengers from waiting queue and forms trip group
+  - **Balance Notification Sequence:** Automated alerts at 24h, 12h, and 2h before ride: "Your ride with Juan tomorrow 7 AM is confirmed. Current balance: $8,000. Trip cost: $12,000. Please recharge $4,000"
+  - **Auto-Hold & Payment:** System places hold on balance when ride confirmed, automatically processes payment when ride completes (detected via geofencing at campus arrival)
+  - **Smart Recharge Recommendations:** System learns weekly ride frequency and suggests optimal amounts: "You typically take 8 rides/week (~$96,000). Recommended recharge: $80,000 for next week"
+
 
 ### 1.4 Evidence
 <img width="777" height="142" alt="image" src="https://github.com/user-attachments/assets/a3e4c64b-7e9c-4f06-a523-9c6005b2372a" />
