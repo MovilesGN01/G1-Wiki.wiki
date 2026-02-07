@@ -89,13 +89,16 @@ List and briefly describe the main ideas generated during the brainstorming proc
 ## 2. Idea Selection
 
 ### 2.1 Convergence Strategy
-To converge on a single idea, we used a decision matrix combining feasibility, impact, and alignment with user needs. Each proposed idea was evaluated using insights from interviews, empathy maps, and journey maps, and then discussed within the team to reach consensus.
+
+To converge on a single idea, the team used group discussion and informal voting. Ideas were compared based on how well they addressed user needs identified during interviews, empathy maps, and journey maps, as well as their feasibility within the course scope.
 
 ### 2.2 Selected Idea
+
 The selected idea for the semester project is a university-based carpooling application that connects students traveling to and from campus within a trusted academic community.
 
-### 2.3 Justification
-This idea was chosen because it showed the highest balance between feasibility and impact. User research revealed recurring pain points related to transportation cost, reliability, and safety. Compared to other alternatives, the selected solution directly addresses these issues while remaining technically achievable within the course scope and timeline.
+### 2.3 
+
+This idea was chosen because it directly responds to recurring transportation issues identified during user research, such as cost, reliability, and safety. Additionally, it was considered feasible to implement within the semester while providing clear value to the target users.
 ---
 
 ## 3. XY Empathy Maps
