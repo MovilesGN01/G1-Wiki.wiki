@@ -38,7 +38,7 @@ List and briefly describe the main ideas generated during the brainstorming proc
 
   - **Dynamic Availability Display:** Shows predicted wait times based on weather-adjusted demand
 
-- **Idea 2:**
+- **Idea 2:** The application includes a conversational assistant that provides personalized mobility suggestions based on the user’s current context. This chatbot helps users evaluate available transportation alternatives by considering factors such as location, time constraints, disruptions, and personal preferences. Instead of forcing users to manually compare options, the chatbot guides decision-making by suggesting the most convenient and reliable routes or alternatives for each situation, helping reduce uncertainty and stress during daily commuting.
 
 - **Idea 3:**
 
