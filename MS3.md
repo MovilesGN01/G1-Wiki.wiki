@@ -147,7 +147,7 @@ The situation highlights how recurring stress, lack of predictability, and safet
 
 ---
 
-### 4.2 Persona 2 – [Name]
+### 4.2 Persona 2 – Student Driver
 
 (Content following the same template)
 
