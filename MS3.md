@@ -13,7 +13,7 @@ List and briefly describe the main ideas generated during the brainstorming proc
 - Idea 2:
 - Idea 3:
 - Idea 4:
-- Idea 5:
+- Idea 5: To encourage responsible and reliable carpooling behavior, the app assigns students a reputation score derived from their past trips. This score unlocks different advantages, such as priority access to rides during high-demand periods, creating an incentive structure that benefits both drivers and passengers while strengthening trust within the university community.
 
 ### 1.4 Evidence
 Include screenshots or images of the brainstorming process (boards, notes, sketches, etc.).
