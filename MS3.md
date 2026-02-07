@@ -171,7 +171,7 @@ This persona represents a Uniandes undergraduate student who relies mainly on pu
 
 This persona represents a Uniandes undergraduate student who commutes daily to campus using his own car. He is motivated to reduce commuting costs and avoid driving alone, but is cautious about offering carpooling due to the lack of structured coordination and fear of losing control over his schedule. Reliability and clear expectations are essential for him, as any delay can impact his academic responsibilities. A trusted, university-based environment would make carpooling a more viable and attractive option for this profile.
 
-> [Persona 2](link_to_image)
+> [Persona 2](https://uniandes-my.sharepoint.com/:b:/g/personal/af_garciag1_uniandes_edu_co/IQDbW6JkuSVnRrciEvG_2HrUASxyYbcHrHGk7DUFaAmgkoA?e=Pgvf1U)
 
 
 ---
