@@ -214,15 +214,11 @@ This question enhances the driver's daily experience by providing smart matching
 ## BQ6
 
 **Business Question:**  
-[Write Type 3 question here]
+What percentage of users who receive the notification 30 minutes before the service cancel the service, compared to those who do not receive the notification?
 
 **Justification (Why Type 3?):**  
-[Must evaluate effectiveness of a feature]
+This question is Type 3 because it evaluates the effectiveness of the 30-minute notification feature, by comparing cancellation rates between users who receive it and those who do not. The results are used internally by us to guide feature improvement or roadmap decisions, rather than being presented directly to users or focused on monetizing data.
 
-**Data Sources:**  
--  
-
----
 
 ## BQ7
 
