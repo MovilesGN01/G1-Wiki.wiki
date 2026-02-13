@@ -54,26 +54,63 @@ By combining verification, predictable pricing, safety mechanisms, and automatio
 
 # 3. PAS Diagram (Problems – Alternatives – Solutions)
 
-⚠️ Minimum required for group of 5: 10 PAS
+## PAS 1
 
-[Insert PAS diagram image here – high resolution]
+**Problem:**  
+Users arrive late or do not show up after booking a ride, causing inefficiency and income loss for drivers.
 
----
+**Alternative:**  
+Keep the current booking model but send reminder notifications 10 minutes before departure.
 
-## 3.1 PAS Table (Minimum 10)
+**Solution:**  
+- Require ride confirmation 30 minutes before departure for users with repeated delays.  
+- Automatically cancel unconfirmed bookings.  
+- Track punctuality rate per user.  
+- Apply dynamic penalties (temporary booking restriction after ≥1 no-shows).
 
-| # | Problem | Alternative | Proposed Solution |
-|---|----------|------------|------------------|
-| 1 | P1 | A1 | S1 |
-| 2 | P2 | A2 | S2 |
-| 3 | P3 | A3 | S3 |
-| 4 | P4 | A4 | S4 |
-| 5 | P5 | A5 | S5 |
-| 6 | P6 | A6 | S6 |
-| 7 | P7 | A7 | S7 |
-| 8 | P8 | A8 | S8 |
-| 9 | P9 | A9 | S9 |
-| 10 | P10 | A10 | S10 |
+
+## PAS 2
+
+**Problem:**  
+Users prefer Transmilenio because it is predictable, even if uncomfortable, while carpooling feels uncertain and socially demanding.
+
+**Alternative:**  
+Promote carpooling through marketing campaigns highlighting comfort and lower cost.
+
+**Solution:**  
+- Show a departure countdown timer with a locked schedule.  
+- Display driver punctuality score (e.g., “97% on-time rate”).  
+- Show historical arrival accuracy (e.g., “arrives within ±5 min 92% of the time”).  
+- Auto-match users without requiring chat negotiation (chat remains optional).
+
+
+## PAS 3
+
+**Problem:**  
+Female students feel unsafe sharing rides with unknown drivers, especially during early morning or late-night trips, which discourages them from using carpooling services.
+
+**Alternative:**  
+They avoid carpooling and prefer public transportation or official ride-hailing apps because they perceive them as safer or more controlled environments.
+
+**Solution:**  
+- NFC-based university ID verification for both drivers and passengers.  
+- In-app “purple emergency button” that alerts university security and shares live ride location.  
+- Display verified university affiliation badge on user profiles.  
+- Allow users to restrict ride visibility by gender preference if desired.
+
+## PAS 4
+
+**Problem:**  
+Students avoid carpooling because coordinating rides requires social interaction (chatting, negotiating times, confirming availability), which feels time-consuming and mentally demanding for short daily trips.
+
+**Alternative:**  
+They rely on impersonal transportation systems such as Transmilenio because these options require no coordination, no negotiation, and no interaction with other users.
+
+**Solution:**  
+- Implement a fully automated matching system that does not require mandatory chat interaction.  
+- Enable one-tap seat reservation based on predefined driver schedules.  
+- Send automatic confirmation notifications without requiring negotiation.  
+- Include a “low-interaction mode” where communication is minimized unless strictly necessary.
 
 ---
 
