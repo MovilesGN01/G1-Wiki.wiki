@@ -112,6 +112,44 @@ They rely on impersonal transportation systems such as Transmilenio because thes
 - Send automatic confirmation notifications without requiring negotiation.  
 - Include a “low-interaction mode” where communication is minimized unless strictly necessary.
 
+
+## PAS 5
+
+** Problem:**
+Students cannot plan transportation in advance because they don't know if weather conditions tomorrow will make their usual option (walking, biking, TransMilenio) impractical, and checking informal carpooling groups the night before rarely shows available rides, forcing last-minute scrambling when rain starts.
+
+**Alternative:**
+They check weather forecasts manually each evening and hope to find rides in WhatsApp groups, but drivers rarely post availability more than a few hours in advance. When rain arrives unexpectedly, they either pay surge pricing on Uber/DiDi or endure overcrowded public transportation while trying to protect their laptops and belongings.
+
+**Solution:**
+
+- Integrate real-time weather API (OpenWeatherMap) to forecast Bogotá conditions 24-48 hours ahead.
+- Send proactive evening notifications: "Rain forecasted tomorrow 12-3 PM. Ride demand will increase 40%. 3 drivers already scheduled on your route. Reserve now?"
+- Display weather-adjusted wait time predictions in the app.
+- Encourage drivers to post availability earlier during forecasted bad weather with incentive messaging: "Rain tomorrow morning—high demand expected. Post your schedule now for premium requests."
+- Allow users to pre-book rides the night before with automatic matching when weather triggers high demand.
+
+
+## PAS 6
+
+**Problem:**
+Drivers and passengers face awkward, unsafe, and unreliable payment exchanges because informal carpooling relies on cash or manual bank transfers after rides, leading to delayed payments, non-payment incidents, and uncomfortable money conversations that create social friction and trust issues.
+
+**Alternative:**
+Passengers manually transfer money via Nequi, Daviplata, or cash immediately after arrival or promise to "send it later," which drivers must then track and follow up on. Some drivers avoid offering rides altogether because chasing payments is too much hassle. Passengers feel uncomfortable carrying exact cash or worry about making transfers while rushed to get to class.
+
+**Solution:**
+
+- Integrate digital payment platforms (Nequi, Daviplata, PSE) directly into the app.
+- Implement automatic payment hold when user confirms ride (funds reserved but not charged yet).
+- Process payment automatically when ride completes via geofencing detection at campus arrival.
+- Send balance reminder notifications: "Your ride tomorrow costs $12,000. Current balance: $8,000. Tap to recharge $4,000."
+- Provide instant payment confirmation to both driver and passenger with digital receipts.
+- Enable one-tap wallet recharge with recommended amounts based on weekly ride patterns: "You take ~8 rides/week. Recommended recharge: $100,000 for next week."
+- Display transaction history and monthly spending summaries for budget tracking.
+
+
+
 ---
 
 # 4. Context Canvas
