@@ -116,7 +116,7 @@ They rely on impersonal transportation systems such as Transmilenio because thes
 
 # 4. Context Canvas
 
-[Insert Context Canvas image – clear and readable]
+PDF : [Context Canvas](https://uniandes-my.sharepoint.com/:b:/g/personal/af_garciag1_uniandes_edu_co/IQAwCu2ZW2s3QIXI_VFJCz2BAXvOsB_DHKDyAjZkTsEZzxQ?e=qneVVE)
 
 ---
 
