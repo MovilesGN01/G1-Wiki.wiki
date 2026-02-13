@@ -148,10 +148,9 @@ This question measures a core operational metric of the system using raw telemet
 ## BQ2
 
 **Business Question:**  
-At which step of the ride booking flow do users most frequently abandon the process, and what is the average time spent before dropping off?
+¿Cuáles son los patrones de viaje de los usuarios (zonas de origen, horarios de salida preferidos y frecuencia por semana) y qué opciones de viajes recurrentes se les deberían recomendar en función de esos patrones?
 
 **Justification (Why Type 2?):**  
-This question identifies friction points within the booking flow to improve usability and reduce drop-offs. It directly supports UX optimization.
 
 
 ---
