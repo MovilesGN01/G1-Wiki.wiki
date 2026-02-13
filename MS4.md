@@ -135,10 +135,10 @@ PDF : [Context Canvas](https://uniandes-my.sharepoint.com/:b:/g/personal/af_garc
 ## BQ1
 
 **Business Question:**  
-What is the average time between ride request creation and successful driver-passenger match?
+What is the average API response time and failure rate of the ride-matching service during peak usage hours?
 
 **Justification (Why Type 1?):**  
-This question measures a core operational metric of the system using raw telemetry data (timestamps and matching logs). It evaluates system performance rather than user perception or strategic impact. Therefore, it belongs to Type 1 (App Telemetry).
+This question focuses on technical telemetry metrics of the application, specifically backend performance and system reliability. It evaluates response latency and failure rates rather than user perception or feature effectiveness. Since it measures raw operational system performance data, it belongs to Type 1 (App Telemetry).
  
 
 ---
@@ -148,9 +148,10 @@ This question measures a core operational metric of the system using raw telemet
 ## BQ2
 
 **Business Question:**  
-¿Cuáles son los patrones de viaje de los usuarios (zonas de origen, horarios de salida preferidos y frecuencia por semana) y qué opciones de viajes recurrentes se les deberían recomendar en función de esos patrones?
+What are the users’ commuting patterns (origin zones, preferred departure times, and frequency per week), and which recurring ride options should be recommended to them based on those patterns?
 
 **Justification (Why Type 2?):**  
+This question identifies user behavior patterns (when and from where they commute) so the app can improve the experience through personalized ride recommendations (e.g., suggested recurring rides, preferred zones/times). Since the primary goal is to enhance the user experience via recommendations derived from usage patterns, it belongs to Type 2.
 
 
 ---
