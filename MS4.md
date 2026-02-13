@@ -139,11 +139,7 @@ What is the average time between ride request creation and successful driver-pas
 
 **Justification (Why Type 1?):**  
 This question measures a core operational metric of the system using raw telemetry data (timestamps and matching logs). It evaluates system performance rather than user perception or strategic impact. Therefore, it belongs to Type 1 (App Telemetry).
-
-**Data Sources:**  
-- Ride request creation timestamps  
-- Driver confirmation timestamps  
-- Matching event logs  
+ 
 
 ---
 
@@ -157,10 +153,6 @@ At which step of the ride booking flow do users most frequently abandon the proc
 **Justification (Why Type 2?):**  
 This question identifies friction points within the booking flow to improve usability and reduce drop-offs. It directly supports UX optimization.
 
-**Data Sources:**  
-- Frontend interaction logs  
-- Session timestamps  
-- Booking flow event tracking  
 
 ---
 
