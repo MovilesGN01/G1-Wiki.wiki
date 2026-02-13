@@ -44,22 +44,11 @@ By combining verification, predictable pricing, safety mechanisms, and automatio
 
 ---
 
-# 2. Analytics Persona (Mandatory)
-
-⚠️ This is the NEW persona required for MS4.
+# 2. Analytics Persona 
 
 ## 2.1 Analytics Persona
 
-- **Name:**
-- **Role:**
-- **Organization:**
-- **Responsibilities:**
-- **Goals (data-related):**
-- **Decisions they need to make:**
-- **Pain points:**
-- **KPIs of interest:**
-- **Data needed:**
-- **Quote:**
+
 
 ---
 
