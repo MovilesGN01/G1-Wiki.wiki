@@ -118,33 +118,10 @@ They rely on impersonal transportation systems such as Transmilenio because thes
 
 [Insert Context Canvas image – clear and readable]
 
-## 4.1 Stakeholders
-- Stakeholder 1
-- Stakeholder 2
-- Stakeholder 3
-
-## 4.2 Environment
-[Describe institutional/technical context]
-
-## 4.3 Constraints
-- Technical
-- Legal
-- Organizational
-
-## 4.4 Objectives
-- Objective 1
-- Objective 2
-- Objective 3
-
-## 4.5 Key Activities
-- Activity 1
-- Activity 2
-
 ---
 
 # 5. Business Questions
 
-⚠ Required distribution:
 - Type 1 → 1 question  
 - Type 2 → 4 questions  
 - Type 3 → 3 questions  
@@ -167,7 +144,6 @@ This question measures a core operational metric of the system using raw telemet
 - Ride request creation timestamps  
 - Driver confirmation timestamps  
 - Matching event logs  
-- Backend matching service records  
 
 ---
 
