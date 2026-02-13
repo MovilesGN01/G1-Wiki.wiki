@@ -251,15 +251,11 @@ This question is Type 3 because it evaluates the effectiveness of the 30-minute 
 ## BQ9
 
 **Business Question:**  
-[Write Type 4 question here]
+What is the peak time for service demand, according to the area?
 
 **Justification (Why Type 4?):**  
-[Must measure impact or value generated from data]
+We can sell this information to the the University for their "bus service", knowing the peak time for service demand would help them to know if a route would be profitable on certain areas, this is information of value to them and this question is number 4 because the user does not get a benefit directly, we would get benefit from the user's data and other third-party companies, in this case Uniandes.
 
-**Data Sources:**  
--  
-
----
 
 # 🔴 TYPE 5 – Strategic / Combined (1 Question)
 
