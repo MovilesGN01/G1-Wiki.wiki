@@ -153,6 +153,20 @@ What are the users’ commuting patterns (origin zones, preferred departure time
 **Justification (Why Type 2?):**  
 This question identifies user behavior patterns (when and from where they commute) so the app can improve the experience through personalized ride recommendations (e.g., suggested recurring rides, preferred zones/times). Since the primary goal is to enhance the user experience via recommendations derived from usage patterns, it belongs to Type 2.
 
+## BQ3: 
+
+Which available rides tomorrow match the user's schedule and route preferences based on weather forecast and driver reputation?
+
+Justification (Why Type 2?):
+This question focuses on improving the daily user experience by providing personalized, proactive ride recommendations. The answer is presented directly to the user through push notifications or dashboard displays (e.g., "3 high-reputation drivers available tomorrow 7 AM on your Chapinero→Campus route. Rain forecasted afternoon - reserve now"). It uses internal data (user schedule, ride availability, driver reputation scores) combined with external data (weather API) to help guide the user's transportation planning. This directly addresses the pain point identified in our interviews where Daniel Cardozo expressed anxiety about not knowing if rides would be available the next day. The information empowers users to make informed decisions and reduces the daily cognitive burden of transportation coordination, which is a core Type 2 objective: improving direct user interaction and experience.
+
+## BQ4:
+
+Which passengers in the waiting queue have the highest compatibility scores and reliability history for a driver's recurring weekly schedule?
+
+Justification (Why Type 2?):
+This question enhances the driver's daily experience by providing smart matching suggestions that reduce coordination friction. The answer is displayed directly in the driver interface (e.g., "María (96% match - same program, punctual) and Carlos (91% match - mutual friends) requested Mon/Wed rides for 3 weeks. Create recurring schedule?"). It analyzes internal data (compatibility algorithm scores, past ride history, "no-show" tracking, ratings) to help drivers identify reliable passengers for recurring arrangements. This addresses Andrés' pain points about unpredictable demand and unreliable passengers from informal WhatsApp coordination. By presenting actionable intelligence within the app, it guides drivers toward building stable, recurring ride partnerships that optimize their weekly schedules. The focus is on improving the individual driver's interaction with the platform through personalized, helpful suggestions—a hallmark of Type 2 questions.
+
 
 ---
 
