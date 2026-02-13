@@ -6,21 +6,41 @@
 
 ## 1.1 Selected Problem
 
-[Describe clearly:
-- Who is affected?
-- Why this is a real problem?
-- What are the consequences?
-- Why it matters for the university/business?]
+### Selected Problem: Sustainable Transportation on a University Campus (Uniandes)
+
+Universidad de los Andes has a large community of students, faculty, and staff who commute to and from campus on a daily basis. This creates two connected issues: (1) a high dependency on inefficient transportation options (mainly public transport under peak-hour congestion) and (2) low adoption of sustainable alternatives such as organized carpooling or active mobility.  
+
+Based on our interviews focused on campus transportation, users commonly experience **stress and discomfort during public transportation**, especially due to overcrowding, unpredictable schedules, and tense interactions during peak hours. This directly affects how they arrive to campus: users report negative impacts on mood, energy levels, and readiness for classes or work. In addition, many students already attempt informal carpooling through group chats or community networks, but these methods are unreliable and require significant manual coordination, making it difficult to plan ahead or ensure availability.
+
+Even when users are interested in adopting more sustainable modes (carpooling, biking, scooters), they face strong barriers. The most frequent ones are **lack of safety and trust**, long commuting distances, the risk of moving with valuable belongings, and the absence of a structured, campus-trusted system that reduces uncertainty. As a result, users prioritize predictability over comfort or sustainability, repeatedly choosing familiar but stressful options because they “know it will get them there.”
+
+Overall, the problem is not simply a lack of sustainable options, but a lack of **accessible, reliable, and trusted coordination mechanisms** that allow the campus community to share rides efficiently, reduce single-occupancy trips, and improve the commuting experience.
 
 ---
 
 ## 1.2 Proposed Solution
 
-[Describe your mobile application:
-- Main functionalities
-- Target users
-- How it solves the problem
-- What makes it different from current alternatives]
+### Proposed Solution: University-Verified Carpooling App with Transparent Pricing and Safety Features
+
+To address the identified transportation challenges, we propose a **campus-specific carpooling platform** designed for the Uniandes community. The solution focuses on reducing uncertainty, improving safety, and making shared transportation easier than current informal alternatives, while promoting more sustainable commuting habits.
+
+The application enables students, faculty, and staff to coordinate shared rides **to and from campus** through a structured system where drivers can publish available seats and schedules, and passengers can join based on their location and timing needs. Unlike generic ride-sharing platforms, our solution is built around the realities of university commuting: recurring schedules, predictable routes, and the need for trust inside the community.
+
+Key elements that differentiate our solution include:
+
+- **NFC Identity Verification using the Uniandes ID card:** Users verify membership by scanning their physical university carnet via NFC during registration. This creates a verified network where all participants belong to the university, directly addressing the trust and safety concerns raised in interviews.
+
+- **Zone-Based Pricing for transparency:** Instead of complex dynamic pricing, the city is divided into zones (e.g., Chapinero, Usaquén, Kennedy). Rides are priced based on zone-to-zone travel, giving users predictable and understandable pricing and reducing negotiation friction.
+
+- **Safety Features (with emphasis on women’s safety):** The app includes an emergency “purple button” that, when activated, shares the ride’s live location and driver details with university security and opens a direct contact channel. This responds to strong safety concerns identified in our commuting interviews.
+
+- **Automated Waiting Queue and Matching:** Drivers can publish recurring schedules (e.g., Mon/Wed/Fri 7:30 AM from a zone). Passengers join a waiting queue, and when the driver confirms they are traveling that day, the system automatically matches seats with queued requests. This reduces coordination overhead and makes carpooling reliable without constant messaging.
+
+By combining verification, predictable pricing, safety mechanisms, and automation, the proposed solution aims to:
+- reduce the campus community’s dependence on single-occupancy vehicles,
+- decrease stress caused by overcrowded public transportation,
+- increase adoption of shared and sustainable mobility options,
+- and improve daily commuting quality through a low-effort, trusted experience.
 
 ---
 
