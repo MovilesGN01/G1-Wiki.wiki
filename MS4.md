@@ -115,7 +115,7 @@ They rely on impersonal transportation systems such as Transmilenio because thes
 
 ## PAS 5
 
-** Problem:**
+**Problem:**
 Students cannot plan transportation in advance because they don't know if weather conditions tomorrow will make their usual option (walking, biking, TransMilenio) impractical, and checking informal carpooling groups the night before rarely shows available rides, forcing last-minute scrambling when rain starts.
 
 **Alternative:**
