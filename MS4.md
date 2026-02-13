@@ -144,7 +144,7 @@ They rely on impersonal transportation systems such as Transmilenio because thes
 
 # 5. Business Questions
 
-⚠️ Required distribution:
+⚠ Required distribution:
 - Type 1 → 1 question  
 - Type 2 → 4 questions  
 - Type 3 → 3 questions  
@@ -153,42 +153,149 @@ They rely on impersonal transportation systems such as Transmilenio because thes
 
 ---
 
-## 5.1 Type 1 – App Telemetry (1)
+# 🔵 TYPE 1 – App Telemetry (1 Question)
 
-1. **BQ1:**  
-   - Type: 1  
-   - Description:  
-   - Why useful:  
-   - Data Source:  
+## BQ1
 
----
+**Business Question:**  
+What is the average time between ride request creation and successful driver-passenger match?
 
-## 5.2 Type 2 – User Experience Improvement (4)
+**Justification (Why Type 1?):**  
+This question measures a core operational metric of the system using raw telemetry data (timestamps and matching logs). It evaluates system performance rather than user perception or strategic impact. Therefore, it belongs to Type 1 (App Telemetry).
 
-2. **BQ2:**  
-3. **BQ3:**  
-4. **BQ4:**  
-5. **BQ5:**  
-
----
-
-## 5.3 Type 3 – New / Updated Features (3)
-
-6. **BQ6:**  
-7. **BQ7:**  
-8. **BQ8:**  
+**Data Sources:**  
+- Ride request creation timestamps  
+- Driver confirmation timestamps  
+- Matching event logs  
+- Backend matching service records  
 
 ---
 
-## 5.4 Type 4 – Benefits from Data (1)
+# 🟢 TYPE 2 – User Experience Improvement (4 Questions)
 
-9. **BQ9:**  
+## BQ2
+
+**Business Question:**  
+At which step of the ride booking flow do users most frequently abandon the process, and what is the average time spent before dropping off?
+
+**Justification (Why Type 2?):**  
+This question identifies friction points within the booking flow to improve usability and reduce drop-offs. It directly supports UX optimization.
+
+**Data Sources:**  
+- Frontend interaction logs  
+- Session timestamps  
+- Booking flow event tracking  
 
 ---
 
-## 5.5 Type 5 – Strategic / Combined (1)
+## BQ3
 
-10. **BQ10:**  
+**Business Question:**  
+[Write Type 2 question here]
+
+**Justification (Why Type 2?):**  
+[Must focus on improving user experience]
+
+**Data Sources:**  
+-  
+
+---
+
+## BQ4
+
+**Business Question:**  
+[Write Type 2 question here]
+
+**Justification (Why Type 2?):**  
+[Must focus on improving user experience]
+
+**Data Sources:**  
+-  
+
+---
+
+## BQ5
+
+**Business Question:**  
+[Write Type 2 question here]
+
+**Justification (Why Type 2?):**  
+[Must focus on improving user experience]
+
+**Data Sources:**  
+-  
+
+---
+
+# 🟡 TYPE 3 – New / Updated Features (3 Questions)
+
+## BQ6
+
+**Business Question:**  
+[Write Type 3 question here]
+
+**Justification (Why Type 3?):**  
+[Must evaluate effectiveness of a feature]
+
+**Data Sources:**  
+-  
+
+---
+
+## BQ7
+
+**Business Question:**  
+[Write Type 3 question here]
+
+**Justification (Why Type 3?):**  
+[Must evaluate effectiveness of a feature]
+
+**Data Sources:**  
+-  
+
+---
+
+## BQ8
+
+**Business Question:**  
+[Write Type 3 question here]
+
+**Justification (Why Type 3?):**  
+[Must evaluate effectiveness of a feature]
+
+**Data Sources:**  
+-  
+
+---
+
+# 🟣 TYPE 4 – Benefits from Data (1 Question)
+
+## BQ9
+
+**Business Question:**  
+[Write Type 4 question here]
+
+**Justification (Why Type 4?):**  
+[Must measure impact or value generated from data]
+
+**Data Sources:**  
+-  
+
+---
+
+# 🔴 TYPE 5 – Strategic / Combined (1 Question)
+
+## BQ10
+
+**Business Question:**  
+[Write Type 5 question here]
+
+**Justification (Why Type 5?):**  
+[Must combine multiple variables to support strategic decisions]
+
+**Data Sources:**  
+-  
+
 
 ---
 
