@@ -274,14 +274,6 @@ How can we dynamically reorder the waiting queue based on user reputation score,
 **Justification (Why Type 2?):**  
 This question focuses on improving the passenger’s direct experience inside the app by optimizing how the waiting queue operates. Instead of a static first-come, first-served model, the system would prioritize users with strong reliability indicators (high reputation score, consistent punctuality, frequent participation). The outcome is directly reflected in the interface (e.g., improved queue position or visible priority status), rewarding responsible behavior and reducing uncertainty. Since the purpose of the question is to enhance fairness, transparency, and perceived efficiency in the ride allocation process, it clearly belongs to Type 2 (Direct User Experience Improvement).
 
-**Data Sources:**  
-- User reputation score  
-- Punctuality records (on-time vs late arrivals)  
-- Ride participation frequency  
-- Queue position logs  
-- Average pickup waiting time  
-
----
 
 ---
 
@@ -304,12 +296,6 @@ What is the impact of introducing a reputation-based priority queue on ride conf
 **Justification (Why Type 3?):**  
 This question evaluates the effectiveness of a newly introduced feature: the reputation-based priority queue. It compares key performance indicators before and after the feature’s implementation to determine whether it increases ride confirmations and improves user retention. The results are not shown directly to users but are instead used internally to validate the feature, adjust the scoring logic, or refine the product roadmap. Since it assesses whether a specific feature generates measurable improvement in platform performance, it belongs to Type 3 (New / Updated Features).
 
-**Data Sources:**  
-- Ride confirmation rate (before vs after implementation)  
-- Weekly active users (WAU)  
-- User retention metrics  
-- Queue allocation system logs  
-- Reputation score distribution data  
 
 ---
 
