@@ -208,32 +208,6 @@ This question enhances the driver's daily experience by providing smart matching
 
 ---
 
-## BQ3
-
-**Business Question:**  
-[Write Type 2 question here]
-
-**Justification (Why Type 2?):**  
-[Must focus on improving user experience]
-
-**Data Sources:**  
--  
-
----
-
-## BQ4
-
-**Business Question:**  
-[Write Type 2 question here]
-
-**Justification (Why Type 2?):**  
-[Must focus on improving user experience]
-
-**Data Sources:**  
--  
-
----
-
 ## BQ5
 
 **Business Question:**  
