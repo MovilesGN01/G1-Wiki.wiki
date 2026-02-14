@@ -48,7 +48,7 @@ By combining verification, predictable pricing, safety mechanisms, and automatio
 
 ## 2.1 Analytics Persona
 
-
+Link: [Analytics Persona](https://drive.google.com/file/d/1g1GcxUORR5ZyJgHpXa1hP0fsGJHUulEs/view?usp=sharing)
 
 ---
 
