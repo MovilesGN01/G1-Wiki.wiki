@@ -350,8 +350,8 @@ This question is type 5 because it combines multiple platform mechanisms to eval
 
 # 6. Value–Data (VD) Map
 
-<img width="4543" height="3587" alt="VD MAP" src="https://github.com/user-attachments/assets/7cd959f6-e270-4f5d-9ce7-450d6755ba7c" />
-
+**PDF Link:** [VD MAP PDF](https://drive.google.com/file/d/121BHGIWKaV0v7Cu8QVF0QwWnbQhfX-iz/view?usp=drive_link)
+**Lucid Link:**[VD MAP Project](https://lucid.app/lucidchart/dc0ea81e-7d3f-4cd9-b42f-7ab9b8dfd3ab/edit?viewport_loc=-1931%2C-1259%2C7793%2C3531%2C0_0&invitationId=inv_f20d685f-3359-4692-86f1-e0a745637443)
 
 
 
