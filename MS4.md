@@ -148,6 +148,37 @@ Passengers manually transfer money via Nequi, Daviplata, or cash immediately aft
 - Enable one-tap wallet recharge with recommended amounts based on weekly ride patterns: "You take ~8 rides/week. Recommended recharge: $100,000 for next week."
 - Display transaction history and monthly spending summaries for budget tracking.
 
+## PAS 7
+
+**Problem:**
+Drivers experience inefficient seat allocation because last-minute cancellations leave empty seats that could have been filled by other interested passengers, reducing ride optimization and potential cost-sharing benefits.
+
+**Alternative:**
+Drivers informally overbook through WhatsApp groups or accept backup passengers “just in case,” which often creates confusion, duplicated reservations, and frustration when more passengers show up than available seats.
+
+**Solution:**
+
+- Implement a smart standby list that automatically fills canceled seats based on queue priority and compatibility score.
+- Send instant notifications to standby passengers: "A seat just became available for your 7:00 AM ride. Confirm within 3 minutes."
+- Allow drivers to enable controlled overbooking with automatic reassignment logic managed by the system.
+- Track historical cancellation timing patterns to predict high-risk rides and proactively recommend standby activation.
+- Display a “seat stability indicator” (e.g., "Low cancellation risk" or "High volatility ride") to improve transparency.
+
+## PAS 8
+
+**Problem:**
+Students do not perceive long-term value in consistently using the carpooling platform, leading to irregular usage patterns and difficulty building stable ride communities.
+
+**Alternative:**
+Users treat carpooling as a last-minute backup option instead of a habitual transportation solution, switching between TransMilenio, Uber, DiDi, or informal groups depending on convenience.
+
+**Solution:**
+
+- Introduce a tier-based loyalty system linked to reputation score (e.g., Bronze, Silver, Gold Rider levels).
+- Unlock progressive benefits such as priority matching, early booking access, or reduced service fees.
+- Display a monthly reliability summary: "You completed 18 rides this month with 100% punctuality."
+- Provide milestone achievements (e.g., 50 successful rides badge, 100 rides recognition).
+- Enable recurring ride subscriptions with automatic weekly booking for stable users.
 
 
 ---
