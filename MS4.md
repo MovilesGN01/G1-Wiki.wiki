@@ -188,10 +188,10 @@ Students do not trust new or unknown drivers because they lack social reference 
 Students rely only on close friends or known classmates for rides and ignore new driver offers, which limits the growth of the community of the application.
 
 **Solution:**
--Display mutual connections like shared classes, same major, same faculty, mutual friends, etc.
--Show number of completed rides and cumulative rating (e.g., “32 completed rides – 4.9★”).
--Highlight “New but Verified” badge for recently joined users with completed ID validation.
--Include short user bio section.
+- Display mutual connections like shared classes, same major, same faculty, mutual friends, etc.
+- Show number of completed rides and cumulative rating (e.g., “32 completed rides – 4.9★”).
+- Highlight “New but Verified” badge for recently joined users with completed ID validation.
+- Include short user bio section.
 
 ## PAS 10
 **Problem:**
@@ -201,11 +201,11 @@ There is an imbalance between ride supply and demand at specific time windows (e
 Students compete for limited rides during peak hours and default to alternative transportation (like Ube or TransMilenio), while drivers struggle to fill seats during low-demand periods.
 
 **Solution:**
--Implement dynamic incentive nudging for drivers during predicted high-demand windows.
--Offer time-based bonus points or reduced service fees for off-peak rides.
--Display demand forecast indicators (e.g., “High demand expected tomorrow 7 AM”).
--Suggest optimal posting times for drivers based on historical demand patterns.
--Use demand prediction models to proactively notify potential drivers.
+- Implement dynamic incentive nudging for drivers during predicted high-demand windows.
+- Offer time-based bonus points or reduced service fees for off-peak rides.
+- Display demand forecast indicators (e.g., “High demand expected tomorrow 7 AM”).
+- Suggest optimal posting times for drivers based on historical demand patterns.
+- Use demand prediction models to proactively notify potential drivers.
 
 ---
 
