@@ -211,8 +211,6 @@ This question enhances the driver's daily experience by providing smart matching
 
 ## BQ5
 
-## BQ5
-
 **Business Question:**  
 How can we dynamically reorder the waiting queue based on user reputation score, punctuality history, and ride frequency to reduce average pickup waiting time for reliable users?
 
@@ -240,8 +238,6 @@ What percentage of users who receive the notification 30 minutes before the serv
 **Justification (Why Type 3?):**  
 This question is Type 3 because it evaluates the effectiveness of the 30-minute notification feature, by comparing cancellation rates between users who receive it and those who do not. The results are used internally by us to guide feature improvement or roadmap decisions, rather than being presented directly to users or focused on monetizing data.
 
-
-## BQ7
 
 ## BQ7
 
