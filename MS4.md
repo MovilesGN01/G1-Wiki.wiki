@@ -302,13 +302,16 @@ This question evaluates the effectiveness of a newly introduced feature: the rep
 ## BQ8
 
 **Business Question:**  
-[Write Type 3 question here]
+What is the percentage of female user adoption and ride frequency after the introduction of the in-app emergency button and verified badge system during early morning and late-night hours?
 
 **Justification (Why Type 3?):**  
-[Must evaluate effectiveness of a feature]
+This question is type 3 because it evaluates the in-app emergency button actually changes user behavior. It measures adoption and frequency before vs after implementation, and its answer helps us to determine the relevance of the feature based on if it had a real impact on the app usage.
 
 **Data Sources:**  
--  
+- Female user registration rate
+- Ride frequency by time window
+- Feature usage logs
+- Retention rate by gender
 
 ---
 
@@ -328,13 +331,19 @@ We can sell this information to the the University for their "bus service", know
 ## BQ10
 
 **Business Question:**  
-[Write Type 5 question here]
+Which combination of reputation incentives, weather-based demand prediction, and dynamic queue prioritization generates the highest increase in weekly active users and ride completion rate without negatively affecting perceived fairness?
 
 **Justification (Why Type 5?):**  
-[Must combine multiple variables to support strategic decisions]
+This question is type 5 because it combines multiple platform mechanisms to evaluate their collective strategic impact on growth, retention, and system balance. It does not focus on a single feature but instead analyzes how multiple components interact to influence core business KPIs such as weekly active users, ride completion rate, and fairness perception. The results guide high-level strategic decisions regarding product direction, incentive structure, and platform governance.
 
 **Data Sources:**  
--  
+- Weekly active users
+- Ride completion rate
+- Reputation score distribution
+- Weather-triggered demand spikes
+- Queue allocation outcomes
+- User fairness perception survey results
+- Retention rate by cohort
 
 
 ---
