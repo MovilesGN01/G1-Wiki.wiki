@@ -307,12 +307,6 @@ What is the percentage of female user adoption and ride frequency after the intr
 **Justification (Why Type 3?):**  
 This question is type 3 because it evaluates the in-app emergency button actually changes user behavior. It measures adoption and frequency before vs after implementation, and its answer helps us to determine the relevance of the feature based on if it had a real impact on the app usage.
 
-**Data Sources:**  
-- Female user registration rate
-- Ride frequency by time window
-- Feature usage logs
-- Retention rate by gender
-
 ---
 
 # 🟣 TYPE 4 – Benefits from Data (1 Question)
@@ -335,15 +329,6 @@ Which combination of reputation incentives, weather-based demand prediction, and
 
 **Justification (Why Type 5?):**  
 This question is type 5 because it combines multiple platform mechanisms to evaluate their collective strategic impact on growth, retention, and system balance. It does not focus on a single feature but instead analyzes how multiple components interact to influence core business KPIs such as weekly active users, ride completion rate, and fairness perception. The results guide high-level strategic decisions regarding product direction, incentive structure, and platform governance.
-
-**Data Sources:**  
-- Weekly active users
-- Ride completion rate
-- Reputation score distribution
-- Weather-triggered demand spikes
-- Queue allocation outcomes
-- User fairness perception survey results
-- Retention rate by cohort
 
 
 ---
