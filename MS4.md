@@ -350,24 +350,10 @@ This question is type 5 because it combines multiple platform mechanisms to eval
 
 # 6. Value–Data (VD) Map
 
-[Insert VD Map image]
+<img width="4543" height="3587" alt="VD MAP" src="https://github.com/user-attachments/assets/7cd959f6-e270-4f5d-9ce7-450d6755ba7c" />
+
+
+
 
 ---
 
-## 6.1 Business Question – Data Mapping Table
-
-| Business Question | Type | Data Source | Metric | Decision Supported |
-|------------------|------|------------|--------|--------------------|
-| BQ1 | 1 | Telemetry | Metric | Decision |
-| BQ2 | 2 | Database | Metric | Decision |
-| ... | ... | ... | ... | ... |
-
----
-
-# 7. Formatting Checklist
-
-- Clear images (no pixelation)
-- Consistent formatting
-- All 10 BQ appear in VD Map
-- Minimum 10 PAS included
-- Analytics persona clearly defined
