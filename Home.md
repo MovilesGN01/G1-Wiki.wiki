@@ -30,9 +30,9 @@ This MS includes:
 
 ---
 
-### Sprint 1– Solution context and desig
+### Sprint 1 – Solution context and desig
 
-[📋 Go to Sprint 1 Deliverable](Sprint 1)
+[📋 Go to Sprint 1 Deliverable](SPRINT1)
 
 ## Team Members
 - Andres Felipe Garcia
