@@ -32,7 +32,7 @@ This MS includes:
 
 ### Sprint 1 – Solution context and desig
 
-[📋 Go to Sprint 1 Deliverable](SPRINT 1)
+[📋 Go to Sprint 1 Deliverable](SPRINT-1)
 
 ## Team Members
 - Andres Felipe Garcia
