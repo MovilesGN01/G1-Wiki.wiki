@@ -487,7 +487,17 @@ This question is type 5 because it combines multiple platform mechanisms to eval
 
 ---
 
-## FUNCTIONAL SCENARIOS
+
+# 7. Value–Data (VD) Map
+
+**PDF Link:** [VD MAP PDF](https://drive.google.com/file/d/121BHGIWKaV0v7Cu8QVF0QwWnbQhfX-iz/view?usp=drive_link)
+
+
+**Lucid Link:**[VD MAP Project](https://lucid.app/lucidchart/dc0ea81e-7d3f-4cd9-b42f-7ab9b8dfd3ab/edit?viewport_loc=-1931%2C-1259%2C7793%2C3531%2C0_0&invitationId=inv_f20d685f-3359-4692-86f1-e0a745637443)
+
+---
+
+## 8. FUNCTIONAL SCENARIOS
 
 ### FS1: Passenger reserves weather-aware ride
 **Context:** Daniel Cardozo is at home Monday evening at 9 PM studying for his Tuesday exam. He opens UniRide to check if rides are available for his 2 PM class tomorrow.
@@ -529,7 +539,7 @@ This question is type 5 because it combines multiple platform mechanisms to eval
 
 ---
 
-## QUALITY SCENARIOS
+## 9. QUALITY SCENARIOS
 
 ### QS1: Loss of internet connectivity during ride request
 **Scenario name:** Network disconnection while browsing and requesting rides
