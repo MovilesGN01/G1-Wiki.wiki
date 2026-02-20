@@ -303,11 +303,11 @@ Carlos López is the University Mobility & Sustainability Coordinator at Uniande
 > [Persona 3](https://drive.google.com/file/d/1g1GcxUORR5ZyJgHpXa1hP0fsGJHUulEs/view?usp=sharing)
 ---
 
-## 3. XY Empathy Maps
+## 5. XY Empathy Maps
 
 > Each empathy map corresponds to a **different prospective user** and follows the **official course template**.
 
-### 3.1 Empathy Map 1 – Daniel Alfonso Rudas Bohorquez
+### 5.1 Empathy Map 1 – Daniel Alfonso Rudas Bohorquez
 
 - **User: Naomy Moreno**
 
@@ -320,7 +320,7 @@ This empathy map describes Naomi’s **daily commuting routine** to and from Uni
 
 ---
 
-### 3.2 Empathy Map 2 – Edward Camilo Sánchez Novoa
+### 5.2 Empathy Map 2 – Edward Camilo Sánchez Novoa
 
 - **User: Naomy Moreno**
 
@@ -334,7 +334,7 @@ This empathy map represents a **different situation**, where Naomi reflects on w
 
 ---
 
-### 3.3 Empathy Map 3 – Carlos Daniel Santoyo Sanchez
+### 5.3 Empathy Map 3 – Carlos Daniel Santoyo Sanchez
 
 - **User: Daniel Cardozo**
 
@@ -346,7 +346,7 @@ The situation highlights how recurring stress, lack of predictability, and safet
 
 > **Empathy Map:** [Empathy Map 3](https://www.canva.com/design/DAHAkkSjoDQ/qE0pbaLSKqNLHLDAr29CPw/edit?utm_content=DAHAkkSjoDQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
-### 3.4 Empathy Map 4 – Andres Felipe Garcia
+### 5.4 Empathy Map 4 – Andres Felipe Garcia
 
 - **User: Daniel Cardozo**
 
@@ -357,7 +357,7 @@ Unlike empathy map 3 which captures post-experience reflection about whether to 
 
 > **Empathy Map:** [Empathy Map 4](https://www.canva.com/design/DAHAmNjzHUM/fH2XEkhI783OX0B1pXXABA/edit?utm_content=DAHAmNjzHUM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
-### 3.5 Empathy Map 5 – Juan Sebastian Ojeda Romero 
+### 5.5 Empathy Map 5 – Juan Sebastian Ojeda Romero 
 
 - **User: Darwin Torres**
 
