@@ -368,6 +368,125 @@ This empathy map represents a typical day in the life of Darwin, a student who m
 > **Empathy Map:** [Empathy Map 5](https://www.canva.com/design/DAHAjHsq8rs/np8rMKWD6F3NeCSruX2CnQ/edit?utm_content=DAHAjHsq8rs&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
 
+---
+# 5. Business Questions
+
+- Type 1 → 1 question  
+- Type 2 → 4 questions  
+- Type 3 → 3 questions  
+- Type 4 → 1 question  
+- Type 5 → 1 question  
+
+---
+
+# TYPE 1 – App Telemetry (1 Question)
+
+## BQ1
+
+**Business Question:**  
+What is the average API response time and failure rate of the ride-matching service during peak usage hours?
+
+**Justification (Why Type 1?):**  
+This question focuses on technical telemetry metrics of the application, specifically backend performance and system reliability. It evaluates response latency and failure rates rather than user perception or feature effectiveness. Since it measures raw operational system performance data, it belongs to Type 1 (App Telemetry).
+ 
+
+---
+
+#  TYPE 2 – User Experience Improvement (4 Questions)
+
+## BQ2
+
+**Business Question:**  
+What are the users’ commuting patterns (origin zones, preferred departure times, and frequency per week), and which recurring ride options should be recommended to them based on those patterns?
+
+**Justification (Why Type 2?):**  
+This question identifies user behavior patterns (when and from where they commute) so the app can improve the experience through personalized ride recommendations (e.g., suggested recurring rides, preferred zones/times). Since the primary goal is to enhance the user experience via recommendations derived from usage patterns, it belongs to Type 2.
+
+## BQ3: 
+
+**Business Question:**
+Which available rides tomorrow match the user's schedule and route preferences based on weather forecast and driver reputation?
+
+**Justification (Why Type 2?):**
+This question focuses on improving the daily user experience by providing personalized, proactive ride recommendations. The answer is presented directly to the user through push notifications or dashboard displays (e.g., "3 high-reputation drivers available tomorrow 7 AM on your Chapinero→Campus route. Rain forecasted afternoon - reserve now"). It uses internal data (user schedule, ride availability, driver reputation scores) combined with external data (weather API) to help guide the user's transportation planning. This directly addresses the pain point identified in our interviews where Daniel Cardozo expressed anxiety about not knowing if rides would be available the next day. The information empowers users to make informed decisions and reduces the daily cognitive burden of transportation coordination, which is a core Type 2 objective: improving direct user interaction and experience.
+
+## BQ4:
+
+**Business Question:**
+Which passengers in the waiting queue have the highest compatibility scores and reliability history for a driver's recurring weekly schedule?
+
+**Justification (Why Type 2?):**
+This question enhances the driver's daily experience by providing smart matching suggestions that reduce coordination friction. The answer is displayed directly in the driver interface (e.g., "María (96% match - same program, punctual) and Carlos (91% match - mutual friends) requested Mon/Wed rides for 3 weeks. Create recurring schedule?"). It analyzes internal data (compatibility algorithm scores, past ride history, "no-show" tracking, ratings) to help drivers identify reliable passengers for recurring arrangements. This addresses Andrés' pain points about unpredictable demand and unreliable passengers from informal WhatsApp coordination. By presenting actionable intelligence within the app, it guides drivers toward building stable, recurring ride partnerships that optimize their weekly schedules. The focus is on improving the individual driver's interaction with the platform through personalized, helpful suggestions—a hallmark of Type 2 questions.
+
+---
+
+## BQ5
+
+**Business Question:**  
+How can we dynamically reorder the waiting queue based on user reputation score, punctuality history, and ride frequency to reduce average pickup waiting time for reliable users?
+
+**Justification (Why Type 2?):**  
+This question focuses on improving the passenger’s direct experience inside the app by optimizing how the waiting queue operates. Instead of a static first-come, first-served model, the system would prioritize users with strong reliability indicators (high reputation score, consistent punctuality, frequent participation). The outcome is directly reflected in the interface (e.g., improved queue position or visible priority status), rewarding responsible behavior and reducing uncertainty. Since the purpose of the question is to enhance fairness, transparency, and perceived efficiency in the ride allocation process, it clearly belongs to Type 2 (Direct User Experience Improvement).
+
+
+---
+
+# TYPE 3 – New / Updated Features (3 Questions)
+
+## BQ6
+
+**Business Question:**  
+What percentage of users who receive the notification 30 minutes before the service cancel the service, compared to those who do not receive the notification?
+
+**Justification (Why Type 3?):**  
+This question is Type 3 because it evaluates the effectiveness of the 30-minute notification feature, by comparing cancellation rates between users who receive it and those who do not. The results are used internally by us to guide feature improvement or roadmap decisions, rather than being presented directly to users or focused on monetizing data.
+
+
+## BQ7
+
+**Business Question:**  
+What is the impact of introducing a reputation-based priority queue on ride confirmation rates and weekly active user retention compared to the previous first-come, first-served system?
+
+**Justification (Why Type 3?):**  
+This question evaluates the effectiveness of a newly introduced feature: the reputation-based priority queue. It compares key performance indicators before and after the feature’s implementation to determine whether it increases ride confirmations and improves user retention. The results are not shown directly to users but are instead used internally to validate the feature, adjust the scoring logic, or refine the product roadmap. Since it assesses whether a specific feature generates measurable improvement in platform performance, it belongs to Type 3 (New / Updated Features).
+
+
+---
+
+## BQ8
+
+**Business Question:**  
+What is the percentage of female user adoption and ride frequency after the introduction of the in-app emergency button and verified badge system during early morning and late-night hours?
+
+**Justification (Why Type 3?):**  
+This question is type 3 because it evaluates the in-app emergency button actually changes user behavior. It measures adoption and frequency before vs after implementation, and its answer helps us to determine the relevance of the feature based on if it had a real impact on the app usage.
+
+---
+
+#  TYPE 4 – Benefits from Data (1 Question)
+
+## BQ9
+
+**Business Question:**  
+What is the peak time for service demand, according to the area?
+
+**Justification (Why Type 4?):**  
+We can sell this information to the the University for their "bus service", knowing the peak time for service demand would help them to know if a route would be profitable on certain areas, this is information of value to them and this question is number 4 because the user does not get a benefit directly, we would get benefit from the user's data and other third-party companies, in this case Uniandes.
+
+
+#  TYPE 5 – Strategic / Combined (1 Question)
+
+## BQ10
+
+**Business Question:**  
+Which combination of reputation incentives, weather-based demand prediction, and dynamic queue prioritization generates the highest increase in weekly active users and ride completion rate without negatively affecting perceived fairness?
+
+**Justification (Why Type 5?):**  
+This question is type 5 because it combines multiple platform mechanisms to evaluate their collective strategic impact on growth, retention, and system balance. It does not focus on a single feature but instead analyzes how multiple components interact to influence core business KPIs such as weekly active users, ride completion rate, and fairness perception. The results guide high-level strategic decisions regarding product direction, incentive structure, and platform governance.
+
+
+---
+
 ## FUNCTIONAL SCENARIOS
 
 ### FS1: Passenger reserves weather-aware ride
