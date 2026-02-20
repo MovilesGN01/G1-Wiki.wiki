@@ -369,7 +369,7 @@ This empathy map represents a typical day in the life of Darwin, a student who m
 
 
 ---
-# 5. Business Questions
+## 6. Business Questions
 
 - Type 1 → 1 question  
 - Type 2 → 4 questions  
@@ -379,9 +379,9 @@ This empathy map represents a typical day in the life of Darwin, a student who m
 
 ---
 
-# TYPE 1 – App Telemetry (1 Question)
+## TYPE 1 – App Telemetry (1 Question)
 
-## BQ1
+### BQ1
 
 **Business Question:**  
 What is the average API response time and failure rate of the ride-matching service during peak usage hours?
@@ -392,9 +392,9 @@ This question focuses on technical telemetry metrics of the application, specifi
 
 ---
 
-#  TYPE 2 – User Experience Improvement (4 Questions)
+##  TYPE 2 – User Experience Improvement (4 Questions)
 
-## BQ2
+### BQ2
 
 **Business Question:**  
 What are the users’ commuting patterns (origin zones, preferred departure times, and frequency per week), and which recurring ride options should be recommended to them based on those patterns?
@@ -402,7 +402,7 @@ What are the users’ commuting patterns (origin zones, preferred departure time
 **Justification (Why Type 2?):**  
 This question identifies user behavior patterns (when and from where they commute) so the app can improve the experience through personalized ride recommendations (e.g., suggested recurring rides, preferred zones/times). Since the primary goal is to enhance the user experience via recommendations derived from usage patterns, it belongs to Type 2.
 
-## BQ3: 
+### BQ3: 
 
 **Business Question:**
 Which available rides tomorrow match the user's schedule and route preferences based on weather forecast and driver reputation?
@@ -410,7 +410,7 @@ Which available rides tomorrow match the user's schedule and route preferences b
 **Justification (Why Type 2?):**
 This question focuses on improving the daily user experience by providing personalized, proactive ride recommendations. The answer is presented directly to the user through push notifications or dashboard displays (e.g., "3 high-reputation drivers available tomorrow 7 AM on your Chapinero→Campus route. Rain forecasted afternoon - reserve now"). It uses internal data (user schedule, ride availability, driver reputation scores) combined with external data (weather API) to help guide the user's transportation planning. This directly addresses the pain point identified in our interviews where Daniel Cardozo expressed anxiety about not knowing if rides would be available the next day. The information empowers users to make informed decisions and reduces the daily cognitive burden of transportation coordination, which is a core Type 2 objective: improving direct user interaction and experience.
 
-## BQ4:
+### BQ4:
 
 **Business Question:**
 Which passengers in the waiting queue have the highest compatibility scores and reliability history for a driver's recurring weekly schedule?
@@ -420,7 +420,7 @@ This question enhances the driver's daily experience by providing smart matching
 
 ---
 
-## BQ5
+### BQ5
 
 **Business Question:**  
 How can we dynamically reorder the waiting queue based on user reputation score, punctuality history, and ride frequency to reduce average pickup waiting time for reliable users?
@@ -431,9 +431,9 @@ This question focuses on improving the passenger’s direct experience inside th
 
 ---
 
-# TYPE 3 – New / Updated Features (3 Questions)
+## TYPE 3 – New / Updated Features (3 Questions)
 
-## BQ6
+### BQ6
 
 **Business Question:**  
 What percentage of users who receive the notification 30 minutes before the service cancel the service, compared to those who do not receive the notification?
@@ -442,7 +442,7 @@ What percentage of users who receive the notification 30 minutes before the serv
 This question is Type 3 because it evaluates the effectiveness of the 30-minute notification feature, by comparing cancellation rates between users who receive it and those who do not. The results are used internally by us to guide feature improvement or roadmap decisions, rather than being presented directly to users or focused on monetizing data.
 
 
-## BQ7
+### BQ7
 
 **Business Question:**  
 What is the impact of introducing a reputation-based priority queue on ride confirmation rates and weekly active user retention compared to the previous first-come, first-served system?
@@ -453,7 +453,7 @@ This question evaluates the effectiveness of a newly introduced feature: the rep
 
 ---
 
-## BQ8
+### BQ8
 
 **Business Question:**  
 What is the percentage of female user adoption and ride frequency after the introduction of the in-app emergency button and verified badge system during early morning and late-night hours?
@@ -463,9 +463,9 @@ This question is type 3 because it evaluates the in-app emergency button actuall
 
 ---
 
-#  TYPE 4 – Benefits from Data (1 Question)
+##  TYPE 4 – Benefits from Data (1 Question)
 
-## BQ9
+### BQ9
 
 **Business Question:**  
 What is the peak time for service demand, according to the area?
@@ -474,9 +474,9 @@ What is the peak time for service demand, according to the area?
 We can sell this information to the the University for their "bus service", knowing the peak time for service demand would help them to know if a route would be profitable on certain areas, this is information of value to them and this question is number 4 because the user does not get a benefit directly, we would get benefit from the user's data and other third-party companies, in this case Uniandes.
 
 
-#  TYPE 5 – Strategic / Combined (1 Question)
+##  TYPE 5 – Strategic / Combined (1 Question)
 
-## BQ10
+### BQ10
 
 **Business Question:**  
 Which combination of reputation incentives, weather-based demand prediction, and dynamic queue prioritization generates the highest increase in weekly active users and ride completion rate without negatively affecting perceived fairness?
@@ -488,7 +488,7 @@ This question is type 5 because it combines multiple platform mechanisms to eval
 ---
 
 
-# 7. Value–Data (VD) Map
+## 7. Value–Data (VD) Map
 
 **PDF Link:** [VD MAP PDF](https://drive.google.com/file/d/121BHGIWKaV0v7Cu8QVF0QwWnbQhfX-iz/view?usp=drive_link)
 
