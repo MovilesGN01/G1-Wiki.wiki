@@ -538,6 +538,73 @@ This question is type 5 because it combines multiple platform mechanisms to eval
 **Outcome:** Andrés has a reliable, predictable weekly schedule with high-reputation passengers he's compatible with. No more daily WhatsApp coordination or last-minute cancellations. His commuting costs are optimized and income is guaranteed.
 
 ---
+### FS3: Passenger joins automated waiting queue for recurring ride
+
+**Context:**  
+Sofía has classes every Tuesday and Thursday at 10 AM. She prefers not to coordinate daily rides manually and wants a consistent driver from her zone (Usaquén).
+
+### Interaction Flow:
+
+1. Sofía opens UniRide and navigates to "Find Recurring Ride".
+2. She selects:
+   - Route: Usaquén → Campus
+   - Days: Tuesday & Thursday
+   - Time window: 8:30 AM – 9:00 AM
+3. The app displays:
+   - “No confirmed recurring schedules available yet.”
+   - Button: **Join Waiting Queue**
+4. Sofía taps "Join Waiting Queue".
+5. App confirms:
+   > "You are #2 in queue for Usaquén → Campus (Tue/Thu 8:30–9:00 AM). You'll be notified when a driver publishes a matching schedule."
+6. Two days later, Andrés creates a matching recurring schedule.
+7. The system automatically detects queue matches.
+8. Sofía receives notification:
+   > "Great news! A driver matching your recurring ride is available. Reserve your seat for 8 rides this month?"
+9. She reviews:
+   - Driver: Andrés (Gold Tier, 97% on-time)
+   - Compatibility: 92%
+   - Price: $12,000 per ride
+   - Total for 8 rides: $96,000
+10. She taps **Confirm Recurring Reservation**.
+11. Payment hold placed for first ride only (future rides charged after completion).
+
+**Outcome:**  
+Sofía secures predictable bi-weekly transportation without daily coordination.  
+The waiting queue system increases ride fill rate and reduces friction in schedule alignment.
+
+---
+
+### FS4: Driver cancels ride — automated reassignment with minimal disruption
+
+**Context:**  
+Carlos has reserved a 5 PM ride home with María. At 3:30 PM, María’s car battery fails unexpectedly.
+
+### Interaction Flow:
+
+1. María opens UniRide and taps "Cancel Ride".
+2. App prompts:
+   - “Select reason: [Vehicle Issue] [Personal Emergency] [Traffic Delay]”
+3. She selects **Vehicle Issue**.
+4. System confirms cancellation and:
+   - Automatically notifies affected passengers.
+   - Immediately triggers smart reallocation engine.
+5. Carlos receives notification:
+   > "Your 5 PM ride was canceled due to vehicle issue. We found 2 alternative rides departing within 15 minutes of your original time."
+6. Alternatives displayed ranked by:
+   - Route similarity
+   - Compatibility score
+   - Reputation
+   - On-time history
+7. Carlos selects new driver within 30 seconds.
+8. Original payment hold released.
+9. New hold placed automatically.
+
+**Outcome:**  
+Carlos secures an alternative ride within 2 minutes.  
+No manual searching, no WhatsApp panic, minimal stress.  
+Platform demonstrates reliability even in failure scenarios.
+
+---
 
 ## 9. QUALITY SCENARIOS
 
@@ -627,3 +694,83 @@ If driver cleared by investigation: Account reactivated only after mandatory saf
 University transportation office receives anonymized safety incident report for campus awareness (no personal details shared without consent)
 
 **Success criteria:** Alert triggered within 1 second. Police and emergency contacts notified immediately. Live GPS tracking maintained throughout incident. No visible indication to driver that panic button was pressed until safe resolution. Ada feels supported by immediate authority response. Complete audit trail maintained for legal proceedings.
+
+
+---
+
+### QS3: High demand surge during heavy rain (Scalability & Performance)
+
+**Scenario name:** Demand spike due to weather event  
+**Quality attributes involved:** Scalability, Performance, Availability, Elasticity
+
+### App status and context:
+
+- Time: Tuesday 11:45 AM
+- Weather API detects heavy rain forecast 12–3 PM.
+- 40% expected increase in ride demand.
+- Normally 120 concurrent users; spike expected to 600+.
+
+### Changes in context:
+
+- Push notifications sent to 2,000 users.
+- 500+ simultaneous ride searches within 2 minutes.
+- Drivers publishing last-minute availability.
+
+### System reaction:
+
+- Backend auto-scales server instances within 10 seconds.
+- Ride matching service shifts to high-priority queue mode.
+- Response time maintained under 1.5 seconds per request.
+- Weather-aware pricing suggestions calculated asynchronously.
+- Real-time dashboard alerts operations team: "Demand surge active".
+
+If load exceeds safe threshold:
+- Non-critical UI animations temporarily disabled.
+- Core functionality (search, reserve, payment hold) remains fully operational.
+
+**Success criteria:**
+
+- 95% of ride search requests processed in <2 seconds.
+- No downtime.
+- No lost ride requests.
+- Payment integrity maintained.
+
+---
+
+### QS4: Data privacy compliance and secure identity verification
+
+**Scenario name:** Protection of personal and ride data  
+**Quality attributes involved:** Security, Privacy, Compliance, Data Integrity
+
+### App status and context:
+
+María registers using NFC university ID verification.
+
+### Changes in context:
+
+- NFC card scanned.
+- University ID validated against institutional database.
+- Personal information retrieved.
+
+### System reaction:
+
+- NFC data encrypted in transit using TLS 1.3.
+- Only verification token stored (not raw university ID number).
+- Sensitive data (GPS history, emergency logs, audio recordings) encrypted at rest (AES-256).
+- Access control enforced:
+  - Drivers cannot see passenger phone numbers.
+  - Passengers cannot see driver personal address.
+- GPS ride history anonymized after 30 days for analytics use.
+- Audio emergency recordings accessible only with explicit legal authorization.
+- All data access events logged in audit trail.
+
+If suspicious login detected:
+- Multi-factor authentication triggered.
+- Account temporarily locked pending verification.
+
+**Success criteria:**
+
+- No raw university ID data stored.
+- Zero unauthorized data exposure.
+- All sensitive ride data encrypted.
+- Compliance with Colombian data protection regulations.
