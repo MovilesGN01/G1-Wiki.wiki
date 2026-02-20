@@ -275,6 +275,33 @@ PDF : [Context Canvas](https://uniandes-my.sharepoint.com/:b:/g/personal/af_garc
 
 ---
 
+## 4. YX Personas
+
+> Personas are derived from the empathy maps, following the **C2 workshop template**.
+
+### 4.1 Persona 1 – Student Passenger
+
+This persona represents a Uniandes undergraduate student who relies mainly on public transportation to commute to campus. She values predictability and simplicity in her daily routine, as frequent delays, overcrowding, and route disruptions directly affect her academic schedule and stress levels. Although she is open to alternative transportation options, she tends to avoid solutions that require excessive coordination or uncertainty, preferring reliable and low-effort ways to move within the university context.
+
+> [Persona 1](https://drive.google.com/file/d/1YTnrqfEaitaC7qmrAyI4AXhviKyojS1u/view?usp=sharing)
+
+---
+
+### 4.2 Persona 2 – Student Driver
+
+This persona represents a Uniandes undergraduate student who commutes daily to campus using his own car. He is motivated to reduce commuting costs and avoid driving alone, but is cautious about offering carpooling due to the lack of structured coordination and fear of losing control over his schedule. Reliability and clear expectations are essential for him, as any delay can impact his academic responsibilities. A trusted, university-based environment would make carpooling a more viable and attractive option for this profile.
+
+> [Persona 2](https://uniandes-my.sharepoint.com/:b:/g/personal/af_garciag1_uniandes_edu_co/IQDbW6JkuSVnRrciEvG_2HrUASxyYbcHrHGk7DUFaAmgkoA?e=Pgvf1U)
+
+
+---
+
+### 4.3 Persona 3 (Analytic) Sustainability Coordinator
+
+Carlos López is the University Mobility & Sustainability Coordinator at Uniandes, with over 12 years of experience in institutional planning and a Master’s degree in Environmental Engineering. He is responsible for measuring, analyzing, and improving the efficiency of campus mobility systems while aligning transportation strategies with the university’s sustainability goals. Carlos relies on structured mobility data and quantitative indicators to support evidence-based decisions, optimize transportation resources, and demonstrate measurable impact. However, he faces challenges due to the lack of centralized mobility data and limited behavioral insights about student transportation choices, which makes long-term planning and policy adjustments more complex.
+
+> [Persona 3](https://drive.google.com/file/d/1g1GcxUORR5ZyJgHpXa1hP0fsGJHUulEs/view?usp=sharing)
+
 ## FUNCTIONAL SCENARIOS
 
 ### FS1: Passenger reserves weather-aware ride
