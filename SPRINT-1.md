@@ -112,6 +112,166 @@ A structured mobility solution aligned with sustainability and community wellbei
 
 ---
 
+# 3. PAS Diagram (Problems – Alternatives – Solutions)
+
+## PAS 1
+
+**Problem:**  
+Users arrive late or do not show up after booking a ride, causing inefficiency and income loss for drivers.
+
+**Alternative:**  
+Keep the current booking model but send reminder notifications 10 minutes before departure.
+
+**Solution:**  
+- Require ride confirmation 30 minutes before departure for users with repeated delays.  
+- Automatically cancel unconfirmed bookings.  
+- Track punctuality rate per user.  
+- Apply dynamic penalties (temporary booking restriction after ≥1 no-shows).
+
+
+## PAS 2
+
+**Problem:**  
+Users prefer Transmilenio because it is predictable, even if uncomfortable, while carpooling feels uncertain and socially demanding.
+
+**Alternative:**  
+Promote carpooling through marketing campaigns highlighting comfort and lower cost.
+
+**Solution:**  
+- Show a departure countdown timer with a locked schedule.  
+- Display driver punctuality score (e.g., “97% on-time rate”).  
+- Show historical arrival accuracy (e.g., “arrives within ±5 min 92% of the time”).  
+- Auto-match users without requiring chat negotiation (chat remains optional).
+
+
+## PAS 3
+
+**Problem:**  
+Female students feel unsafe sharing rides with unknown drivers, especially during early morning or late-night trips, which discourages them from using carpooling services.
+
+**Alternative:**  
+They avoid carpooling and prefer public transportation or official ride-hailing apps because they perceive them as safer or more controlled environments.
+
+**Solution:**  
+- NFC-based university ID verification for both drivers and passengers.  
+- In-app “purple emergency button” that alerts university security and shares live ride location.  
+- Display verified university affiliation badge on user profiles.  
+- Allow users to restrict ride visibility by gender preference if desired.
+
+## PAS 4
+
+**Problem:**  
+Students avoid carpooling because coordinating rides requires social interaction (chatting, negotiating times, confirming availability), which feels time-consuming and mentally demanding for short daily trips.
+
+**Alternative:**  
+They rely on impersonal transportation systems such as Transmilenio because these options require no coordination, no negotiation, and no interaction with other users.
+
+**Solution:**  
+- Implement a fully automated matching system that does not require mandatory chat interaction.  
+- Enable one-tap seat reservation based on predefined driver schedules.  
+- Send automatic confirmation notifications without requiring negotiation.  
+- Include a “low-interaction mode” where communication is minimized unless strictly necessary.
+
+
+## PAS 5
+
+**Problem:**
+Students cannot plan transportation in advance because they don't know if weather conditions tomorrow will make their usual option (walking, biking, TransMilenio) impractical, and checking informal carpooling groups the night before rarely shows available rides, forcing last-minute scrambling when rain starts.
+
+**Alternative:**
+They check weather forecasts manually each evening and hope to find rides in WhatsApp groups, but drivers rarely post availability more than a few hours in advance. When rain arrives unexpectedly, they either pay surge pricing on Uber/DiDi or endure overcrowded public transportation while trying to protect their laptops and belongings.
+
+**Solution:**
+
+- Integrate real-time weather API (OpenWeatherMap) to forecast Bogotá conditions 24-48 hours ahead.
+- Send proactive evening notifications: "Rain forecasted tomorrow 12-3 PM. Ride demand will increase 40%. 3 drivers already scheduled on your route. Reserve now?"
+- Display weather-adjusted wait time predictions in the app.
+- Encourage drivers to post availability earlier during forecasted bad weather with incentive messaging: "Rain tomorrow morning—high demand expected. Post your schedule now for premium requests."
+- Allow users to pre-book rides the night before with automatic matching when weather triggers high demand.
+
+
+## PAS 6
+
+**Problem:**
+Drivers and passengers face awkward, unsafe, and unreliable payment exchanges because informal carpooling relies on cash or manual bank transfers after rides, leading to delayed payments, non-payment incidents, and uncomfortable money conversations that create social friction and trust issues.
+
+**Alternative:**
+Passengers manually transfer money via Nequi, Daviplata, or cash immediately after arrival or promise to "send it later," which drivers must then track and follow up on. Some drivers avoid offering rides altogether because chasing payments is too much hassle. Passengers feel uncomfortable carrying exact cash or worry about making transfers while rushed to get to class.
+
+**Solution:**
+
+- Integrate digital payment platforms (Nequi, Daviplata, PSE) directly into the app.
+- Implement automatic payment hold when user confirms ride (funds reserved but not charged yet).
+- Process payment automatically when ride completes via geofencing detection at campus arrival.
+- Send balance reminder notifications: "Your ride tomorrow costs $12,000. Current balance: $8,000. Tap to recharge $4,000."
+- Provide instant payment confirmation to both driver and passenger with digital receipts.
+- Enable one-tap wallet recharge with recommended amounts based on weekly ride patterns: "You take ~8 rides/week. Recommended recharge: $100,000 for next week."
+- Display transaction history and monthly spending summaries for budget tracking.
+
+## PAS 7
+
+**Problem:**
+Drivers experience inefficient seat allocation because last-minute cancellations leave empty seats that could have been filled by other interested passengers, reducing ride optimization and potential cost-sharing benefits.
+
+**Alternative:**
+Drivers informally overbook through WhatsApp groups or accept backup passengers “just in case,” which often creates confusion, duplicated reservations, and frustration when more passengers show up than available seats.
+
+**Solution:**
+
+- Implement a smart standby list that automatically fills canceled seats based on queue priority and compatibility score.
+- Send instant notifications to standby passengers: "A seat just became available for your 7:00 AM ride. Confirm within 3 minutes."
+- Allow drivers to enable controlled overbooking with automatic reassignment logic managed by the system.
+- Track historical cancellation timing patterns to predict high-risk rides and proactively recommend standby activation.
+- Display a “seat stability indicator” (e.g., "Low cancellation risk" or "High volatility ride") to improve transparency.
+
+## PAS 8
+
+**Problem:**
+Students do not perceive long-term value in consistently using the carpooling platform, leading to irregular usage patterns and difficulty building stable ride communities.
+
+**Alternative:**
+Users treat carpooling as a last-minute backup option instead of a habitual transportation solution, switching between TransMilenio, Uber, DiDi, or informal groups depending on convenience.
+
+**Solution:**
+
+- Introduce a tier-based loyalty system linked to reputation score (e.g., Bronze, Silver, Gold Rider levels).
+- Unlock progressive benefits such as priority matching, early booking access, or reduced service fees.
+- Display a monthly reliability summary: "You completed 18 rides this month with 100% punctuality."
+- Provide milestone achievements (e.g., 50 successful rides badge, 100 rides recognition).
+- Enable recurring ride subscriptions with automatic weekly booking for stable users.
+
+## PAS 9
+**Problem:**
+Students do not trust new or unknown drivers because they lack social reference points, which reduces adoption of the carpooling platform, especially during the early stages of deployment.
+
+**Alternative:**
+Students rely only on close friends or known classmates for rides and ignore new driver offers, which limits the growth of the community of the application.
+
+**Solution:**
+- Display mutual connections like shared classes, same major, same faculty, mutual friends, etc.
+- Show number of completed rides and cumulative rating (e.g., “32 completed rides – 4.9★”).
+- Highlight “New but Verified” badge for recently joined users with completed ID validation.
+- Include short user bio section.
+
+## PAS 10
+**Problem:**
+There is an imbalance between ride supply and demand at specific time windows (e.g., 6:30–8:00 AM and 6:00–8:00 PM). This causes ride scarcity during peak hours and idle capacity during off-peak hours.
+
+**Alternative:**
+Students compete for limited rides during peak hours and default to alternative transportation (like Ube or TransMilenio), while drivers struggle to fill seats during low-demand periods.
+
+**Solution:**
+- Implement dynamic incentive nudging for drivers during predicted high-demand windows.
+- Offer time-based bonus points or reduced service fees for off-peak rides.
+- Display demand forecast indicators (e.g., “High demand expected tomorrow 7 AM”).
+- Suggest optimal posting times for drivers based on historical demand patterns.
+- Use demand prediction models to proactively notify potential drivers.
+
+---
+
+
+
+
 ## FUNCTIONAL SCENARIOS
 
 ### FS1: Passenger reserves weather-aware ride
