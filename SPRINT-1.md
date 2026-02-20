@@ -269,8 +269,11 @@ Students compete for limited rides during peak hours and default to alternative 
 
 ---
 
+# 4. Context Canvas
 
+PDF : [Context Canvas](https://uniandes-my.sharepoint.com/:b:/g/personal/af_garciag1_uniandes_edu_co/IQAwCu2ZW2s3QIXI_VFJCz2BAXvOsB_DHKDyAjZkTsEZzxQ?e=qneVVE)
 
+---
 
 ## FUNCTIONAL SCENARIOS
 
