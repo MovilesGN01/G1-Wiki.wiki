@@ -301,6 +301,72 @@ This persona represents a Uniandes undergraduate student who commutes daily to c
 Carlos López is the University Mobility & Sustainability Coordinator at Uniandes, with over 12 years of experience in institutional planning and a Master’s degree in Environmental Engineering. He is responsible for measuring, analyzing, and improving the efficiency of campus mobility systems while aligning transportation strategies with the university’s sustainability goals. Carlos relies on structured mobility data and quantitative indicators to support evidence-based decisions, optimize transportation resources, and demonstrate measurable impact. However, he faces challenges due to the lack of centralized mobility data and limited behavioral insights about student transportation choices, which makes long-term planning and policy adjustments more complex.
 
 > [Persona 3](https://drive.google.com/file/d/1g1GcxUORR5ZyJgHpXa1hP0fsGJHUulEs/view?usp=sharing)
+---
+
+## 3. XY Empathy Maps
+
+> Each empathy map corresponds to a **different prospective user** and follows the **official course template**.
+
+### 3.1 Empathy Map 1 – Daniel Alfonso Rudas Bohorquez
+
+- **User: Naomy Moreno**
+
+**Situation description**
+
+This empathy map describes Naomi’s **daily commuting routine** to and from University under normal conditions. It focuses on her usual experience using Transmilenio, including overcrowding, discomfort, and the strategies she has developed over time to adapt to an unreliable transportation system. The map captures how she navigates her routine commute despite these challenges.
+
+
+> **Empathy Map:** [Empathy Map 1](https://www.canva.com/design/DAHAa02bkCM/xeWmX4--4ih1UaxPa-IjHg/edit)
+
+---
+
+### 3.2 Empathy Map 2 – Edward Camilo Sánchez Novoa
+
+- **User: Naomy Moreno**
+
+**Situation description**
+
+This empathy map represents a **different situation**, where Naomi reflects on whether her current commuting strategy is sustainable after repeatedly experiencing transportation uncertainty. Instead of focusing on a specific trip, this map explores her thoughts, emotions, and behaviors when considering whether to change her commuting habits or continue adapting to an unreliable system.
+
+
+> **Empathy Map:** [Empathy Map 2](https://www.canva.com/design/DAHAlJ_iiVU/h8oXYVelZrWJEVBsBnas5A/edit?utm_content=DAHAlJ_iiVU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
+
+---
+
+### 3.3 Empathy Map 3 – Carlos Daniel Santoyo Sanchez
+
+- **User: Daniel Cardozo**
+
+**Situation description**
+
+This empathy map represents the situation of a university student at Universidad de los Andes who reflects on his daily commuting experience after repeatedly facing overcrowded public transportation, safety concerns, and uncertainty in ride availability. Rather than focusing on a single trip, the map captures his thoughts, emotions, and behaviors as he evaluates whether to continue relying on informal carpooling and public transportation or switch to a more structured and secure carpooling solution within the university community.
+
+The situation highlights how recurring stress, lack of predictability, and safety considerations influence his motivation to seek a more comfortable and reliable transportation alternative, even if sustainability is a secondary concern compared to practicality and security.
+
+> **Empathy Map:** [Empathy Map 3](https://www.canva.com/design/DAHAkkSjoDQ/qE0pbaLSKqNLHLDAr29CPw/edit?utm_content=DAHAkkSjoDQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
+### 3.4 Empathy Map 4 – Andres Felipe Garcia
+
+- **User: Daniel Cardozo**
+
+**Situation description**
+
+This empathy map represents the planning moment that occurs the evening before Daniel Cardozo's afternoon commute to Universidad de los Andes. It is Monday evening at 9 PM, and he needs to attend classes Tuesday afternoon starting at 2 PM. He opens the informal carpooling WhatsApp group to check if anyone is offering rides for Tuesday afternoon from his neighborhood to campus. After scrolling through recent messages, he realizes there are no available seats for the time window he needs (around 12:30 PM - 1:30 PM departure). He now faces the decision of what to do: should he keep checking the group periodically hoping someone posts availability, or should he accept that he'll need to use public transportation and start planning that route instead?
+Unlike empathy map 3 which captures post-experience reflection about whether to change his overall transportation approach, this map captures Daniel Cardozo's pre-commute planning anxiety and decision-making process—the mental and emotional load that happens every single evening as he tries to coordinate the next day's transportation. This situation highlights how the lack of structured, predictable carpooling creates ongoing cognitive stress and forces daily logistical problem-solving, even during personal time that should be used for rest or study.
+
+> **Empathy Map:** [Empathy Map 4](https://www.canva.com/design/DAHAmNjzHUM/fH2XEkhI783OX0B1pXXABA/edit?utm_content=DAHAmNjzHUM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
+### 3.5 Empathy Map 5 – Juan Sebastian Ojeda Romero 
+
+- **User: Darwin Torres**
+
+**Situation description**
+
+This empathy map represents a typical day in the life of Darwin, a student who mainly uses carpooling services via WhatsApp groups to commute to campus, but also uses public transport only when is really necessary (because he does not like it). This map shows his gratification on using a service that adapts to his budget that also is secure, but also shows his dissatisfaction with the discomfort of using WhatsApp groups to ask for carpooling services, and some difficulties on the process itself.
+
+> **Empathy Map:** [Empathy Map 5](https://www.canva.com/design/DAHAjHsq8rs/np8rMKWD6F3NeCSruX2CnQ/edit?utm_content=DAHAjHsq8rs&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
 
 ## FUNCTIONAL SCENARIOS
 
