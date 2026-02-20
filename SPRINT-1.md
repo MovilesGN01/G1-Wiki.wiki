@@ -112,7 +112,7 @@ A structured mobility solution aligned with sustainability and community wellbei
 
 ---
 
-# 3. PAS Diagram (Problems – Alternatives – Solutions)
+# 2. PAS Diagram (Problems – Alternatives – Solutions)
 
 ## PAS 1
 
