@@ -484,6 +484,39 @@ Which combination of reputation incentives, weather-based demand prediction, and
 **Justification (Why Type 5?):**  
 This question is type 5 because it combines multiple platform mechanisms to evaluate their collective strategic impact on growth, retention, and system balance. It does not focus on a single feature but instead analyzes how multiple components interact to influence core business KPIs such as weekly active users, ride completion rate, and fairness perception. The results guide high-level strategic decisions regarding product direction, incentive structure, and platform governance.
 
+## Aditional BQ
+
+### BQ11
+
+**Business Question:** 
+What is the average GPS tracking polling frequency, battery consumption rate, and network bandwidth usage during active rides when the emergency panic button system is activated versus normal ride tracking mode?
+
+**Justification (Why Type 1?):**
+This question focuses on measuring raw technical performance metrics of the emergency system infrastructure. It evaluates system telemetry data: how often the app polls GPS coordinates (from standard 10-second intervals to emergency mode's 2-second intervals as documented in QS2), the resulting impact on device battery drain, and network data consumption during critical safety incidents. This is pure app telemetry analysis measuring operational system performance under different states (normal vs. emergency mode), rather than user behavior, feature adoption, or business outcomes. The data helps the development team optimize the emergency response system's technical implementation—for example, determining if 2-second GPS polling is sustainable or if it drains batteries too quickly, potentially leaving users without phone power during emergencies. Since this measures backend infrastructure performance and resource consumption patterns, it belongs to Type 1 (App Telemetry).
+
+### BQ12
+
+**Business Question:** 
+What is the adoption rate and completion success rate of the NFC university ID verification feature during onboarding in the first 8 weeks post-launch, comparing students who attempt NFC verification versus those who choose the manual document upload alternative?
+
+**Justification (Why Type 3?):** 
+This question evaluates the effectiveness of the NFC-based identity verification feature introduced as UniRide's primary onboarding mechanism (documented in QS4 and personas). It measures two critical performance indicators for this specific feature: (1) adoption rate—what percentage of new users choose NFC verification when presented with the option, and (2) completion success rate—of those who attempt NFC verification, how many successfully complete the process versus abandoning it due to technical difficulties (incompatible devices, scanning errors, university database connection issues). The comparison against the manual upload alternative reveals whether the NFC feature actually improves onboarding efficiency or creates friction. The 8-week timeframe allows the team to track initial adoption trends and identify technical issues requiring fixes. These results are used internally by the product team to decide whether to: maintain NFC as the primary method, improve the scanning UX based on failure patterns, or promote the manual alternative for users with incompatible devices. The insights directly inform the product roadmap for onboarding optimization. Since this assesses a newly implemented feature's real-world performance and guides future feature investment decisions, it belongs to Type 3 (New / Updated Features).
+
+### BQ13
+
+**Business Question:**
+What are the peak demand corridors (origin-destination pairs) and time windows with the highest concentration of unmatched ride requests (passengers in queue without driver assignment) that could be packaged and sold to TransMilenio as route optimization intelligence for their feeder bus network?
+
+**Justification (Why Type 4?):**
+This question extracts monetizable insights from user behavioral data to generate revenue from a third-party buyer (TransMilenio, Bogotá's public transportation authority). It analyzes UniRide's internal demand data—specifically, ride requests that go unfulfilled because no drivers are available on certain routes at certain times. This "unmet demand" data has direct commercial value to TransMilenio: knowing that 150+ students need rides from Chapinero to Campus every Monday/Wednesday at 7 AM but UniRide drivers can't cover the demand reveals a gap in the public transportation network where TransMilenio could deploy new feeder bus routes or increase frequency on existing routes. The question identifies which geographic corridors and time slots have the most consistent unmet demand, creating a data product that UniRide can sell as a quarterly report or API subscription. The users (students requesting rides) receive no direct benefit—they don't get better ride availability from UniRide; instead, their behavioral data is aggregated and anonymized to inform TransMilenio's infrastructure planning decisions. This represents a classic data monetization strategy where user-generated demand patterns become a revenue stream through third-party sales, which is the defining characteristic of Type 4 (Benefits from Data).
+
+### BQ14
+**Business Question:** 
+How does the combination of weather-triggered push notifications (rain forecast alerts 2 hours before expected downpour), reputation-based queue prioritization (higher scores = faster matching), and surge pricing incentives for drivers (1.3x payment during rain) collectively impact weekly active user retention, average wait time reduction, and platform revenue per rainy day compared to baseline performance during non-rainy periods?
+
+**Justification (Why Type 5?):** 
+This question is Type 5 because it evaluates the strategic interaction of multiple interconnected platform mechanisms rather than measuring a single feature in isolation. It combines three distinct systems documented in the wiki: (1) weather-based proactive notifications (mentioned in QS3 and BQ3—the app detects rain forecasts and alerts users to reserve rides early), (2) reputation-driven queue prioritization (mentioned in BQ5 and empathy maps—reliable users get matched faster), and (3) dynamic pricing incentives (implied in the business model—drivers earn more during high-demand weather events to increase supply). The question measures their collective strategic impact on three high-level business KPIs: user retention (do students keep using UniRide when they know rain notifications help them plan ahead?), operational efficiency (does the combination reduce average wait times by balancing supply and demand?), and monetization (does surge pricing during rain generate significantly more revenue without hurting user satisfaction due to prioritization and advance warnings?). This is not about evaluating whether the notification feature works or whether surge pricing attracts drivers—it's about understanding how these features work together as a cohesive strategy to make the platform resilient and profitable during predictable demand spikes (rainy days in Bogotá). The results guide executive-level decisions about resource allocation: should UniRide invest more in weather prediction APIs, refine the reputation algorithm, or adjust surge multipliers? Since it analyzes cross-feature synergies to inform strategic product direction and business model optimization, it belongs to Type 5 (Strategic / Combined).
+
 
 ---
 
