@@ -1118,6 +1118,7 @@ Tracking accuracy:
   - < 15s in low power mode, without losing ride state
 No missed ride completion detection in ≥ 99.5% of rides
 
+---
 ### QS9: Recurring Ride Stability Under Driver Cancellation
 
 **Scenario name:** Recurring driver cancels 3 hours before departure
@@ -1147,6 +1148,7 @@ Andrés cancels today’s ride due to vehicle issue. 4 passengers are automatica
 * There are no duplicate charges after cancellation.
 * Trust score is recalculated correctly.
 
+---
 ### QS10: Reputation Score Manipulation Attempt
 
 **Scenario name:** User attempts to artificially inflate reputation through coordinated ratings
