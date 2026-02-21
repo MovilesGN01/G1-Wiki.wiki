@@ -639,6 +639,64 @@ Platform demonstrates reliability even in failure scenarios.
 
 ---
 
+### FS5: Passenger splits recurring ride cost automatically
+
+**Context:**  
+Valentina shares a recurring Monday 8 AM ride from Cedritos to campus with Camila and Laura. They want to split the monthly cost evenly without manually transferring money after each ride.
+
+### Interaction Flow:
+
+1. Valentina opens UniRide and navigates to "My Recurring Rides".
+2. She selects the Monday 8 AM recurring ride with driver Andrés.
+3. She taps "Split Cost with Friends".
+4. App displays:
+   - “Select passengers to split this recurring ride.”
+5. Valentina selects Camila and Laura.
+6. System calculates automatically:
+   - “$12,000 per ride ÷ 3 passengers = $4,000 per person.”
+   - “Monthly total per passenger: $4,000 × 8 rides = $32,000.”
+7. She taps "Confirm Split".
+8. Camila and Laura receive notification:
+   > "Valentina proposes splitting the recurring ride cost equally. Accept automatic split payments?"
+9. Both tap "Accept".
+10. System updates payment configuration:
+    - Each passenger charged individually after each completed ride.
+    - Driver still receives full $12,000 per ride.
+
+**Outcome:**  
+No manual transfers, no reminders, no social friction.  
+Driver receives full payment automatically.  
+Group coordination is simplified and fully automated.
+
+---
+### FS6: Driver updates price based on demand recommendation
+
+**Context:**  
+Andrés notices that heavy rain is forecasted for Wednesday morning. He wants to adjust his recurring ride price fairly while staying competitive.
+
+### Interaction Flow:
+
+1. Andrés opens UniRide and navigates to "My Published Rides".
+2. He selects his Wednesday 7:30 AM ride.
+3. App displays demand indicator:
+   - “High demand expected (Rain forecast). +35% ride search increase predicted.”
+4. System suggests:
+   - “Recommended price range: $13,000 – $14,500.”
+5. Current price displayed: $12,000.
+6. Andrés taps "Update Price".
+7. He sets new price to $13,500.
+8. App shows projected impact:
+   - “Estimated seat fill rate: 92%.”
+   - “Projected revenue: $40,500 (3 seats).”
+9. Andrés taps "Confirm Update".
+10. Passengers with existing reservations receive notification:
+    > "Price updated due to weather-adjusted demand. Review or cancel within 2 hours without penalty."
+
+**Outcome:**  
+Dynamic pricing remains transparent and fair.  
+Drivers can respond to demand responsibly.  
+Passengers are informed and protected from unexpected changes.
+
 ## 9. QUALITY SCENARIOS
 
 ### QS1: Loss of internet connectivity during ride request
@@ -807,3 +865,85 @@ If suspicious login detected:
 - Zero unauthorized data exposure.
 - All sensitive ride data encrypted.
 - Compliance with Colombian data protection regulations.
+---
+### QS5: GPS location drift during active ride
+
+**Scenario name:** GPS signal instability in dense urban area  
+**Quality attributes involved:** Reliability, Accuracy, Availability, User Trust
+
+### App status and context:
+
+María is driving Carlos to campus at 8:10 AM.  
+Ride is active and GPS tracking is enabled.  
+They enter an underground parking exit area near downtown Bogotá.
+
+### Changes in context:
+
+- GPS signal weakens due to urban infrastructure interference.
+- Location updates become inconsistent.
+- ETA fluctuates unexpectedly from 5 minutes to 12 minutes.
+- Live map shows slight route deviation.
+
+### System reaction:
+
+- App detects GPS confidence drop (<70% accuracy threshold).
+- Switches to hybrid positioning:
+  - Combines last known GPS.
+  - Uses accelerometer + gyroscope movement prediction.
+  - Cross-references road network constraints.
+- Displays subtle banner:
+  > “Location accuracy temporarily reduced. Adjusting ETA.”
+- Prevents false route deviation alerts.
+- Maintains stable ETA range using predictive smoothing algorithm.
+- Once GPS signal stabilizes:
+  - Restores full-precision tracking.
+  - Recalculates ETA within 2 seconds.
+  - Removes accuracy banner.
+
+**Success criteria:**
+
+- No false safety alerts triggered.
+- ETA does not fluctuate excessively.
+- Ride tracking remains visually stable.
+- Passenger trust preserved despite GPS instability.
+---
+### QS6: Simultaneous high-volume ride confirmations at peak hour
+
+**Scenario name:** Concurrent ride confirmations during morning peak  
+**Quality attributes involved:** Scalability, Performance, Consistency, Availability
+
+### App status and context:
+
+Time: 7:00 AM Monday.  
+Morning peak hour.  
+350 passengers browsing available rides.  
+120 drivers with active departures between 7:15–7:45 AM.
+
+### Changes in context:
+
+- 180 passengers attempt to confirm rides within 60 seconds.
+- Multiple confirmations target overlapping seat availability.
+- Payment holds initiated simultaneously.
+
+### System reaction:
+
+- Backend activates atomic seat-lock mechanism:
+  - Seat temporarily locked for 10 seconds during confirmation.
+- First confirmed payment hold secures the seat.
+- Subsequent requests for same seat receive:
+  > “Seat no longer available. Here are similar rides.”
+- Payment processing handled via asynchronous queue.
+- 95% of confirmation responses delivered in <1.5 seconds.
+- Real-time dashboard monitors seat conflict rate.
+- No double-bookings allowed.
+
+If system load exceeds threshold:
+- Non-essential analytics temporarily deprioritized.
+- Core functions (search, reserve, payment hold) prioritized.
+
+**Success criteria:**
+
+- Zero double seat assignments.
+- Payment integrity maintained.
+- Average confirmation response time under 2 seconds.
+- No system downtime during peak concurrency.
