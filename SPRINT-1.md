@@ -705,23 +705,24 @@ Andrés (driver) arrives at the agreed pickup point in Chicó at 7:25 AM for his
 
 ### Interaction Flow:
 
-1.Andrés taps “I’m at pickup”.
-2.App starts a pickup window timer (e.g., 5 minutes) and sends passengers a push:
-  -“Your driver has arrived. Check in within 5 minutes to keep your seat.”
-3.Passenger must Check in using:
-  -Geofence validation (within 150m of pickup), and
-  -One-tap “I’m here”, plus optional QR scan shown on Andrés’ phone (fast anti-fraud).
-4.One passenger does not check in after 5 minutes:
-  -App marks seat as at risk at minute 4 (gentle warning).
-  -At minute 5, app releases the seat, flags as no-show, and triggers a penalty rule (e.g., temporary booking restriction or punctuality score impact).
-5.System automatically offers the freed seat to the top standby passenger:
-  -“Seat available now for Chicó → Campus departing in 4 minutes. Confirm in 60 seconds.”
-6.If standby accepts:
-  -App places a payment hold (or confirms payment method),
-  -Updates driver’s passenger list instantly.
+1. Andrés taps “I’m at pickup”.
+2. App starts a pickup window timer (e.g., 5 minutes) and sends passengers a push:
+   - “Your driver has arrived. Check in within 5 minutes to keep your seat.”
+3. Passenger must Check in using:
+   - Geofence validation (within 150m of pickup), and
+   - One-tap “I’m here”, plus optional QR scan shown on Andrés’ phone (fast anti-fraud).
+4. One passenger does not check in after 5 minutes:
+   - App marks seat as at risk at minute 4 (gentle warning).
+   - At minute 5, app releases the seat, flags as no-show, and triggers a penalty rule (e.g., temporary booking restriction or punctuality score impact).
+5. System automatically offers the freed seat to the top standby passenger:
+   - “Seat available now for Chicó → Campus departing in 4 minutes. Confirm in 60 seconds.”
+6. If standby accepts:
+   - App places a payment hold (or confirms payment method),
+   - Updates driver’s passenger list instantly.
 
 **Outcome:**  
 Drivers lose fewer trips to late/no-show passengers; passengers learn a predictable “airport-style” check-in flow; overall fill rate improves without WhatsApp coordination.
+
 ---
 ### FS8: Driver updates price based on demand recommendation
 
@@ -730,22 +731,71 @@ María (driver) and Daniel (passenger) arrive on campus at 1:46 PM. The ride was
 
 ### Interaction Flow:
 
-1.Driver taps “End ride” (enabled only when near destination geofence).
-2.Passenger receives confirmation prompt:
-  -“Ride completed?” [Yes] [Report Issue]
-3.If passenger taps Yes:
-  -System captures the payment (converts hold → charge).
-  -Generates a digital receipt showing: route, time, price, commission, and total.
-4.App prompts a 2-step rating:
-  -Safety/comfort rating (1–5)
-  -Punctuality rating (on-time / late / early)
-5.If passenger taps Report Issue:
-  -App opens a lightweight flow: Late arrival / Unsafe behavior / Wrong route / Other
-  -Creates a ticket and places the charge in “pending review” if needed (policy-defined).
+1. Driver taps “End ride” (enabled only when near destination geofence).
+2. Passenger receives confirmation prompt:
+   - “Ride completed?” [Yes] [Report Issue]
+3. If passenger taps Yes:
+   - System captures the payment (converts hold → charge).
+   - Generates a digital receipt showing: route, time, price, commission, and total.
+4. App prompts a 2-step rating:
+   - Safety/comfort rating (1–5)
+   - Punctuality rating (on-time / late / early)
+5. If passenger taps Report Issue:
+   - App opens a lightweight flow: Late arrival / Unsafe behavior / Wrong route / Other
+   - Creates a ticket and places the charge in “pending review” if needed (policy-defined).
 
 **Outcome:**  
 Payment integrity becomes end-to-end (reserve -> complete -> capture), reputation data improves, and support burden is reduced with structured disputes.
+
 ---
+
+### FS9: New user completes secure onboarding with NFC verification
+
+**Context:**  
+Valentina is a first-year Uniandes student who just downloaded UniRide after hearing about it from classmates. She wants to register as a passenger.
+
+### Interaction Flow:
+1. Valentina opens the app and taps “Create Account.”
+2. She enters her Uniandes email and password.
+3. The system sends verification email.
+4. After confirming email, the app prompts “Verify your Uniandes membership using your physical university ID”.
+5. Valentina taps “Scan ID via NFC.”
+6. She places her carnet behind her phone.
+7. The app reads the NFC token and sends encrypted verification request to Uniandes database.
+8. Within 3 seconds, the app shows the following message: “Verification successful. Welcome to UniRide”.
+9. The app requests:
+   - Emergency contact.
+   - Preferred commuting zone.
+   - Grant access to GPS
+10. Valentina completes profile and lands on home dashboard.
+
+**Outcome:**  
+Valentina is fully registered, and now she can browse and reserve rides as a verified student.
+
+---
+
+### FS10: Loyalty Milestone unlock
+
+**Context:** 
+Daniel has been consistently using UniRide throughout the semester. One day, after arriving on campus at 7:42 AM and completing his ride, he reaches his 50th completed ride milestone. Reaching this milestone unlocks priority-based and visibility-related benefits within the platform.
+
+### Interaction Flow:
+1. The driver taps “End Ride” when arriving at the campus geofence.
+2. Daniel receives a confirmation prompt: “Ride completed?” [Yes] [Report Issue]
+3. Daniel taps “Yes”.
+4. The payment hold is converted into a completed charge.
+5. The system increments Daniel’s completed ride counter from 49 to 50.
+6. The loyalty service detects that Daniel has reached the 50-ride threshold.
+7. The system automatically recalculates his tier status.
+8. Daniel receives an in-app notification: "Congratulations, you have completed 50 rides and unlocked a Gold Rider Status".
+9. A summary screen displays the unlocked benefits:
+   - Priority matching during peak hours
+   - Early access to recurring ride reservations
+   - Gold badge visible on profile
+   - Increased queue priority weight
+
+**Outcome:**  
+Daniel feels gratification, he perceives tangible value from consistent platform usage. The system reinforces reliable behavior by granting functional advantages rather than cosmetic rewards. Queue efficiency improves, and long-term user retention is strengthened through structured incentive design.
 
 ## 9. QUALITY SCENARIOS
 
@@ -1067,3 +1117,60 @@ Tracking accuracy:
   -Location update interval ≤ 5s when moving normally (foreground)
   - < 15s in low power mode, without losing ride state
 No missed ride completion detection in ≥ 99.5% of rides
+
+### QS9: Recurring Ride Stability Under Driver Cancellation
+
+**Scenario name:** Recurring driver cancels 3 hours before departure
+**Quality attributes involved:** Reliability, User Trust, Recovery, Predictability
+
+### App status and context:
+
+Andrés has a recurring all-week 7:30 AM ride. 4 passengers have booked weekly with Andrés. It’s Tuesday 4:15 AM, and departure is scheduled for 7:30 AM.
+
+### Changes in context:
+
+Andrés cancels today’s ride due to vehicle issue. 4 passengers are automatically affected, and two of them have no alternative ride booked.
+
+### System reaction:
+
+* System triggers "Recurring Recovery Mode":
+   * Instantly searches for drivers in similar route/time.
+   * Sends priority notification: “Your recurring ride was canceled. 3 similar rides available now”.
+* Temporarily boosts affected passengers in queue ranking.
+* Marks cancellation in Andrés’ reliability metrics.
+* If driver cancellation rate > threshold → recurring scheduling temporarily disabled.
+
+**Success criteria:**
+
+* Alternative suggestions delivered in < 5 seconds after rides cancellation.
+* 90% of affected passengers see alternatives within 1 minute.
+* There are no duplicate charges after cancellation.
+* Trust score is recalculated correctly.
+
+### QS10: Reputation Score Manipulation Attempt
+
+**Scenario name:** User attempts to artificially inflate reputation through coordinated ratings
+**Quality attributes involved:** Integrity, Trust, Fraud Resistance, Fairness
+
+### App status and context:
+
+Three students are simultaneously drivers and passengers, they repeatedly book rides with each other, and they always give each other 5-star ratings.
+
+### Changes in context:
+
+The three users complete 12 rides in 10 days. One student had a rating of 3.5 stars before the 10 rides, and after he had 4.3 stars. The system detects a high rating concentration within same user cluster, and a sudden rapid increase in reputation score.
+
+### System reaction:
+
+* Backend anomaly detection model flags the cluster.
+* Rating weight from repeated mutual interactions is reduced.
+* Reputation growth rate temporarily capped.
+* Soft flag added to monitoring dashboard.
+* No user-facing alert is shown unless manual review confirms abuse.
+* If the system confirms abuse, the artificial ratings are removed, and a temporary reputation freeze is applied.
+* If the user exits the cluster and start having more interaction diversity, the user enters a trial period, and then the system lifts the restrictions.
+
+**Success criteria:**
+
+* ≥90% of coordinated rating inflation attempts detected.
+* False positive rate <5%.
