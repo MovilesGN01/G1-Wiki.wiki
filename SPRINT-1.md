@@ -997,3 +997,73 @@ If system load exceeds threshold:
 - Payment integrity maintained.
 - Average confirmation response time under 2 seconds.
 - No system downtime during peak concurrency.
+
+---
+### QS7: Location integrity against GPS drift & spoofing (anti-fraud)
+
+**Scenario name:** Location spoofing during pickup and ride tracking  
+**Quality attributes involved:** Integrity, Security, Reliability, Fraud Resistance
+
+### App status and context:
+
+Passenger is attempting to check in remotely (not physically at pickup).
+Device has developer options enabled and may use mock locations.
+
+### Changes in context:
+
+Passenger taps “Check in” while GPS reports they are within geofence, but network/Wi-Fi/sensor signals disagree
+
+### System reaction:
+
+Detect anomaly signals such as:
+  -Mock location flag / developer options
+  -Unnatural jumps in position or speed
+  -GPS vs network location mismatch beyond threshold
+  -Sensor fusion inconsistency (accelerometer indicates still; GPS indicates movement)
+If suspicion score is high:
+  -Require QR check-in (driver screen) OR manual confirmation by driver
+  -Block automated check-in and label seat “pending verification”
+  -Log event for review; repeated cases reduce trust score / restrict bookings
+
+**Success criteria:**
+
+> 95% of remote spoof attempts are blocked from auto check-in
+False positives < 1% (the real users are not harmed)
+No impact > 300ms added latency to normal check-in flow
+
+---
+### QS8: Battery & background tracking efficiency during active ride
+
+**Scenario name:** Battery-efficient tracking under real commuting conditions
+**Quality attributes involved:** Efficiency, Performance, Usability, Responsiveness
+
+### App status and context:
+
+Driver uses UniRide in foreground for navigation + ride tracking for 60–90 minutes.
+Passenger may have app in background.
+
+### Changes in context:
+
+Device enters battery saver / low power mode OR OS throttles background updates.
+
+### System reaction:
+
+Use adaptive tracking:
+  -High-frequency updates when moving fast / near pickup or destination
+  -Lower-frequency updates when stationary or in traffic
+  -Batch uploads to reduce radio wakeups
+Ensure safety-critical features are unaffected:
+  -Panic button remains available instantly
+  -Emergency tracking uses priority channel
+Provide UX feedback:
+  -“Battery saver active — tracking reduced, ETA confidence may decrease.”
+
+**Success criteria:**
+
+Average battery drain:
+  -Driver: < 6% per hour on mid-tier Android device
+  -Passenger (background): < 3% per hour
+Tracking accuracy:
+  -Location update interval ≤ 5s when moving normally (foreground)
+  - < 15s in low power mode, without losing ride state
+No missed ride completion detection in ≥ 99.5% of rides
