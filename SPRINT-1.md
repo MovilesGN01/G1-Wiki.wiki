@@ -668,7 +668,6 @@ No manual transfers, no reminders, no social friction.
 Driver receives full payment automatically.  
 Group coordination is simplified and fully automated.
 
----
 ### FS6: Driver updates price based on demand recommendation
 
 **Context:**  
@@ -696,6 +695,57 @@ Andrés notices that heavy rain is forecasted for Wednesday morning. He wants to
 Dynamic pricing remains transparent and fair.  
 Drivers can respond to demand responsibly.  
 Passengers are informed and protected from unexpected changes.
+
+
+---
+### FS7: Pickup check-in + no-show handling + standby auto-fill
+
+**Context:**  
+Andrés (driver) arrives at the agreed pickup point in Chicó at 7:25 AM for his 7:30 AM recurring ride to campus. He has 3 reserved passengers and 2 users in standby.
+
+### Interaction Flow:
+
+1.Andrés taps “I’m at pickup”.
+2.App starts a pickup window timer (e.g., 5 minutes) and sends passengers a push:
+  -“Your driver has arrived. Check in within 5 minutes to keep your seat.”
+3.Passenger must Check in using:
+  -Geofence validation (within 150m of pickup), and
+  -One-tap “I’m here”, plus optional QR scan shown on Andrés’ phone (fast anti-fraud).
+4.One passenger does not check in after 5 minutes:
+  -App marks seat as at risk at minute 4 (gentle warning).
+  -At minute 5, app releases the seat, flags as no-show, and triggers a penalty rule (e.g., temporary booking restriction or punctuality score impact).
+5.System automatically offers the freed seat to the top standby passenger:
+  -“Seat available now for Chicó → Campus departing in 4 minutes. Confirm in 60 seconds.”
+6.If standby accepts:
+  -App places a payment hold (or confirms payment method),
+  -Updates driver’s passenger list instantly.
+
+**Outcome:**  
+Drivers lose fewer trips to late/no-show passengers; passengers learn a predictable “airport-style” check-in flow; overall fill rate improves without WhatsApp coordination.
+---
+### FS8: Driver updates price based on demand recommendation
+
+**Context:**  
+María (driver) and Daniel (passenger) arrive on campus at 1:46 PM. The ride was reserved with a payment hold
+
+### Interaction Flow:
+
+1.Driver taps “End ride” (enabled only when near destination geofence).
+2.Passenger receives confirmation prompt:
+  -“Ride completed?” [Yes] [Report Issue]
+3.If passenger taps Yes:
+  -System captures the payment (converts hold → charge).
+  -Generates a digital receipt showing: route, time, price, commission, and total.
+4.App prompts a 2-step rating:
+  -Safety/comfort rating (1–5)
+  -Punctuality rating (on-time / late / early)
+5.If passenger taps Report Issue:
+  -App opens a lightweight flow: Late arrival / Unsafe behavior / Wrong route / Other
+  -Creates a ticket and places the charge in “pending review” if needed (policy-defined).
+
+**Outcome:**  
+Payment integrity becomes end-to-end (reserve -> complete -> capture), reputation data improves, and support burden is reduced with structured disputes.
+---
 
 ## 9. QUALITY SCENARIOS
 
