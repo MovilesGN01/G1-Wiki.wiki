@@ -1,7 +1,7 @@
 # MS6 - Detailed Description (Optional Deliverable)
 
-## [cite_start]1. Value Proposition [cite: 34]
-[cite_start]At this stage, our solution focuses on a single core idea, deeply understanding its impact on the Uniandes community[cite: 9].
+## 1. Value Proposition
+The following solution focuses on a single, well-defined idea to understand the core value proposition for the university community.
 
 ### 1.1 For Students and Staff
 * **A trusted and university-verified commuting network:** Ensuring all users belong to the institutional community.
@@ -30,40 +30,43 @@
 
 ---
 
-## [cite_start]2. UI/UX Design Aspects [cite: 36, 37]
+## 2. UI/UX Design Aspects
 
 ### 2.1 Color Palette & Rationale
-[cite_start]*Insert a high-quality image of your color palette here.*
-* **Primary Color:** `#HEX` - [Explain why this color represents the brand/University].
-* **Secondary Color:** `#HEX` - [Explain its functional use in the UI].
+The application uses a clean and professional color scheme, prioritizing legibility and institutional trust.
+
+* **Primary Blue:** `#1F5DFF` - Used for primary actions, buttons, and branding to convey reliability.
+* **Pure White:** `#FFFFFF` - The main background color to ensure a clean, modern interface.
+* **Secondary Grays & Accents:**
+    * `#555555` / `#111111`: Primary and secondary text for high contrast.
+    * `#E5E7EB` / `#F8FAFC`: Subtle borders and background variations.
+    * `#94A3B8`: Muted details and placeholders.
 
 ### 2.2 Typography (Fonts)
-* **Primary Font:** [Font Name] - Used for headers and primary navigation.
-* **Secondary Font:** [Font Name] - Used for body text to ensure readability.
+* **Main Font:** San Francisco / Roboto (System Default) - Selected for its high readability on mobile devices and clean aesthetic.
 
 ### 2.3 Icons and Images
-* **Icon Style:** [e.g., Material Design, Line Art] - Chosen for its [minimalist/modern] look.
-* [cite_start]**Image Guidelines:** All images used are high-resolution to avoid pixelation.
+* **Visual Style:** Minimalist and consistent with the flat design of the UI.
+* **Quality:** All assets are high-resolution to ensure clarity across different screen densities.
 
 ### 2.4 UI Prototype
-[cite_start]Our interactive prototype demonstrates the core functionality and user flow of the application[cite: 10, 37].
+The interactive prototype illustrates the end-to-end user journey, from ride discovery to completion.
 
-👉 **[CLICK HERE TO VIEW THE INTERACTIVE PROTOTYPE]**
+👉 **[INSERT YOUR FIGMA/PROTOTYPE LINK HERE]**
 
 ### 2.5 Navigational Patterns
-* **Pattern:** [e.g., Bottom Navigation Bar / Side Drawer]
-* **Rationale:** This pattern was selected because [explain how it improves the mobile experience].
+* **Pattern:** Bottom Navigation Bar.
+* **Rationale:** This ensures that primary features (Home, Search, My Rides, Profile) are always within thumb's reach, facilitating one-handed use on mobile devices.
 
 ---
 
-## [cite_start]3. Change Log 
-*This log tracks the history of changes made to this documentation and external design files.*
+## 3. Change Log
+*This log records the development and documentation process.*
 
 | Date | Author | Description of Change |
 | :--- | :--- | :--- |
-| 2026-02-27 | [Your Name] | Initial MS6 Wiki structure and Value Proposition integration. |
-| 2026-02-27 | [Team Member] | UI/UX design definitions and prototype link. |
+| 2026-02-27 | Camilo Sánchez | Integration of Value Proposition and UI/UX design specifications. |
+| 2026-02-27 | Camilo Sánchez | Color palette definition and navigation pattern documentation. |
 
 ---
-[cite_start]**Department of Systems and Computing Engineering** [cite: 24, 39]  
-[cite_start]*ISIS-3510: Mobile Application Development* [cite: 3, 28]
+**Departamento de Ingeniería de Sistemas y Computación** *ISIS-3510: Construcción de Aplicaciones Móviles*
