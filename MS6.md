@@ -48,8 +48,13 @@ The application uses a clean and professional color scheme, prioritizing legibil
 * **Main Font:** **Poppins** - Selected for its geometric clarity and modern aesthetic, ensuring high readability across all mobile screen sizes.
 
 ### 2.3 Icons and Images
-* **Visual Style:** Minimalist and consistent with the flat design of the UI.
-* **Quality:** All assets are high-resolution to ensure clarity across different screen densities.
+The application utilizes a consistent set of core icons for primary navigation:
+* **Home:** Represents the main dashboard and overview.
+* **Rides:** Visualizes the route and trip management.
+* **Community:** Represents the verified network of users.
+* **Profile:** Access to personal settings and verification status.
+
+**Quality:** All assets are high-resolution to ensure clarity across different screen densities, strictly avoiding pixelation.
 
 ### 2.4 UI Prototype
 The interactive prototype illustrates the end-to-end user journey, from ride discovery to completion.
