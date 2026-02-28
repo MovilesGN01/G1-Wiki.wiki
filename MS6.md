@@ -62,6 +62,10 @@ The interactive prototype illustrates the end-to-end user journey, from ride dis
 **Prototype Link:** [Prototype ](https://www.figma.com/proto/lq9Spx9QaQ5XfgHKj3K2pL/UniRide?node-id=26-705&p=f&t=B0GlCIWkKoHjNVJu-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=26%3A705)
 
 ### 2.5 Navigational Patterns
-* **Pattern:** Bottom Navigation Bar.
-* **Rationale:** This ensures that primary features (Home, Search, My Rides, Profile) are always within thumb's reach, facilitating one-handed use on mobile devices.
+The application follows a **hierarchical and task-oriented navigation structure** designed for high efficiency in a mobile environment.
+
+* **Primary Navigation (Bottom Navigation Bar):** Provides persistent access to Home, Rides, Community, and Profile. This pattern adheres to the "Rule of Thumb," keeping the most frequent actions within easy reach to allow for seamless one-handed use.
+* **Modular Dashboard:** The Home screen uses a card-based layout to categorize user intents (Search, Alternatives, Recurring Rides), allowing users to jump directly into specific workflows without navigating deep menus.
+* **Linear Process Flows:** Critical tasks like **Identity Verification** (NFC/Email) and **Ride Check-in** utilize a sequential linear navigation (stepper-like flow). This minimizes cognitive load by presenting one decision at a time and preventing users from getting lost in complex sub-menus.
+* **Contextual Modals and Overlays:** High-priority actions, such as the "Emergency Assistance" or "Message Driver" buttons, use contextual overlays to keep the user within their current task's context while providing essential secondary tools.
 
