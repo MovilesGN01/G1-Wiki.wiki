@@ -35,6 +35,8 @@ The following solution focuses on a single, well-defined idea to understand the 
 ### 2.1 Color Palette & Rationale
 The application uses a clean and professional color scheme, prioritizing legibility and institutional trust.
 
+<img width="1308" height="542" alt="image" src="https://github.com/user-attachments/assets/5129e87d-455d-4e03-b84c-258ebab097a7" />
+
 * **Primary Blue:** `#1F5DFF` - Used for primary actions, buttons, and branding to convey reliability.
 * **Pure White:** `#FFFFFF` - The main background color to ensure a clean, modern interface.
 * **Secondary Grays & Accents:**
@@ -43,7 +45,7 @@ The application uses a clean and professional color scheme, prioritizing legibil
     * `#94A3B8`: Muted details and placeholders.
 
 ### 2.2 Typography (Fonts)
-* **Main Font:** San Francisco / Roboto (System Default) - Selected for its high readability on mobile devices and clean aesthetic.
+* **Main Font:** **Poppins** - Selected for its geometric clarity and modern aesthetic, ensuring high readability across all mobile screen sizes.
 
 ### 2.3 Icons and Images
 * **Visual Style:** Minimalist and consistent with the flat design of the UI.
@@ -58,15 +60,3 @@ The interactive prototype illustrates the end-to-end user journey, from ride dis
 * **Pattern:** Bottom Navigation Bar.
 * **Rationale:** This ensures that primary features (Home, Search, My Rides, Profile) are always within thumb's reach, facilitating one-handed use on mobile devices.
 
----
-
-## 3. Change Log
-*This log records the development and documentation process.*
-
-| Date | Author | Description of Change |
-| :--- | :--- | :--- |
-| 2026-02-27 | Camilo Sánchez | Integration of Value Proposition and UI/UX design specifications. |
-| 2026-02-27 | Camilo Sánchez | Color palette definition and navigation pattern documentation. |
-
----
-**Departamento de Ingeniería de Sistemas y Computación** *ISIS-3510: Construcción de Aplicaciones Móviles*
