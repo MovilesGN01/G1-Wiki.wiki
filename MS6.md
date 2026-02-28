@@ -59,7 +59,7 @@ The application utilizes a consistent set of core icons for primary navigation:
 ### 2.4 UI Prototype
 The interactive prototype illustrates the end-to-end user journey, from ride discovery to completion.
 
-👉 **[INSERT YOUR FIGMA/PROTOTYPE LINK HERE]**
+[hoal](https://www.figma.com/proto/lq9Spx9QaQ5XfgHKj3K2pL/UniRide?node-id=26-705&p=f&t=B0GlCIWkKoHjNVJu-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=26%3A705)
 
 ### 2.5 Navigational Patterns
 * **Pattern:** Bottom Navigation Bar.
