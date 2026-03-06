@@ -1,0 +1,1 @@
+# MS7 - Detailed Description (Mandatory Deliverable)
