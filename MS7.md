@@ -158,6 +158,7 @@ Entry point of the app. Users log in using their institutional Uniandes email.
 On successful login, navigates to the Home screen using GoRouter (`/home`).
 
 **Screenshot**
+
 <img width="300" alt="image" src="https://github.com/user-attachments/assets/0026f790-9711-4f69-8d2d-f048e69577fc" />
 <img width="300" alt="image" src="https://github.com/user-attachments/assets/538803a2-0f11-4583-9427-ee7258a21311" />
 
@@ -183,6 +184,11 @@ Main dashboard where users can plan their commute and explore transportation opt
 **Navigation Pattern**
 Part of the Tab Navigation system. Start Search and Carpool buttons navigate to the Available Rides screen (`/rides`).
 
+**Screenshot**
+
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/c28dd353-9fa9-4d9a-9704-a6ac3a9d22a8" />
+
+
 ---
 
 ### 9. Available Rides View - Andres Felipe Garcia
@@ -200,6 +206,11 @@ Shows the list of available rides matching the user's route and filters.
 
 **Navigation Pattern**
 Accessed from the Home screen. Back button returns to Home (`/home`).
+
+**Screenshot**
+
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/13b69591-7038-458c-9ecf-70b15da62556" />
+
 
 ### 10.
 
