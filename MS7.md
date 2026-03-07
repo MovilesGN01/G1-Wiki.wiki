@@ -61,7 +61,7 @@ These implementations follow the previously defined design system, including:
 
 ## Swift Native Implementation (iOS)
 
-**Repository:** (Link)[https://github.com/MovilesGN01/GN1-Swift.git]
+**Repository:** [Link](https://github.com/MovilesGN01/GN1-Swift.git)
 
 ### 1. Home View
 
