@@ -141,18 +141,69 @@ The chatbot is accessible globally through the **floating chatbot button** prese
 
 **Repository:** [Link](https://github.com/MovilesGN01/GN1-Dart.git)
 
-### 7. 
+### 7. Login View - Andres Felipe Garcia
+
+**Description**
+Entry point of the app. Users log in using their institutional Uniandes email.
+
+**Implemented UI Elements**
+- App logo and tagline
+- Email field with @uniandes.edu.co placeholder
+- Password field with visibility toggle
+- Login button
+- Register button
+- Validation SnackBar for non-institutional emails
+
+**Navigation Pattern**
+On successful login, navigates to the Home screen using GoRouter (`/home`).
+
+**Screenshot**
+<img width="1080" height="2340" alt="image" src="https://github.com/user-attachments/assets/0026f790-9711-4f69-8d2d-f048e69577fc" />
+<img width="1080" height="2340" alt="image" src="https://github.com/user-attachments/assets/538803a2-0f11-4583-9427-ee7258a21311" />
+
 
 ---
 
-### 8. 
+### 8. Home View - Andres Felipe Garcia
+
+**Description**
+Main dashboard where users can plan their commute and explore transportation options.
+
+**Implemented UI Elements**
+- User greeting header with avatar and verified student badge
+- Weather chip (temperature + condition)
+- Weather alert banner (CAS feature)
+- Commute planning card with FROM/TO fields and departure time picker
+- Explore Alternatives horizontal scroll (Carpool, University Bus, Walk & Transit)
+- Available Now horizontal scroll with ride cards
+- Recurring Rides section
+- Floating chatbot button
+- Bottom navigation bar
+
+**Navigation Pattern**
+Part of the Tab Navigation system. Start Search and Carpool buttons navigate to the Available Rides screen (`/rides`).
 
 ---
 
-### 9. 
----
+### 9. Available Rides View - Andres Felipe Garcia
+
+**Description**
+Shows the list of available rides matching the user's route and filters.
+
+**Implemented UI Elements**
+- Route summary card (FROM / TO + departure time picker + Search button)
+- Filter chips (High Reliability, Female Driver, 4.5+ Rating)
+- Ride cards with driver info, rating, route, ETA, price and seat count
+- Driver badges (High Reliability in green, Female Driver in purple)
+- Urgent seat indicator in red for rides with 1 seat left
+- Reserve button with SnackBar confirmation
+
+**Navigation Pattern**
+Accessed from the Home screen. Back button returns to Home (`/home`).
 
 ### 10.
+
+### 11.
 
 ---
 
