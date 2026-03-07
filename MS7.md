@@ -258,9 +258,34 @@ Accessed from the Home screen. Back button returns to Home (`/home`).
 <img width="300" alt="image" src="https://github.com/user-attachments/assets/13b69591-7038-458c-9ecf-70b15da62556" />
 
 
-### 10.
+### 10. NFC view - Daniel Alfonso Rudas Bohorquez
 
-### 11.
+**Description**
+
+Shows the implementation of NFC as a sensor to detect the student's licence.
+
+**Implemented UI Elements**
+
+- Status bar
+- Screen header
+- NFC Icon
+- Instruction Title and Instruction Text
+- NFC Validation area with circular interaction area
+
+**Screenshot**
+
+<img width="326" height="665" alt="image" src="https://github.com/user-attachments/assets/c89a18a5-0243-4740-9480-42c1ebfe81f9" />
+
+### 11. Ride Details - Daniel Alfonso Rudas Bohorquez
+
+**Description**
+
+This view shows the ride details such as the driver's information and trip summary.
+
+**Screenshot**
+
+<img width="323" height="661" alt="image" src="https://github.com/user-attachments/assets/e929bae1-5b76-4272-9a7c-47aeeac93c31" />
+
 
 ---
 
