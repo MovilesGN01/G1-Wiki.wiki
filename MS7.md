@@ -87,7 +87,7 @@ This screen is part of the **Tab Navigation system**, allowing users to move bet
 
 **Screenshot**
 
-<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/b7e59985-92bd-4a06-85fb-31443f4acd3e" />
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/b7e59985-92bd-4a06-85fb-31443f4acd3e" />
 
 ---
 
@@ -116,7 +116,7 @@ The chatbot is accessible globally through the **floating chatbot button** prese
 
 **Screenshot**
 
-<img width="590" height="1280" alt="image" src="https://github.com/user-attachments/assets/3563c4f1-2fec-428c-a990-bdb9a55cf1a0" />
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/3563c4f1-2fec-428c-a990-bdb9a55cf1a0" />
 
 ---
 
