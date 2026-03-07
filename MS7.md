@@ -120,13 +120,58 @@ The chatbot is accessible globally through the **floating chatbot button** prese
 
 ---
 
-### 3.
+### 3. Ride Details Pre-Departure - Juan Sebastian Ojeda Romero
 
+**Description**
 
+The Ride screen lets users to access to the list of trips they have scheduled. When accessing to the details of one of the scheduled trips, the user can see the departure details.
+
+**Implemented UI Elements**
+
+- Navigation/Header
+- Ride Information Card
+- Participants Section
+- Primary Action Button
+
+**Navigation Pattern**
+
+This view can be accessed via the Ride screen, which can be found on the tab navigation system.
+
+**Screenshot**
+
+<img width="222" height="507" alt="image" src="https://github.com/user-attachments/assets/2eeda306-4e97-405f-b72c-32ba5e04470e" />
+ 
+**Clarification**
+
+This view is a final mockup, and is presented as an alternative to the native prototype.
 
 ---
 
-### 4. 
+### 4. Ride in Progress - Juan Sebastian Ojeda Romero
+
+**Description**
+
+The Ride in progress screen appears when a driver confirmed the departure of a ride, and its purpose is to show the details of the trip.
+
+**Implemented UI Elements**
+
+- Back Button
+- Ride Header
+- Map View
+- Ride Status Card
+- Emergency Button
+
+**Navigation Pattern**
+
+This view is shown to the user automatically when the driver confirms the departure. The user may also exit this view, and return to it by pressing the details of a ride via Ride button on the tab navigation system.
+
+**Screenshot**
+
+<img width="223" height="506" alt="image" src="https://github.com/user-attachments/assets/e98f2edc-adec-459a-93df-afa53b9417b2" />
+
+**Clarification**
+
+This view is a final mockup, and is presented as an alternative to the native prototype.
 
 ---
 
