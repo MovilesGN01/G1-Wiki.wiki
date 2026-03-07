@@ -139,7 +139,7 @@ The chatbot is accessible globally through the **floating chatbot button** prese
 
 ## Dart Native Implementation (Flutter)
 
-**Repository:** (Link)[https://github.com/MovilesGN01/GN1-Dart.git]
+**Repository:** [Link](https://github.com/MovilesGN01/GN1-Dart.git)
 
 ### 7. 
 
