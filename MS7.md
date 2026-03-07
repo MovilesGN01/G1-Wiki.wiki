@@ -63,7 +63,7 @@ These implementations follow the previously defined design system, including:
 
 **Repository:** [Link](https://github.com/MovilesGN01/GN1-Swift.git)
 
-### 1. Home View
+### 1. Home View - Edward Camilo Sánchez Novoa
 
 **Description**
 
@@ -91,7 +91,7 @@ This screen is part of the **Tab Navigation system**, allowing users to move bet
 
 ---
 
-### 2. Chatbot View
+### 2. Chatbot View - Edward Camilo Sánchez Novoa
 
 **Description**
 
