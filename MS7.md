@@ -39,3 +39,226 @@ UniRide is inherently context-aware in 4 dimensions:
 ### 4. Security Context (Emergency Button + Audio Recording)
 * **The Concept:** The emergency button is context-aware: it reacts the exact moment the user activates it, shares real-time location, and saves forensic evidence (encrypted audio, GPS log). 
 * **The Value:** It turns a perception of risk into an operational guarantee, which expands the potential market of the app to users who would otherwise never use carpooling.
+
+# 2. Native Prototype Implementation
+
+At this stage, the UI/UX elements defined previously (color palette, typography, icons, navigation patterns, and design system) were implemented in the **native prototype**.
+
+Since the team consists of **5 members**, a total of **10 implemented views** are required.
+
+- **6 views implemented in Swift (iOS)**
+- **4 views implemented in Dart (Flutter)**
+
+These implementations follow the previously defined design system, including:
+- **Color palette**
+- **Typography (Poppins)**
+- **Iconography**
+- **Reusable UI components**
+- **Navigation patterns**
+- **Consistent layout and spacing**
+
+---
+
+# Swift Native Implementation (iOS)
+
+### 1. Home View
+
+**Description**
+
+The Home screen acts as the main entry point of the application.  
+It allows users to quickly plan their commute and explore transportation options.
+
+**Implemented UI Elements**
+
+- User greeting header with avatar
+- Verified student badge
+- Weather indicator
+- Commute planning card
+- Alternative transportation options
+- Recurring rides section
+- Floating chatbot assistant
+- Bottom navigation bar
+
+**Navigation Pattern**
+
+This screen is part of the **Tab Navigation system**, allowing users to move between major sections of the application.
+
+**Screenshot**
+
+![Home View](images/home_view.png)
+
+---
+
+### 2. Chatbot View
+
+**Description**
+
+The Chatbot interface provides users with an assistant that helps them plan their commute and explore transportation options.
+
+The chatbot is accessible globally through the **floating chatbot button** present in the main navigation layout.
+
+**Implemented UI Elements**
+
+- Chat header
+- Assistant welcome message
+- Scrollable chat message area
+- Message input field
+- Send message button
+- Modal presentation pattern
+
+**Navigation Pattern**
+
+- Opened via **floating chatbot button**
+- Presented as a **modal sheet**
+- Accessible from any tab
+
+**Screenshot**
+
+![Chat View](images/chat_view.png)
+
+---
+
+### 3. Rides View
+
+**Description**
+
+To be implemented.
+
+**Screenshot**
+
+_To be added_
+
+---
+
+### 4. Community View
+
+**Description**
+
+To be implemented.
+
+**Screenshot**
+
+_To be added_
+
+---
+
+### 5. Profile View
+
+**Description**
+
+To be implemented.
+
+**Screenshot**
+
+_To be added_
+
+---
+
+### 6. Ride Search Results View
+
+**Description**
+
+To be implemented.
+
+**Screenshot**
+
+_To be added_
+
+---
+
+# Dart Native Implementation (Flutter)
+
+### 7. Login View
+
+**Description**
+
+To be implemented.
+
+**Screenshot**
+
+_To be added_
+
+---
+
+### 8. Ride Creation View
+
+**Description**
+
+To be implemented.
+
+**Screenshot**
+
+_To be added_
+
+---
+
+### 9. Ride Details View
+
+**Description**
+
+To be implemented.
+
+**Screenshot**
+
+_To be added_
+
+---
+
+### 10. Notifications View
+
+**Description**
+
+To be implemented.
+
+**Screenshot**
+
+_To be added_
+
+---
+
+## Design System Integration
+
+All implemented views follow the previously defined UI/UX system:
+
+**Color Palette**
+
+Primary Brand Color  
+Used for buttons, navigation highlights, and primary actions.
+
+**Typography**
+
+Font: **Poppins**
+
+Used with different weights to create visual hierarchy:
+- Bold → Titles
+- SemiBold → Section headers
+- Regular → Body text
+
+**Icons**
+
+Icons follow Apple's **SF Symbols** system, ensuring visual consistency across the application.
+
+**Reusable Components**
+
+The prototype implements several reusable UI components such as:
+
+- `HeaderView`
+- `CommuteCard`
+- `ServiceCard`
+- `RecurringRideCard`
+- `LocationRow`
+- `ChatBotButton`
+- `WeatherBadge`
+
+These components ensure **modularity, scalability, and UI consistency** across the app.
+
+**Navigation Pattern**
+
+The app uses a **Tab Navigation structure** for the main sections:
+
+- Home
+- Rides
+- Community
+- Profile
+
+Additionally, global actions such as the chatbot are accessible through **floating UI elements**.
