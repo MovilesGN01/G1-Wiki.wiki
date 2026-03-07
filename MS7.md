@@ -158,8 +158,8 @@ Entry point of the app. Users log in using their institutional Uniandes email.
 On successful login, navigates to the Home screen using GoRouter (`/home`).
 
 **Screenshot**
-<img width="300" height="2340" alt="image" src="https://github.com/user-attachments/assets/0026f790-9711-4f69-8d2d-f048e69577fc" />
-<img width="300" height="2340" alt="image" src="https://github.com/user-attachments/assets/538803a2-0f11-4583-9427-ee7258a21311" />
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/0026f790-9711-4f69-8d2d-f048e69577fc" />
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/538803a2-0f11-4583-9427-ee7258a21311" />
 
 
 ---
