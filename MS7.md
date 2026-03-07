@@ -59,7 +59,7 @@ These implementations follow the previously defined design system, including:
 
 ---
 
-# Swift Native Implementation (iOS)
+## Swift Native Implementation (iOS)
 
 ### 1. Home View
 
@@ -85,7 +85,7 @@ This screen is part of the **Tab Navigation system**, allowing users to move bet
 
 **Screenshot**
 
-![Home View](images/home_view.png)
+<img width="738" height="1600" alt="image" src="https://github.com/user-attachments/assets/b7e59985-92bd-4a06-85fb-31443f4acd3e" />
 
 ---
 
@@ -114,105 +114,41 @@ The chatbot is accessible globally through the **floating chatbot button** prese
 
 **Screenshot**
 
-![Chat View](images/chat_view.png)
+<img width="590" height="1280" alt="image" src="https://github.com/user-attachments/assets/3563c4f1-2fec-428c-a990-bdb9a55cf1a0" />
 
 ---
 
-### 3. Rides View
+### 3.
 
-**Description**
 
-To be implemented.
-
-**Screenshot**
-
-_To be added_
 
 ---
 
-### 4. Community View
-
-**Description**
-
-To be implemented.
-
-**Screenshot**
-
-_To be added_
+### 4. 
 
 ---
 
-### 5. Profile View
+### 5. 
+---
 
-**Description**
-
-To be implemented.
-
-**Screenshot**
-
-_To be added_
+### 6. 
 
 ---
 
-### 6. Ride Search Results View
+## Dart Native Implementation (Flutter)
 
-**Description**
-
-To be implemented.
-
-**Screenshot**
-
-_To be added_
+### 7. 
 
 ---
 
-# Dart Native Implementation (Flutter)
-
-### 7. Login View
-
-**Description**
-
-To be implemented.
-
-**Screenshot**
-
-_To be added_
+### 8. 
 
 ---
 
-### 8. Ride Creation View
-
-**Description**
-
-To be implemented.
-
-**Screenshot**
-
-_To be added_
-
+### 9. 
 ---
 
-### 9. Ride Details View
-
-**Description**
-
-To be implemented.
-
-**Screenshot**
-
-_To be added_
-
----
-
-### 10. Notifications View
-
-**Description**
-
-To be implemented.
-
-**Screenshot**
-
-_To be added_
+### 10.
 
 ---
 
