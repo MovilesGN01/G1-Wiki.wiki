@@ -186,7 +186,7 @@ This empathy map represents a typical day in the life of Darwin, a student who m
 
 This persona represents a Uniandes undergraduate student who relies mainly on public transportation to commute to campus. She values predictability and simplicity in her daily routine, as frequent delays, overcrowding, and route disruptions directly affect her academic schedule and stress levels. Although she is open to alternative transportation options, she tends to avoid solutions that require excessive coordination or uncertainty, preferring reliable and low-effort ways to move within the university context.
 
-> [Persona 1](https://drive.google.com/file/d/1_wB1qi0kGOgt3zdxrDcih8zwVtGTe8VG/view?usp=sharing)
+> [Persona 1](https://drive.google.com/file/d/1pJqbgzzL4ghrJzg6HGXLVYTDH8lBNzvz/view?usp=sharing)
 
 ---
 
