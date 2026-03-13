@@ -1176,3 +1176,7 @@ The three users complete 12 rides in 10 days. One student had a rating of 3.5 st
 
 * ≥90% of coordinated rating inflation attempts detected.
 * False positive rate <5%.
+
+## Ethics video
+
+Link:(link)[https://www.canva.com/design/DAHDs4LgZgE/pkAkU8hdgYI6mBJY7JFkiA/edit?utm_content=DAHDs4LgZgE&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton]
