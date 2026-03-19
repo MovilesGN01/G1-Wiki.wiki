@@ -105,8 +105,7 @@ This question produces a concrete, user-visible output (queue position) derived 
 
 ### Pipeline Diagram
 
-<img width="800" height="393" alt="Pipeline" src="https://github.com/user-attachments/assets/33c62767-eb23-4b44-9cfa-1cb147f3e371" />
-
+![Pipeline](https://github.com/user-attachments/assets/33c62767-eb23-4b44-9cfa-1cb147f3e371)
 
 ### Pipeline Description
 
