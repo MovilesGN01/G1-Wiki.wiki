@@ -144,18 +144,13 @@ UniRide combines two complementary architectural styles: **Client-Server** and *
 **Client-Server** was chosen because the system has two distinct types of clients (Flutter on Android and Swift on iOS) that must consume shared data and business logic from a single backend (Firebase). This style cleanly separates presentation responsibilities (the mobile apps) from data processing, persistence, and analytics (the backend), allowing both subgroups to develop their frontends independently while connecting to the same data source.
 
 **Layered** style is applied both on the client side and the backend side. Each layer has a single, well-defined responsibility and only communicates with its immediate neighbor — the UI layer never accesses the database directly, and the data layer has no knowledge of the UI. This enforces separation of concerns and makes the system easier to maintain and test: changing the UI does not require modifying the pipeline logic, and updating a Firebase collection schema does not break the presentation layer.
-```mermaid
-
-```
-
-**Rationale for this diagram:** The diagram shows the Client-Server separation between the two mobile apps and the Firebase backend. Within the backend, the Service Layer (Cloud Functions + Auth) sits above the Data Layer (Firestore), enforcing the Layered style — no client ever accesses Firestore directly without going through a Cloud Function or the Firebase SDK rules. The Weather API is an external dependency consumed exclusively by the Service Layer, keeping external coupling isolated to one point in the system.
 
 #### Diagram – Overall Architecture
 
 <!-- Insert diagram image -->
 ![Overall Architecture](images/architecture_overview.png)
 
-**Rationale:** _Explain what the diagram shows and why this structure was chosen._
+**Rationale for this diagram:** The diagram shows the Client-Server separation between the two mobile apps and the Firebase backend. Within the backend, the Service Layer (Cloud Functions + Auth) sits above the Data Layer (Firestore), enforcing the Layered style — no client ever accesses Firestore directly without going through a Cloud Function or the Firebase SDK rules. The Weather API is an external dependency consumed exclusively by the Service Layer, keeping external coupling isolated to one point in the system.
 
 ---
 
