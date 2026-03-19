@@ -105,8 +105,8 @@ This question produces a concrete, user-visible output (queue position) derived 
 
 ### Pipeline Diagram
 
-<!-- Insert diagram image here -->
-![Analytics Pipeline](https://drive.google.com/file/d/1hFQFH4qCqIGHCFs0UGNlwwI2HoICn_oR/view?usp=drive_link)
+<img width="2229" height="393" alt="Pipeline" src="https://github.com/user-attachments/assets/33c62767-eb23-4b44-9cfa-1cb147f3e371" />
+
 
 ### Pipeline Description
 
@@ -295,7 +295,9 @@ class RideMatchViewController: UIViewController {
 MVC enforces a clear separation between UI, data, and control logic, improving maintainability and readability. Views remain simple and focused on presentation, while controllers manage interaction and data flow. However, controllers may become large (“Massive View Controllers”) if too much logic is placed inside them. This is mitigated by delegating responsibilities to service classes.
 
 - **Diagram:**  
-  ![Pattern Diagram](https://drive.google.com/file/d/1-jaDntF7bUqd8Z4LEfnNwz5hT_DT6L0n/view?usp=drive_link)
+  
+<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/28c1f77e-fccc-41fa-8fbd-1f4bbace7c88" />
+
 
 - **Rationale:**  
 MVC is the standard architectural pattern in iOS development and aligns naturally with UIKit’s structure. It enables a clear separation of concerns while keeping implementation simple. In UniRide, MVC allows us to organize UI logic and backend communication effectively, especially for features such as ride recommendations (BQ2).
