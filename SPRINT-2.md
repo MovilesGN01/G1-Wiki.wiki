@@ -148,7 +148,7 @@ UniRide combines two complementary architectural styles: **Client-Server** and *
 #### Diagram – Overall Architecture
 
 <!-- Insert diagram image -->
-![Overall Architecture](images/architecture_overview.png)
+![Overall Architecture](<img width="2038" height="1097" alt="image" src="https://github.com/user-attachments/assets/f09b9478-fe16-4042-bfe3-f4b95dc63dea" />)
 
 **Rationale for this diagram:** The diagram shows the Client-Server separation between the two mobile apps and the Firebase backend. Within the backend, the Service Layer (Cloud Functions + Auth) sits above the Data Layer (Firestore), enforcing the Layered style — no client ever accesses Firestore directly without going through a Cloud Function or the Firebase SDK rules. The Weather API is an external dependency consumed exclusively by the Service Layer, keeping external coupling isolated to one point in the system.
 
