@@ -10,18 +10,92 @@
 
 ## 1. Business Questions (BQ)
 
-> The following BQs were originally defined in Sprint 1 and are implemented in this sprint.
-> Each team member implements one BQ. X = 5.
+> The following BQs were originally defined in Sprint 1 and are implemented in this sprint.  
+> Each team member implements one BQ. X = 5.  
+> ⚠️ *BQs marked with 🔄 were refined based on Sprint 1 feedback. A note explaining the change is included in each entry.*
 
-> ⚠️ *If any BQ was modified based on Sprint 1 feedback, a comment is included explaining the change.*
+| # | Business Question | Type | Implemented by | Platform |
+|---|-------------------|------|----------------|----------|
+| BQ1 | What is the average response time (in milliseconds) of the ride-matching service API during peak usage hours (7:00–9:00 AM)? | Type 1 | [Member Name] | [Flutter / iOS] |
+| BQ2 | Based on a user's last 30 days of ride history (origin zone, departure time, frequency), which available recurring ride matches their habitual commute pattern with ≥80% schedule overlap? | Type 2 | [Member Name] | [Flutter / iOS] |
+| BQ3 | For a passenger's next scheduled commute, which available rides on their saved route have a driver reputation score ≥4.5 and depart within a ±15 minute window of their preferred time, considering current weather conditions? | Type 2 | [Member Name] | [Flutter / iOS] |
+| BQ9 | What are the top 3 origin zones and their corresponding peak demand time windows (±30 min) with the highest volume of unmatched ride requests per week? | Type 4 | [Member Name] | [Flutter / iOS] |
+| BQ5 | What is the estimated queue position of a passenger for a given ride, calculated from their reputation score (0–5), punctuality rate (% of on-time arrivals in last 30 days), and ride frequency (trips/month)? | Type 2 | [Member Name] | [Flutter / iOS] |
 
-| # | Business Question | Type | Rationale | Implemented by | Platform |
-|---|-------------------|------|-----------|----------------|----------|
-| BQ1 | ... | Type 1 / Type 2 | ... | Member Name | Flutter / iOS |
-| BQ2 | ... | Type 1 / Type 2 | ... | Member Name | Flutter / iOS |
-| BQ3 | ... | Type 1 / Type 2 | ... | Member Name | Flutter / iOS |
-| BQ4 | ... | Type 1 / Type 2 | ... | Member Name | Flutter / iOS |
-| BQ5 | ... | Type 1 / Type 2 | ... | Member Name | Flutter / iOS |
+---
+
+### 🔄 BQ1 — Type 1 (App Telemetry)
+
+**Business Question:**  
+What is the average response time (in milliseconds) of the ride-matching service API during peak usage hours (7:00–9:00 AM)?
+
+**Example answer:**  
+340ms — above our 200ms threshold, which triggers a backend optimization alert for the development team.
+
+**Rationale:**  
+This question measures a single, concrete operational metric: API latency during the highest-demand window of the day. The data source is internal (backend request logs). The result is not shown to the user — it is used by the development team to monitor and optimize system performance, which is the defining characteristic of Type 1 (App Telemetry).
+
+> ⚠️ **Modified from Sprint 1:** The original BQ1 asked for both response time *and* failure rate in the same question. Per feedback, a question must focus on a single measurable concern. The failure rate was removed from this BQ — it can be tracked as a separate telemetry metric in the pipeline.
+
+---
+
+### BQ2 — Type 2 (Direct User Experience Improvement)
+
+**Business Question:**  
+Based on a user's last 30 days of ride history (origin zone, departure time, frequency), which available recurring ride matches their habitual commute pattern with ≥80% schedule overlap?
+
+**Example answer:**  
+"Andrés usually travels Chapinero → Campus Mon–Fri at 7:15 AM. 2 recurring rides match: driver Carlos (7:10 AM, 4.9★) and driver Laura (7:20 AM, 4.7★)."
+
+**Rationale:**  
+This question improves the user's daily experience by surfacing personalized ride recommendations directly in the app interface. The answer is derived from internal behavioral data (ride history) and presented to the user as actionable suggestions. It belongs to Type 2 because the output is consumed directly by the user during their daily interaction with the platform.
+
+> ⚠️ **Modified from Sprint 1:** The original BQ2 combined two separate concerns in a single question: identifying commuting patterns *and* generating recommendations. Per the book's guideline of one measurable concern per question, the question was refocused on the recommendation output, using the 30-day history and ≥80% overlap threshold as concrete, measurable criteria.
+
+---
+
+### 🔄 BQ3 — Type 2 (Direct User Experience Improvement)
+
+**Business Question:**  
+For a passenger's next scheduled commute, which available rides on their saved route have a driver reputation score ≥4.5 and depart within a ±15 minute window of their preferred time, considering current weather conditions?
+
+**Example answer:**  
+"Rain forecasted tomorrow 7–9 AM. 3 rides match your Chapinero → Campus 7:15 AM slot with drivers rated ≥4.5 — reserve now to secure priority placement."
+
+**Rationale:**  
+This question delivers a personalized, context-aware recommendation directly to the user through a push notification or in-app dashboard. It combines internal data (saved route, preferred time, driver reputation scores) with an external data source (weather API), which is permitted for Type 2. The output is shown directly to the user to reduce daily planning friction — a core Type 2 objective.
+
+> ⚠️ **Modified from Sprint 1:** The original BQ3 asked simultaneously about schedule, route preferences, weather forecast, and driver reputation as four separate filters. The question was consolidated around a single, measurable output (matching rides) with explicit thresholds (≥4.5 reputation, ±15 min window) to make it answerable by the analytics engine.
+
+---
+
+### 🔄 BQ9 — Type 4 (Benefits from Data)
+
+**Business Question:**  
+What are the top 3 origin zones and their corresponding peak demand time windows (±30 min) with the highest volume of unmatched ride requests per week?
+
+**Example answer:**  
+Chapinero → Campus: Mon/Wed/Fri 7:00–7:30 AM (avg 47 unmatched requests/week). This data is packageable as route optimization intelligence for TransMilenio's feeder bus network.
+
+**Rationale:**  
+This question extracts monetizable insight from internal demand data. The users who generate this data receive no direct benefit — the output is an aggregated, anonymized data product sold to a third party (TransMilenio) to inform public transit planning. This is the defining characteristic of Type 4 (Benefits from Data). The question uses concrete thresholds (top 3 zones, ±30 min windows, weekly volume) to ensure the answer is measurable and not subjective.
+
+> ⚠️ **Modified from Sprint 1:** The original BQ9 ("What is the peak time for service demand, according to the area?") was too vague — "area" and "peak time" had no defined scope or unit. The question was refined with explicit constraints (top 3 zones, ±30 min window, unmatched requests as the metric) to make it answerable by the analytics pipeline.
+
+---
+
+### 🔄 BQ5 — Type 2 (Direct User Experience Improvement)
+
+**Business Question:**  
+What is the estimated queue position of a passenger for a given ride, calculated from their reputation score (0–5), punctuality rate (% of on-time arrivals in last 30 days), and ride frequency (trips/month)?
+
+**Example answer:**  
+"Daniel: reputation 4.8, punctuality 94%, 12 rides/month → queue position #2 out of 8 passengers."
+
+**Rationale:**  
+This question produces a concrete, user-visible output (queue position) derived from measurable internal metrics. The result is shown directly to the passenger in the app, improving perceived fairness and transparency in the ride allocation process. It belongs to Type 2 because the output directly affects the user's daily interaction experience. All three input variables have defined units and scales, making the question fully answerable by the analytics engine.
+
+> ⚠️ **Modified from Sprint 1:** The original BQ5 was phrased as "How can we dynamically reorder the queue...?" — a possibility question, which per the book's guidelines cannot be answered by an analytics engine. The question was reformulated to ask for a specific, measurable output (q
 
 ---
 
