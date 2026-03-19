@@ -224,13 +224,54 @@ ViewModels remain clean and focused exclusively on presentation logic. Swapping 
 
 ---
 
-### 3.3 Architecture Tactics
+### 3.3 Architectural Tactics
 
-_Describe the quality-attribute tactics applied (e.g., caching for performance, retry for availability, input validation for security)._
+Tactics are design decisions that directly influence the achievement of specific quality attributes. Each tactic below is linked to a Quality Scenario defined in Sprint 1.
 
-| Tactic | Quality Attribute | Where Applied | Rationale |
-|--------|-------------------|---------------|-----------|
-| ... | ... | ... | ... |
+> *"A tactic is a design decision that influences the control of a quality attribute response."* — Bass et al.
+
+---
+
+#### T1 – Authenticate Actors
+- **Quality Attribute:** Security
+- **Linked QS:** QS4 (NFC university ID verification during onboarding)
+- **Tactic:** All users must authenticate via Firebase Auth before accessing any ride data. Firebase Security Rules on Firestore enforce that unauthenticated requests are rejected at the database level — not just at the app level. This means even if someone bypasses the app UI, they cannot read or write Firestore data without a valid Firebase token.
+- **Implementation:** Firebase Auth (email/password + university email domain validation). Firestore Security Rules deny all reads/writes without `request.auth != null`.
+
+---
+
+#### T2 – Limit Access / Detect Anomalies
+- **Quality Attribute:** Integrity & Fraud Resistance
+- **Linked QS:** QS7 (GPS spoofing during pickup and ride tracking)
+- **Tactic:** The app performs sensor fusion validation before accepting a check-in: it cross-checks GPS coordinates against network location and accelerometer data. If the discrepancy exceeds a defined threshold (e.g., GPS reports movement but accelerometer reports stationary), the check-in is flagged and requires manual driver confirmation instead of auto-approving.
+- **Implementation:** Flutter `geolocator` package for GPS + `sensors_plus` for accelerometer. Mismatch detection logic lives in the `LocationRepository`, keeping it isolated from the UI.
+
+---
+
+#### T3 – Manage Sampling Rate / Reduce Overhead
+- **Quality Attribute:** Performance & Battery Efficiency
+- **Linked QS:** QS8 (battery-efficient tracking during active ride)
+- **Tactic:** Adaptive GPS polling — the app dynamically adjusts location update frequency based on movement state. High frequency (≤5s) when the vehicle is moving, low frequency (≤15s) when stationary or in battery saver mode. Non-safety-critical features (analytics events, reputation updates) are batched and sent at intervals rather than on every state change.
+- **Implementation:** `geolocator` `LocationSettings` with dynamic `distanceFilter`. Firestore writes for analytics are batched using `WriteBatch`. The panic button bypasses this and uses a priority channel regardless of battery mode.
+
+---
+
+#### T4 – Cache / Local Store
+- **Quality Attribute:** Availability & Eventual Connectivity
+- **Linked QS:** QS5 (GPS instability mid-ride / intermittent connectivity)
+- **Tactic:** Firestore offline persistence is enabled on both Flutter and iOS clients. Ride data, user preferences, and queue state are cached locally. When connectivity is lost mid-ride, the app continues to display the last known state and queues any pending writes (e.g., ride status updates) for sync when connectivity is restored.
+- **Implementation:** `FirebaseFirestore.instance.settings = Settings(persistenceEnabled: true)` on app initialization. Critical UI states (active ride screen) read from local cache first via `source: Source.cache` fallback.
+
+---
+
+#### Tactics Summary
+
+| Tactic | Quality Attribute | Linked QS | Where implemented |
+|--------|------------------|-----------|-------------------|
+| T1 – Authenticate Actors | Security | QS4 | Firebase Auth + Firestore Rules |
+| T2 – Detect Anomalies | Integrity / Fraud Resistance | QS7 | LocationRepository (Flutter + iOS) |
+| T3 – Manage Sampling Rate | Performance / Battery | QS8 | geolocator + WriteBatch |
+| T4 – Cache / Local Store | Availability | QS5 | Firestore offline persistence |
 
 ---
 
