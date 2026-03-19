@@ -111,24 +111,19 @@ This question produces a concrete, user-visible output (queue position) derived 
 ### Pipeline Description
 
 **Data Sources:**  
-_Describe what data is collected (e.g., ride events, user interactions, sensor readings)._
+Data is generated from user interactions within the mobile applications (iOS and Android), including ride creation, ride requests, and user activity history. Additionally, external data sources such as a weather API provide contextual information that can influence ride availability and recommendations.
 
-**Collection Layer:**  
-_How data enters the system (e.g., mobile events, API calls)._
-
-**Processing Layer:**  
-_How data is transformed or aggregated (e.g., Firebase Functions, backend service)._
+**Ingestion & Integration Layer:**  
+Data is collected through the backend REST API, which acts as the entry point to the system. This layer receives requests from the mobile applications and external services, validates the data, and transforms it into a standardized format (e.g., JSON) suitable for storage and further processing.
 
 **Storage Layer:**  
-_Where data is stored (e.g., Firestore, PostgreSQL, Firebase Realtime DB)._
+All data is stored in Firebase, a NoSQL document database. The system organizes information into collections such as users, rides, and ride_history. This layer ensures persistent storage and enables the accumulation of historical data required for analytics.
 
-**Visualization / Query Layer:**  
-_How BQs are answered — dashboards, queries, in-app views._
+**Processing / Computation Layer:**  
+This layer is responsible for transforming stored data into meaningful insights. It includes the analytics engine, which performs data aggregation, combines multiple data sources, and pre-calculates results. In this system, it is used to implement business questions by identifying user behavior patterns and matching them with available rides to generate recommendations.
 
-### Rationale
-
-_Justify each architectural decision in the pipeline: why this stack, why these tools, what trade-offs were made._
-
+**Presentation Layer:**  
+The processed insights are delivered to users through the mobile applications (iOS and Android). This includes features such as personalized ride recommendations and contextual information displayed in the user interface, ensuring that analytics results are accessible and actionable.
 ---
 
 ## 3. Architectural Design (AD)
