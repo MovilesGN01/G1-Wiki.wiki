@@ -135,9 +135,46 @@ _Justify each architectural decision in the pipeline: why this stack, why these 
 
 > Complete architecture design including styles, patterns, and tactics. All diagrams include rationale.
 
-### 3.1 Overall Architecture Style
+---
 
-_Describe the overall architectural style chosen (e.g., Client-Server, Layered, Event-Driven). Justify why it fits UniRide._
+### 3.1 Architectural Style
+
+UniRide combines two complementary architectural styles: **Client-Server** and **Layered**.
+
+**Client-Server** was chosen because the system has two distinct types of clients (Flutter on Android and Swift on iOS) that must consume shared data and business logic from a single backend (Firebase). This style cleanly separates presentation responsibilities (the mobile apps) from data processing, persistence, and analytics (the backend), allowing both subgroups to develop their frontends independently while connecting to the same data source.
+
+**Layered** style is applied both on the client side and the backend side. Each layer has a single, well-defined responsibility and only communicates with its immediate neighbor — the UI layer never accesses the database directly, and the data layer has no knowledge of the UI. This enforces separation of concerns and makes the system easier to maintain and test: changing the UI does not require modifying the pipeline logic, and updating a Firebase collection schema does not break the presentation layer.
+```mermaid
+graph TD
+    subgraph Clients["CLIENT LAYER"]
+        FL["📱 Flutter App\n(Android)"]
+        SW["📱 Swift App\n(iOS)"]
+    end
+
+    subgraph Backend["BACKEND – Firebase"]
+        subgraph ServiceLayer["SERVICE LAYER"]
+            AUTH["🔐 Firebase Auth\n(Authentication)"]
+            CF["⚙️ Cloud Functions\n(Business Logic + Analytics Pipeline)"]
+        end
+        subgraph DataLayer["DATA LAYER"]
+            FS["🗄️ Firestore\n(Rides, Users, Reputation, Queue)"]
+        end
+    end
+
+    subgraph External["EXTERNAL SERVICES"]
+        WA["🌦️ Weather API\n(OpenWeatherMap)"]
+    end
+
+    FL -->|"HTTPS / Firebase SDK"| AUTH
+    FL -->|"HTTPS / Firebase SDK"| CF
+    SW -->|"HTTPS / Firebase SDK"| AUTH
+    SW -->|"HTTPS / Firebase SDK"| CF
+    CF -->|"Read / Write"| FS
+    CF -->|"REST call"| WA
+    AUTH -->|"User tokens"| FS
+```
+
+**Rationale for this diagram:** The diagram shows the Client-Server separation between the two mobile apps and the Firebase backend. Within the backend, the Service Layer (Cloud Functions + Auth) sits above the Data Layer (Firestore), enforcing the Layered style — no client ever accesses Firestore directly without going through a Cloud Function or the Firebase SDK rules. The Weather API is an external dependency consumed exclusively by the Service Layer, keeping external coupling isolated to one point in the system.
 
 #### Diagram – Overall Architecture
 
