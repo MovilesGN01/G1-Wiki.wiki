@@ -17,7 +17,7 @@
 | # | Business Question | Type | Implemented by |
 |---|-------------------|------|----------------|
 | BQ1 | What is the average response time (in milliseconds) of the ride-matching service API during peak usage hours (7:00–9:00 AM)? | Type 1 | [Member Name] | 
-| BQ2 | Based on a user's last 30 days of ride history (origin zone, departure time, frequency), which available recurring ride matches their habitual commute pattern with ≥80% schedule overlap? | Type 2 | [Member Name] | 
+| BQ2 | Based on a user's last 30 days of ride history (origin zone, departure time, frequency), which available recurring ride matches their habitual commute pattern with ≥80% schedule overlap? | Type 2 | Edward Camilo Sánchez| 
 | BQ3 | For a passenger's next scheduled commute, which available rides on their saved route have a driver reputation score ≥4.5 and depart within a ±15 minute window of their preferred time, considering current weather conditions? | Type 2 | Andres Felipe Garcia |
 | BQ9 | What are the top 3 origin zones and their corresponding peak demand time windows (±30 min) with the highest volume of unmatched ride requests per week? | Type 4 | [Member Name] | 
 | BQ5 | What is the estimated queue position of a passenger for a given ride, calculated from their reputation score (0–5), punctuality rate (% of on-time arrivals in last 30 days), and ride frequency (trips/month)? | Type 2 | [Member Name] | 
