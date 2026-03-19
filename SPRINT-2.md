@@ -164,7 +164,7 @@ UniRide's codebase applies the following patterns.
 |---|---------|----------|-------|----------|
 | P1 | MVVM (Model-View-ViewModel) | Architectural | [Flutter Member 1] | Flutter |
 | P2 | Repository | Architectural | Andres Felipe Garcia | Flutter |
-| P3 | MVC (Model-View-Controller) | Architectural | [iOS Member 1] | iOS |
+| P3 | MVC (Model-View-Controller) | Architectural | Edward Camilo Sánchez | iOS |
 | P4 | Observer | Behavioral | [iOS Member 2] | iOS / Firestore |
 | P5 | Facade | Structural | [iOS Member 3] | Cloud Functions |
 ---
