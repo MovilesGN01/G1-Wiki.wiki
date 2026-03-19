@@ -158,23 +158,45 @@ UniRide combines two complementary architectural styles: **Client-Server** and *
 
 > X = 5 patterns must be implemented (one per member). Each pattern is documented below.
 
-| # | Pattern | Context of Use | Implemented by | Platform |
-|---|---------|---------------|----------------|----------|
-| P1 | ... | ... | Member Name | Flutter / iOS |
-| P2 | ... | ... | Member Name | Flutter / iOS |
-| P3 | ... | ... | Member Name | Flutter / iOS |
-| P4 | ... | ... | Member Name | Flutter / iOS |
-| P5 | ... | ... | Member Name | Flutter / iOS |
+UniRide's codebase applies the following patterns.
 
-#### Pattern Detail Template (repeat per pattern)
+| # | Pattern | Category | Owner | Platform |
+|---|---------|----------|-------|----------|
+| P1 | MVVM (Model-View-ViewModel) | Architectural | [Flutter Member 1] | Flutter |
+| P2 | Repository | Architectural | Andres Felipe Garcia | Flutter |
+| P3 | MVC (Model-View-Controller) | Architectural | [iOS Member 1] | iOS |
+| P4 | Observer | Behavioral | [iOS Member 2] | iOS / Firestore |
+| P5 | Facade | Structural | [iOS Member 3] | Cloud Functions |
+---
 
-**Pattern: [Name]**  
+#### P1 – MVVM (Model-View-ViewModel)
+*Owner: [Flutter Member 1] — Flutter*
+
 - **Category:** Creational / Structural / Behavioral / Architectural  
 - **Context:** _Where in the app is it used?_  
 - **Problem solved:** _What issue does it address?_  
 - **Diagram:**  
   ![Pattern Diagram](images/pattern_X.png)  
 - **Rationale:** _Why this pattern in this context?_
+
+---
+
+#### P2 – Repository
+*Owner: Andres Felipe Garcia — Flutter*
+
+**Problem it solves:** BQ3 requires combining two independent data sources — Firestore (available rides + driver reputation scores) and an external Weather API (current conditions for the user's route). If the ViewModel called both APIs directly, it would be tightly coupled to both sources and impossible to swap or test independently.
+
+**Solution:** The `RideRepository` class acts as a single entry point for all ride-related data access. Internally it orchestrates the Firestore query and the Weather API call, merges the results, applies the BQ3 filters (reputation ≥4.5, departure within ±15 min), and returns a clean `List<RideMatch>` to the ViewModel. The ViewModel has no knowledge of Firestore or the Weather API.
+```dart
+// ViewModel only knows about the repository
+final matches = await rideRepository.getMatchingRides(
+  userId: currentUser.id,
+  preferredTime: userSchedule.nextDeparture,
+  route: userSchedule.savedRoute,
+);
+```
+
+**Consequences:** Swapping the Weather API provider requires changes only inside the Repository. Firestore queries are isolated and cacheable. The ViewModel remains clean and focused on presentation logic. This pattern directly enables BQ3's requirement of combining internal and external data sources.
 
 ---
 
