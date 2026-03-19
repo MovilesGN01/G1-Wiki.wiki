@@ -14,13 +14,13 @@
 > Each team member implements one BQ. X = 5.  
 > ⚠️ *BQs marked with 🔄 were refined based on Sprint 1 feedback. A note explaining the change is included in each entry.*
 
-| # | Business Question | Type | Implemented by | Platform |
-|---|-------------------|------|----------------|----------|
-| BQ1 | What is the average response time (in milliseconds) of the ride-matching service API during peak usage hours (7:00–9:00 AM)? | Type 1 | [Member Name] | [Flutter / iOS] |
-| BQ2 | Based on a user's last 30 days of ride history (origin zone, departure time, frequency), which available recurring ride matches their habitual commute pattern with ≥80% schedule overlap? | Type 2 | [Member Name] | [Flutter / iOS] |
-| BQ3 | For a passenger's next scheduled commute, which available rides on their saved route have a driver reputation score ≥4.5 and depart within a ±15 minute window of their preferred time, considering current weather conditions? | Type 2 | Andres Felipe Garcia | Flutter |
-| BQ9 | What are the top 3 origin zones and their corresponding peak demand time windows (±30 min) with the highest volume of unmatched ride requests per week? | Type 4 | [Member Name] | Flutter |
-| BQ5 | What is the estimated queue position of a passenger for a given ride, calculated from their reputation score (0–5), punctuality rate (% of on-time arrivals in last 30 days), and ride frequency (trips/month)? | Type 2 | [Member Name] | [Flutter / iOS] |
+| # | Business Question | Type | Implemented by |
+|---|-------------------|------|----------------|
+| BQ1 | What is the average response time (in milliseconds) of the ride-matching service API during peak usage hours (7:00–9:00 AM)? | Type 1 | [Member Name] | 
+| BQ2 | Based on a user's last 30 days of ride history (origin zone, departure time, frequency), which available recurring ride matches their habitual commute pattern with ≥80% schedule overlap? | Type 2 | [Member Name] | 
+| BQ3 | For a passenger's next scheduled commute, which available rides on their saved route have a driver reputation score ≥4.5 and depart within a ±15 minute window of their preferred time, considering current weather conditions? | Type 2 | Andres Felipe Garcia |
+| BQ9 | What are the top 3 origin zones and their corresponding peak demand time windows (±30 min) with the highest volume of unmatched ride requests per week? | Type 4 | [Member Name] | 
+| BQ5 | What is the estimated queue position of a passenger for a given ride, calculated from their reputation score (0–5), punctuality rate (% of on-time arrivals in last 30 days), and ride frequency (trips/month)? | Type 2 | [Member Name] | 
 
 ---
 
