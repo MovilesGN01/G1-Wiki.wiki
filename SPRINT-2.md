@@ -228,8 +228,6 @@ ViewModels remain clean and focused exclusively on presentation logic. Swapping 
 
 Tactics are design decisions that directly influence the achievement of specific quality attributes. Each tactic below is linked to a Quality Scenario defined in Sprint 1.
 
-> *"A tactic is a design decision that influences the control of a quality attribute response."* — Bass et al.
-
 ---
 
 #### T1 – Authenticate Actors
