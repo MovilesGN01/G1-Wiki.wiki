@@ -325,12 +325,14 @@ _Describe the layer/module structure used in the iOS project (e.g., MVVM, Coordi
 
 ### Views Implemented
 
-> X = number of members per subgroup. Each member implements at least one view.
+> X = number of members per subgroup. Each member implements at least 2 views.
 
-#### Flutter Views (2 views minimum)
+#### Flutter Views (2 views minimum) 
 
 | View | Description | Implemented by |
 |------|-------------|----------------|
+| ... | ... | Member Name |
+| ... | ... | Member Name |
 | ... | ... | Member Name |
 | ... | ... | Member Name |
 
@@ -338,6 +340,9 @@ _Describe the layer/module structure used in the iOS project (e.g., MVVM, Coordi
 
 | View | Description | Implemented by |
 |------|-------------|----------------|
+| ... | ... | Member Name |
+| ... | ... | Member Name |
+| ... | ... | Member Name |
 | ... | ... | Member Name |
 | ... | ... | Member Name |
 | ... | ... | Member Name |
