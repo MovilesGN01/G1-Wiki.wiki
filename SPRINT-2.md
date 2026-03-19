@@ -242,9 +242,55 @@ The MVC pattern separates the application into three components:
 
 In this implementation, backend communication is delegated to a service layer (e.g., RideService), which encapsulates API calls and avoids overloading the controller.
 
-´´´
-def
-´´´
+```
+// Model
+struct Ride {
+    let id: String
+    let origin: String
+    let destination: String
+    let departureTime: String
+}
+
+// Service (backend calls)
+class RideService {
+    static let shared = RideService()
+
+    func getMatchingRides(completion: @escaping ([Ride]) -> Void) {
+        let url = URL(string: "https://api.uniride.com/recommendations")!
+
+        URLSession.shared.dataTask(with: url) { data, _, _ in
+            // Parse JSON → models
+            let rides: [Ride] = []
+            completion(rides)
+        }.resume()
+    }
+}
+
+// Controller
+class RideMatchViewController: UIViewController {
+
+    var rides: [Ride] = []
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        fetchRides()
+    }
+
+    func fetchRides() {
+        RideService.shared.getMatchingRides { [weak self] result in
+            self?.rides = result
+            DispatchQueue.main.async {
+                self?.updateUI()
+            }
+        }
+    }
+
+    func updateUI() {
+        // Update UI components
+    }
+}
+
+```
 
 
 **Consequences:**  
