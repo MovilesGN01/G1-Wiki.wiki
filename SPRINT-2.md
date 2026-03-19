@@ -106,7 +106,7 @@ This question produces a concrete, user-visible output (queue position) derived 
 ### Pipeline Diagram
 
 <!-- Insert diagram image here -->
-![Analytics Pipeline](images/analytics_pipeline.png)
+![Analytics Pipeline](https://drive.google.com/file/d/1hFQFH4qCqIGHCFs0UGNlwwI2HoICn_oR/view?usp=drive_link)
 
 ### Pipeline Description
 
@@ -122,8 +122,11 @@ All data is stored in Firebase, a NoSQL document database. The system organizes 
 **Processing / Computation Layer:**  
 This layer is responsible for transforming stored data into meaningful insights. It includes the analytics engine, which performs data aggregation, combines multiple data sources, and pre-calculates results. In this system, it is used to implement business questions by identifying user behavior patterns and matching them with available rides to generate recommendations.
 
-**Presentation Layer:**  
+**Presentation Layer:**
+
 The processed insights are delivered to users through the mobile applications (iOS and Android). This includes features such as personalized ride recommendations and contextual information displayed in the user interface, ensuring that analytics results are accessible and actionable.
+
+
 ---
 
 ## 3. Architectural Design (AD)
@@ -292,10 +295,12 @@ class RideMatchViewController: UIViewController {
 MVC enforces a clear separation between UI, data, and control logic, improving maintainability and readability. Views remain simple and focused on presentation, while controllers manage interaction and data flow. However, controllers may become large (“Massive View Controllers”) if too much logic is placed inside them. This is mitigated by delegating responsibilities to service classes.
 
 - **Diagram:**  
-  ![Pattern Diagram](images/pattern_p3_mvc.png)
+  ![Pattern Diagram](https://drive.google.com/file/d/1-jaDntF7bUqd8Z4LEfnNwz5hT_DT6L0n/view?usp=drive_link)
 
 - **Rationale:**  
 MVC is the standard architectural pattern in iOS development and aligns naturally with UIKit’s structure. It enables a clear separation of concerns while keeping implementation simple. In UniRide, MVC allows us to organize UI logic and backend communication effectively, especially for features such as ride recommendations (BQ2).
+
+---
 
 ### 3.3 Architectural Tactics
 
