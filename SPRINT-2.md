@@ -295,8 +295,7 @@ MVC enforces a clear separation between UI, data, and control logic, improving m
 
 - **Diagram:**  
   
-<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/28c1f77e-fccc-41fa-8fbd-1f4bbace7c88" />
-
+![Pipeline](https://github.com/user-attachments/assets/28c1f77e-fccc-41fa-8fbd-1f4bbace7c88)
 
 - **Rationale:**  
 MVC is the standard architectural pattern in iOS development and aligns naturally with UIKit’s structure. It enables a clear separation of concerns while keeping implementation simple. In UniRide, MVC allows us to organize UI logic and backend communication effectively, especially for features such as ride recommendations (BQ2).
