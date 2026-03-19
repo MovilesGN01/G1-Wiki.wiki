@@ -223,6 +223,38 @@ ViewModels remain clean and focused exclusively on presentation logic. Swapping 
 - **Rationale:** _Why this pattern in this context?_
 
 ---
+#### P3 – MVC (Model-View-Controller)
+*Owner: Edward Camilo Sánchez — iOS*
+- **Category:** Architectural
+- **Platform:** iOS (Swift)
+
+**Problem it solves:**  
+In UniRide’s iOS application, multiple views (e.g., HomeView, RideMatchView) must display dynamic data such as available rides and personalized recommendations while also handling user interactions and backend communication. Without a clear separation of responsibilities, UIViewControllers could directly manage networking, data parsing, and business logic, leading to tightly coupled code, poor maintainability, and difficult testing.
+
+**Solution:**  
+The MVC pattern separates the application into three components:
+
+- **Model:** Represents the domain data (e.g., Ride, User, RideMatch). These structures encapsulate application data.
+
+- **View:** Responsible only for rendering the UI and displaying data (e.g., UIKit Views, Storyboards, SwiftUI Views).
+
+- **Controller (UIViewController):** Acts as the intermediary between Model and View. It handles user input, triggers backend calls, updates models, and refreshes the UI.
+
+In this implementation, backend communication is delegated to a service layer (e.g., RideService), which encapsulates API calls and avoids overloading the controller.
+
+´´´
+def
+´´´
+
+
+**Consequences:**  
+MVC enforces a clear separation between UI, data, and control logic, improving maintainability and readability. Views remain simple and focused on presentation, while controllers manage interaction and data flow. However, controllers may become large (“Massive View Controllers”) if too much logic is placed inside them. This is mitigated by delegating responsibilities to service classes.
+
+- **Diagram:**  
+  ![Pattern Diagram](images/pattern_p3_mvc.png)
+
+- **Rationale:**  
+MVC is the standard architectural pattern in iOS development and aligns naturally with UIKit’s structure. It enables a clear separation of concerns while keeping implementation simple. In UniRide, MVC allows us to organize UI logic and backend communication effectively, especially for features such as ride recommendations (BQ2).
 
 ### 3.3 Architectural Tactics
 
