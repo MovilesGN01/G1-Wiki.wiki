@@ -18,6 +18,16 @@ This wiki contains all deliverables for the ISIS-3510 Mobile App Development cou
 [📋 Go to MS4 Deliverable](MS4)
 
 ---
+### Micro sprint 6
+
+[📋 Go to MS6 Deliverable](MS6)
+
+---
+### Micro sprint 7
+
+[📋 Go to MS7 Deliverable](MS7)
+
+---
 
 ### Sprint 1 – Solution context and design
 
@@ -28,6 +38,9 @@ This wiki contains all deliverables for the ISIS-3510 Mobile App Development cou
 ### Sprint 2 – App implementation
 
 [📋 Go to Sprint 2 Deliverable](SPRINT-2)
+
+
+---
 
 ## Team Members
 - Andres Felipe Garcia
