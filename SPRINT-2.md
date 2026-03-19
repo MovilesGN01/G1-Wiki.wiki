@@ -182,21 +182,45 @@ UniRide's codebase applies the following patterns.
 ---
 
 #### P2 – Repository
-*Owner: Andres Felipe Garcia — Flutter*
+*Owner: Felipe — Flutter*
+- **Category:** Structural
+- **Platform:** Flutter
 
-**Problem it solves:** BQ3 requires combining two independent data sources — Firestore (available rides + driver reputation scores) and an external Weather API (current conditions for the user's route). If the ViewModel called both APIs directly, it would be tightly coupled to both sources and impossible to swap or test independently.
+**Problem it solves:**  
+In UniRide, the Flutter app needs to access multiple heterogeneous data sources: Firestore collections (rides, users, reputation scores), Firebase Auth (user identity), and external REST APIs (weather, future integrations). Without a defined access layer, ViewModels would be directly coupled to Firebase SDK calls and HTTP requests scattered across the codebase — making the code fragile, difficult to test, and hard to maintain as data sources evolve.
 
-**Solution:** The `RideRepository` class acts as a single entry point for all ride-related data access. Internally it orchestrates the Firestore query and the Weather API call, merges the results, applies the BQ3 filters (reputation ≥4.5, departure within ±15 min), and returns a clean `List<RideMatch>` to the ViewModel. The ViewModel has no knowledge of Firestore or the Weather API.
+**Solution:**  
+The Repository pattern introduces a dedicated class for each data domain (e.g., `RideRepository`, `UserRepository`) that acts as the single access point for all operations related to that domain. ViewModels request data from the Repository using clean, domain-language methods — the Repository internally decides how, where, and from which source to fetch or persist that data. The Repository also handles caching, error mapping, and data transformation before returning typed model objects to the ViewModel.
 ```dart
-// ViewModel only knows about the repository
-final matches = await rideRepository.getMatchingRides(
-  userId: currentUser.id,
-  preferredTime: userSchedule.nextDeparture,
-  route: userSchedule.savedRoute,
-);
+// ViewModel calls domain-language methods — no SDK knowledge required
+class RideMatchViewModel extends ChangeNotifier {
+  final RideRepository _rideRepository;
+
+  Future<void> loadMatches(String userId) async {
+    _matches = await _rideRepository.getMatchingRides(userId);
+    notifyListeners();
+  }
+}
+
+// Repository owns all data access logic
+class RideRepository {
+  final FirebaseFirestore _firestore;
+  final HttpClient _httpClient;
+
+  Future<List<RideMatch>> getMatchingRides(String userId) async {
+    final rides = await _firestore.collection('rides').get();
+    // transform, filter, combine — ViewModel never sees this
+    return rides.map((doc) => RideMatch.fromDoc(doc)).toList();
+  }
+}
 ```
 
-**Consequences:** Swapping the Weather API provider requires changes only inside the Repository. Firestore queries are isolated and cacheable. The ViewModel remains clean and focused on presentation logic. This pattern directly enables BQ3's requirement of combining internal and external data sources.
+**Consequences:**  
+ViewModels remain clean and focused exclusively on presentation logic. Swapping or adding a data source (e.g., replacing Firestore with a REST backend) requires changes only inside the Repository, with zero impact on the UI layer. Each Repository class is independently testable by mocking its data sources. The pattern also enforces a single source of truth per domain, preventing inconsistent data access patterns across the codebase.
+
+- **Diagram:**  
+  ![Pattern Diagram](images/pattern_X.png)  
+- **Rationale:** _Why this pattern in this context?_
 
 ---
 
