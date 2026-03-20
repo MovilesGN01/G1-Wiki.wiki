@@ -107,7 +107,7 @@ This question produces a concrete, user-visible output (queue position) derived 
 
 ### Pipeline Diagram
 
-<img width="4369" height="2761" alt="image" src="https://github.com/user-attachments/assets/eaf1e775-d6d9-4331-b159-0a9fd15b85bd" />
+<img width="4369" height="500" alt="image" src="https://github.com/user-attachments/assets/eaf1e775-d6d9-4331-b159-0a9fd15b85bd" />
 
 **Rationale:** The pipeline is designed around three key decisions that directly reflect the nature of each BQ.
 
