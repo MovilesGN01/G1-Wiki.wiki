@@ -145,7 +145,7 @@ UniRide combines two complementary architectural styles: **Client-Server** and *
 #### Diagram – Overall Architecture
 
 <!-- Insert diagram image -->
-<img width="2038" height="500" alt="image" src="https://github.com/user-attachments/assets/e279f783-a46c-43cd-9e22-7823411b4b47" />
+<img width="2049" height="500" alt="image" src="https://github.com/user-attachments/assets/e0f182ea-8c6f-40aa-b039-07883577188d" />
 
 **Rationale for this diagram:** The diagram shows the Client-Server separation between the two mobile apps and the Firebase backend. Within the backend, the Service Layer (Cloud Functions + Auth) sits above the Data Layer (Firestore), enforcing the Layered style — no client ever accesses Firestore directly without going through a Cloud Function or the Firebase SDK rules. The Weather API is an external dependency consumed exclusively by the Service Layer, keeping external coupling isolated to one point in the system.
 
@@ -216,8 +216,8 @@ class RideRepository {
 ViewModels remain clean and focused exclusively on presentation logic. Swapping or adding a data source (e.g., replacing Firestore with a REST backend) requires changes only inside the Repository, with zero impact on the UI layer. Each Repository class is independently testable by mocking its data sources. The pattern also enforces a single source of truth per domain, preventing inconsistent data access patterns across the codebase.
 
 - **Diagram:**  
-  ![Pattern Diagram](images/pattern_X.png)  
-- **Rationale:** _Why this pattern in this context?_
+<img width="2984" height="500" alt="image" src="https://github.com/user-attachments/assets/45ef04d9-0690-4bd7-bc23-2a2e558f95d5" />
+- **Rationale:** Each ViewModel only interacts with its corresponding Repository using domain-language methods — `getMatchingRides()`, `getProfile()`. The Repository layer is the only place in the codebase that knows about Firestore collection names, Weather API endpoints, or Firebase Auth tokens. If Firestore's `rides` collection schema changes, or the Weather API provider is swapped, only the `RideRepository` needs to be updated — zero changes in the ViewModel or View layers.
 
 ---
 #### P3 – MVC (Model-View-Controller)
