@@ -217,6 +217,7 @@ ViewModels remain clean and focused exclusively on presentation logic. Swapping 
 
 - **Diagram:**  
 <img width="2984" height="500" alt="image" src="https://github.com/user-attachments/assets/45ef04d9-0690-4bd7-bc23-2a2e558f95d5" />
+
 - **Rationale:** Each ViewModel only interacts with its corresponding Repository using domain-language methods — `getMatchingRides()`, `getProfile()`. The Repository layer is the only place in the codebase that knows about Firestore collection names, Weather API endpoints, or Firebase Auth tokens. If Firestore's `rides` collection schema changes, or the Weather API provider is swapped, only the `RideRepository` needs to be updated — zero changes in the ViewModel or View layers.
 
 ---
