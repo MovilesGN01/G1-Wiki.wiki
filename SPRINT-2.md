@@ -353,9 +353,15 @@ Tactics are design decisions that directly influence the achievement of specific
 
 ### 3.4 Platform-Specific Architecture
 
-#### Flutter Subgroup (Dart)
+#### P1 – MVVM (Model-View-ViewModel)
+*Flutter Subgroup*
+- **Category:** Architectural Pattern
+- **Platform:** Flutter
 
-_Describe the layer/module structure used in the Flutter project (e.g., feature-first folders, BLoC, Provider, Repository pattern)._
+**Problem it solves:**  
+**Solution:**  
+**Consequences:**  
+
 
 <!-- Insert Flutter architecture diagram -->
 ![Flutter Architecture](images/flutter_architecture.png)
