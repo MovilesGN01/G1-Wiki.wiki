@@ -415,11 +415,10 @@ _Describe the layer/module structure used in the iOS project (e.g., MVVM, Coordi
 #### Flutter Views (2 views minimum) 
 
 | View | Description | Implemented by |
-|------|-------------|----------------|
-| ... | ... | Member Name |
-| ... | ... | Member Name |
-| ... | ... | Member Name |
-| ... | ... | Member Name |
+| :--- | :--- | :--- |
+| Login View | Entry point of the app where users log in using their institutional Uniandes email. | Andres Felipe Garcia |
+| Home View | Main dashboard where users can plan their commute and explore transportation options. | Andres Felipe Garcia |
+| Available Rides View | Shows the list of available rides matching the user's route and filters. | Andres Felipe Garcia |
 
 #### iOS Views (3 views minimum)
 
