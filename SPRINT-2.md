@@ -490,3 +490,10 @@ _Describe the layer/module structure used in the iOS project (e.g., MVVM, Coordi
 | F4 | ... | Smart Feature | ... | Member Name |
 | F5 | ... | Authentication | ... | Member Name |
 | F6 | ... | External Service | ... | Member Name |
+
+
+## 5. Ethics video
+
+In this video, we analyze the ethical implications and social impact of our project.
+
+* **Video Link:** [Watch the Ethics Reflection Video](https://www.canva.com/design/DAHEfxzN_oM/kAas4gspA7c3FmtmKyn2nA/edit?utm_content=DAHEfxzN_oM&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
