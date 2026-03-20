@@ -107,7 +107,15 @@ This question produces a concrete, user-visible output (queue position) derived 
 
 ### Pipeline Diagram
 
-![Pipeline](https://github.com/user-attachments/assets/33c62767-eb23-4b44-9cfa-1cb147f3e371)
+<img width="4369" height="2761" alt="image" src="https://github.com/user-attachments/assets/eaf1e775-d6d9-4331-b159-0a9fd15b85bd" />
+
+**Rationale:** The pipeline is designed around three key decisions that directly reflect the nature of each BQ.
+
+First, the split between **Batch and Real-time processing** was driven by the type of answer each BQ requires. BQ1, BQ2, and BQ9 aggregate historical data over days or weeks — running these computations on every user request would be wasteful and slow. Instead, Cloud Functions execute them periodically and store pre-calculated results in `analytics_cache`, so the mobile apps read a fast Firestore document instead of triggering an expensive aggregation. BQ3 and BQ5, on the other hand, depend on the user's current context (what rides are available right now, what is the live queue state) — these cannot be pre-calculated and must run on demand.
+
+Second, the **Weather API is consumed exclusively server-side** inside the Cloud Function handling BQ3, never from the mobile client directly. This decision keeps the API key off the device, centralizes the external dependency to a single point in the system, and ensures that if the provider changes, only one Cloud Function needs to be updated — zero impact on Flutter or iOS code. This is consistent with the Facade pattern defined in the AD (P5).
+
+Third, **pre-computed results are stored in `analytics_cache`** to separate batch computation from client reads. BQ1, BQ2, and BQ9 require aggregating large volumes of historical data (all ride history grouped by zone, hour, and user patterns). Running these aggregations on every user request would be slow and expensive — Firestore charges per document read, and scanning the entire `ride_history` collection in real time is not viable at scale. Instead, a Cloud Function runs each batch computation periodically and writes the result as a single document in `analytics_cache`. When the mobile app needs that data, it reads one document instead of triggering a full aggregation — making the response fast and the cost minimal. This is the defining difference between the Batch BQs (BQ1, BQ2, BQ9) and the Real-time BQs (BQ3, BQ5): the former pre-calculate and cache, the latter compute on demand because they depend on the user's live context.
 
 ---
 
@@ -149,12 +157,10 @@ All data is persisted in **Firestore** organized into the following collections:
 | Collection | Contents | Used by |
 |-----------|----------|---------|
 | `rides` | rideId, driverId, route, departureTime, seatsAvailable, status | BQ3, BQ5 |
-| `users` | userId, reputationScore, punctualityRate, ridesPerMonth, savedRoute | BQ2, BQ3, BQ4, BQ5 |
+| `users` | userId, reputationScore, punctualityRate, ridesPerMonth, savedRoute | BQ2, BQ3, BQ5 |
 | `ride_history` | userId, origin, destination, departureTime, timestamp, zone | BQ2, BQ9 |
 | `api_logs` | endpoint, responseTimeMs, timestamp, status | BQ1 |
 | `analytics_cache` | Pre-calculated BQ1, BQ2, BQ9 results | BQ1, BQ2, BQ9 |
-
-The `analytics_cache` collection stores pre-computed batch results so the mobile apps can read insights without triggering expensive aggregations on every request.
 
 ---
 
@@ -166,7 +172,7 @@ This layer lives in **Firebase Cloud Functions**. Each BQ maps to a specific com
 |----|----------------|-------------|
 | BQ1 | Batch | Reads `api_logs`, calculates average `responseTimeMs` grouped by hour window (7–9 AM). Writes result to `analytics_cache`. |
 | BQ2 | Batch | Reads `ride_history` per user (last 30 days), groups by origin zone + departure hour, identifies top recurring pattern with ≥80% overlap against available rides. Writes recommendations to `analytics_cache`. |
-| BQ3 | Real-time | Queries `rides` filtered by user's saved route ± 15 min window + driver `reputationScore ≥ 4.5`. Calls Weather API for current conditions. Merges and ranks results. Returns `List<RideMatch>` directly to client. |
+| BQ3 | Real-time | Queries `rides` filtered by user's saved route ±15 min window + driver `reputationScore ≥ 4.5`. Calls Weather API for current conditions. Merges and ranks results. Returns `List<RideMatch>` directly to client. |
 | BQ5 | Real-time | Reads `users` collection for all passengers in a ride's queue. Calculates queue position score: `(reputationScore × 0.5) + (punctualityRate × 0.3) + (normalizedRideFrequency × 0.2)`. Returns ranked queue to client. |
 | BQ9 | Batch | Reads `ride_history`, groups by origin zone + departure time window (±30 min), counts unmatched requests per week. Returns top 3 corridors. Writes to `analytics_cache`. |
 
@@ -174,7 +180,7 @@ This layer lives in **Firebase Cloud Functions**. Each BQ maps to a specific com
 
 #### Presentation Layer
 
-Processed insights are delivered to users through the mobile apps in two ways:
+Processed insights are delivered to users through the mobile apps in the following ways:
 
 - **In-app UI (BQ3, BQ5):** Real-time results displayed directly in the ride matching screen (ranked ride list with weather indicator) and the queue screen (passenger's current position and score). Implemented via the Repository + MVVM pattern defined in the AD.
 - **Push notifications (BQ3):** When a match is found for a user's next scheduled commute and rain is forecasted, Firebase Cloud Messaging (FCM) sends a proactive notification — *"Rain forecasted tomorrow 7–9 AM. 3 rides match your route — reserve now."*
