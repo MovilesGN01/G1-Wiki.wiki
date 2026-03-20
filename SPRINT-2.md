@@ -384,30 +384,6 @@ _Describe the layer/module structure used in the iOS project (e.g., MVVM, Coordi
 
 ## 4. Implemented Features (IF)
 
-> Full list of features implemented in Sprint 2. Required to enable the Viva Voce.
-
-### Flutter Platform (Dart Subgroup – 2 members)
-
-| # | Feature | Category | Description | Implemented by |
-|---|---------|----------|-------------|----------------|
-| F1 | ... | Sensor | ... | Member Name |
-| F2 | ... | Type 2 BQ | ... | Member Name |
-| F3 | ... | Context Aware | ... | Member Name |
-| F4 | ... | Smart Feature | ... | Member Name |
-| F5 | ... | Authentication | ... | Member Name |
-| F6 | ... | External Service | ... | Member Name |
-
-### iOS Platform (Swift Subgroup – 3 members)
-
-| # | Feature | Category | Description | Implemented by |
-|---|---------|----------|-------------|----------------|
-| F1 | ... | Sensor | ... | Member Name |
-| F2 | ... | Type 2 BQ | ... | Member Name |
-| F3 | ... | Context Aware | ... | Member Name |
-| F4 | ... | Smart Feature | ... | Member Name |
-| F5 | ... | Authentication | ... | Member Name |
-| F6 | ... | External Service | ... | Member Name |
-
 ### Views Implemented
 
 > X = number of members per subgroup. Each member implements at least 2 views.
@@ -430,3 +406,32 @@ _Describe the layer/module structure used in the iOS project (e.g., MVVM, Coordi
 | ... | ... | Member Name |
 | ... | ... | Member Name |
 | ... | ... | Member Name |
+
+
+### Implemented Features 
+
+> Full list of features implemented in Sprint 2. Required to enable the Viva Voce.
+
+> 🚧 Work in Progress
+
+### Flutter Platform (Dart Subgroup – 2 members)
+
+| # | Feature | Category | Description | Implemented by |
+|---|---------|----------|-------------|----------------|
+| F1 | ... | Sensor | ... | Member Name |
+| F2 | ... | Type 2 BQ | ... | Member Name |
+| F3 | ... | Context Aware | ... | Member Name |
+| F4 | ... | Smart Feature | ... | Member Name |
+| F5 | ... | Authentication | ... | Member Name |
+| F6 | ... | External Service | ... | Member Name |
+
+### iOS Platform (Swift Subgroup – 3 members)
+
+| # | Feature | Category | Description | Implemented by |
+|---|---------|----------|-------------|----------------|
+| F1 | ... | Sensor | ... | Member Name |
+| F2 | ... | Type 2 BQ | ... | Member Name |
+| F3 | ... | Context Aware | ... | Member Name |
+| F4 | ... | Smart Feature | ... | Member Name |
+| F5 | ... | Authentication | ... | Member Name |
+| F6 | ... | External Service | ... | Member Name |
