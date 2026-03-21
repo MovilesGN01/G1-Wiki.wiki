@@ -383,12 +383,40 @@ MVC is the standard architectural pattern in iOS development and aligns naturall
 #### P4 - Facade
 *Owner: Juan Sebastian Ojeda Romero — Swift*
 
-- **Category:** Creational / Structural / Behavioral / Architectural  
-- **Context:** _Where in the app is it used?_  
-- **Problem solved:** _What issue does it address?_  
-- **Diagram:**  
-  ![Pattern Diagram](images/pattern_X.png)  
-- **Rationale:** _Why this pattern in this context?_
+- **Category:** 
+Structural
+
+- **Context:** 
+The Facade pattern is implemented in the backend (Firebase Cloud Functions) to encapsulate all interactions with external services, specifically the Weather API used in BQ3
+
+- **Problem solved:** 
+This pattern let the external API calls avoid being scattered across multiple Cloud functions or being exposed directly to the mobile client. 
+
+- **Solution**
+A dedicated WeatherFacade class centralizes all interactions with the Weather API. Cloud Functions call the facade instead of directly calling the external service.
+
+```
+
+class WeatherFacade {
+  async getForecast(zone) {
+    const response = await fetch(`api.weather.com/forecast?zone=${zone}`);
+    const data = await response.json();
+    return this.transform(data);
+  }
+
+  transform(data) {
+    return {
+      rainProbability: data.rain,
+      temperature: data.temp
+    };
+  }
+}
+
+```
+
+- **Rationale:**
+
+The Facade isolates external dependencies in a single point of the system. If the Weather API changes, only the WeatherFacade needs to be updated, with zero impact on Cloud Functions or mobile clients. In addition, it enforces the architectural decision that external services are never consumed directly from the client.
 
 ---
 
