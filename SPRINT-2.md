@@ -223,8 +223,8 @@ UniRide's codebase applies the following patterns.
 | P1 | MVVM (Model-View-ViewModel) | Architectural | Daniel Rudas | Flutter |
 | P2 | Repository | Architectural | Andres Felipe Garcia | Flutter |
 | P3 | MVC (Model-View-Controller) | Architectural | Edward Camilo Sánchez | iOS |
-| P4 | Observer | Behavioral | Juan Sebastian Ojeda Romero | iOS / Firestore |
-| P5 | Facade | Structural | [iOS Member 3] | Cloud Functions |
+| P4 | Observer | Behavioral | [iOS Member 2] | iOS / Firestore |
+| P5 | Facade | Structural | Juan Sebastian Ojeda Romero | Cloud Functions |
 ---
 
 #### P1 – MVVM (Model-View-ViewModel)
@@ -380,19 +380,23 @@ MVC is the standard architectural pattern in iOS development and aligns naturall
 
 ---
 
-#### P4 - Facade
+#### P5 - Facade
 *Owner: Juan Sebastian Ojeda Romero — Swift*
 
 - **Category:** 
+
 Structural
 
 - **Context:** 
+
 The Facade pattern is implemented in the backend (Firebase Cloud Functions) to encapsulate all interactions with external services, specifically the Weather API used in BQ3
 
 - **Problem solved:** 
+
 This pattern let the external API calls avoid being scattered across multiple Cloud functions or being exposed directly to the mobile client. 
 
 - **Solution**
+
 A dedicated WeatherFacade class centralizes all interactions with the Weather API. Cloud Functions call the facade instead of directly calling the external service.
 
 ```
