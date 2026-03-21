@@ -479,12 +479,12 @@ _Describe the layer/module structure used in the iOS project (e.g., MVVM, Coordi
 
 | # | Feature | Category | Description | Implemented by |
 |---|---------|----------|-------------|----------------|
-| F1 | ... | Sensor | ... | Member Name |
-| F2 | ... | Type 2 BQ | ... | Member Name |
-| F3 | ... | Context Aware | ... | Member Name |
-| F4 | ... | Smart Feature | ... | Member Name |
-| F5 | ... | Authentication | ... | Member Name |
-| F6 | ... | External Service | ... | Member Name |
+| F1 | NFC Access | Sensor | A prototype NFC-based access feature that simulates scanning a digital credential and transitions through states such as ready, scanning, and authorized. | Daniel Rudas |
+| F2 | Ride Details | Type 2 BQ | A ride details screen that directly improves the user experience by giving users clear, organized, and actionable information about a selected trip, including driver, route, time, price, and seat availability. | Daniel Rudas |
+| F3 | Ride Details | Context Aware | The screen adapts dynamically to the ride selected by the user, displaying contextual trip information such as driver data, badges, ETA, pricing, and remaining seats. | Daniel Rudas |
+| F4 | NFC Access | Smart Feature | A smart in-app credential experience that visually validates user access and provides an interactive flow that mimics real-world campus entry or verification. | Daniel Rudas |
+| F5 | NFC Access | Authentication | A digital authentication prototype that represents user identity verification inside the UniRide ecosystem through an NFC-style access flow. | Daniel Rudas |
+| F6 | Ride Details | External Service | The feature is designed to be extendable to external services such as ride booking, real-time trip updates, or in-app messaging, even though the current version uses mock data. | Daniel Rudas |
 
 ### iOS Platform (Swift Subgroup – 3 members)
 
