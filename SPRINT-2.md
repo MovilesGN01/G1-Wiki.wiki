@@ -508,12 +508,41 @@ For UniRide, MVVM is a good choice because the app contains multiple interactive
 
 #### iOS Subgroup (Swift)
 
-_Describe the layer/module structure used in the iOS project (e.g., MVVM, Coordinator pattern, Swift Concurrency)._
+UniRide’s iOS application follows a layered architecture based on MVC (Model–View–Controller), complemented by a Service Layer and reactive updates using the Observer pattern.
+The following are the layers of the architecture:
 
-<!-- Insert iOS architecture diagram -->
-![iOS Architecture](images/ios_architecture.png)
+- View Layer (UI)
 
-**Rationale:** _Why this structure for iOS?_
+Implemented using SwiftUI / UIKit Views. Is responsible only for rendering UI and capturing user interactions 
+
+- Controller Layer (UIViewControllers):
+
+Acts as the intermediary between View and Model, handles user input, lifecycle events, and UI updates, and delegates data-fetching and processing to the Service Layer
+
+- Model Layer (Domain Entities):
+
+Plain Swift structures representing core data like Ride, User or RideMatch.
+
+- Service Layer (Networking & Data Access)
+
+Encapsulates all communication with backend systems such as Firebase Firestore, Firebase Auth and Cloud Functions. It will be responsible for the API calls, JSON parsing, and data transformation into model objects
+
+- Observer Layer (Realtime Updates)
+
+Enables real-time UI updates when Ride availability changes, queue positions update and keeps controllers lightweight by reacting to data changes automatically.
+
+- External Integration Layer
+
+Includes the Weather API and firebase backend services
+
+
+**Rationale:** 
+
+This structure is chosen because MVC aligns naturally with iOS development practices, especially when working with UIKit and SwiftUI, where Views and Controllers are already well-defined.
+
+Separating responsibilities into View, Controller, Model, and Service layers ensures that UI code remains clean and focused only on presentation, Controllers do not become overloaded, and networking and backend dependencies are centralized, thus making the system easier to maintain and evolve.
+
+The addition of the Service Layer prevents the “Massive View Controller” problem, which is a common issue in traditional MVC implementations. Meanwhile, the Observer pattern (Firestore listeners) enables reactive, real-time updates without requiring constant polling, which is critical for features like ride matching and queue tracking.
 
 ---
 
