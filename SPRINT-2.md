@@ -223,7 +223,7 @@ UniRide's codebase applies the following patterns.
 | P1 | MVVM (Model-View-ViewModel) | Architectural | [Flutter Member 1] | Flutter |
 | P2 | Repository | Architectural | Andres Felipe Garcia | Flutter |
 | P3 | MVC (Model-View-Controller) | Architectural | Edward Camilo Sánchez | iOS |
-| P4 | Observer | Behavioral | [iOS Member 2] | iOS / Firestore |
+| P4 | Observer | Behavioral | Juan Sebastian Ojeda Romero | iOS / Firestore |
 | P5 | Facade | Structural | [iOS Member 3] | Cloud Functions |
 ---
 
@@ -361,6 +361,18 @@ MVC enforces a clear separation between UI, data, and control logic, improving m
 
 - **Rationale:**  
 MVC is the standard architectural pattern in iOS development and aligns naturally with UIKit’s structure. It enables a clear separation of concerns while keeping implementation simple. In UniRide, MVC allows us to organize UI logic and backend communication effectively, especially for features such as ride recommendations (BQ2).
+
+---
+
+#### P4 - Facade
+*Owner: Juan Sebastian Ojeda Romero — Swift*
+
+- **Category:** Creational / Structural / Behavioral / Architectural  
+- **Context:** _Where in the app is it used?_  
+- **Problem solved:** _What issue does it address?_  
+- **Diagram:**  
+  ![Pattern Diagram](images/pattern_X.png)  
+- **Rationale:** _Why this pattern in this context?_
 
 ---
 
