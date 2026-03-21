@@ -480,15 +480,29 @@ Tactics are design decisions that directly influence the achievement of specific
 - **Category:** Architectural Pattern
 - **Platform:** Flutter
 
-**Problem it solves:**  
-**Solution:**  
-**Consequences:**  
+**Problem it solves:** In UniRide’s Flutter app, multiple screens must handle user input, navigation, asynchronous operations, and dynamic data coming from repositories or external services. Without a clear presentation architecture, widgets become overloaded with UI rendering, state handling, and business decisions at the same time. This leads to tightly coupled screens, duplicated logic, low testability, and code that is hard to scale as new features are added.
+**Solution:** The Flutter subgroup adopts MVVM (Model-View-ViewModel) to separate responsibilities into three layers:
+
+View: Flutter widgets and screens such as LoginScreen, HomeScreen, AvailableRidesScreen, RideDetailsScreen, and NfcAccessScreen. The View is responsible only for rendering the interface and forwarding user interactions.
+ViewModel: Classes that manage presentation state and UI logic, exposing observable properties and commands to the View. In Flutter, these can be implemented with ChangeNotifier and consumed through Provider.
+Model: Domain entities, repositories, and services that encapsulate business logic and data access, including integrations with Firebase, Firestore, device services, or external APIs.
+
+Under this structure, Views do not directly access Firebase SDKs or raw services. Instead, they delegate actions to their corresponding ViewModel, which coordinates with the Model layer and then notifies the View when the UI state changes. 
+**Consequences:** 
+Improved separation of concerns: UI code remains focused on rendering and interaction, while presentation logic is moved out of widgets.
+Better maintainability: changes in business rules or data sources affect the ViewModel or Model layers without forcing large changes in the UI.
+Higher testability: ViewModels can be unit tested independently from Flutter widgets and backend dependencies.
+Scalability: new features such as ride details, NFC access, or future booking flows can follow the same structure consistently.
+Cleaner state management: screen state is centralized in ViewModels instead of being scattered across widget trees.
+Slightly higher initial complexity: the architecture introduces more files and explicit layers, but this tradeoff improves clarity as the project grows.
 
 
 <!-- Insert Flutter architecture diagram -->
 ![Flutter Architecture](images/flutter_architecture.png)
 
-**Rationale:** _Why this structure for Flutter?_
+**Rationale:** This structure fits Flutter well because Flutter already encourages building the UI as a tree of reusable widgets, which naturally aligns with the View layer. At the same time, ChangeNotifier and Provider offer a lightweight and practical way to implement ViewModels that expose observable state to those widgets.
+
+For UniRide, MVVM is a good choice because the app contains multiple interactive screens with evolving state, such as ride search, ride details, and NFC-based access. These screens need to react to user actions while remaining decoupled from repositories and backend integrations. MVVM allows the Flutter subgroup to keep widgets simple, centralize presentation logic in dedicated classes, and make the app easier to test, extend, and maintain as more features are integrated.
 
 ---
 
