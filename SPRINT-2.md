@@ -239,11 +239,10 @@ MVVM solves this by separating:
 the View, which only renders the interface and forwards user actions, the ViewModel, which contains presentation logic and exposes observable state, the Model, which encapsulates domain objects and data access through repositories.
 
 - **Diagram:**  
-  
-<img width="4447" height="1192" alt="DiagramaF1" src="https://github.com/user-attachments/assets/a37f0d5b-4b05-4bca-a2c7-097ca0c9f6e8" />
+  https://drive.google.com/file/d/1Sk2hub2VZHV36gVot5pKrgJZiFYi3K6s/view?usp=sharing
 
 - **Rationale:** MVVM fits UniRide’s Flutter codebase because Flutter widgets are naturally well suited to act as Views, while ChangeNotifier/Provider-style classes can act as ViewModels that expose state and commands to the UI.
-In this structure, each screen depends on a dedicated ViewModel instead of directly calling Firebase SDKs or repositories from the widget tree. For example:
+In this structure, each screen depends on a dedicated ViewModel instead of directly calling Firebase SDKs or repositories from the widget tree. 
 
 AvailableRidesScreen delegates filtering, loading, and selection logic to a RidesViewModel
 RideDetailsScreen consumes state exposed by a RideDetailsViewModel
