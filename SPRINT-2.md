@@ -228,14 +228,31 @@ UniRide's codebase applies the following patterns.
 ---
 
 #### P1 – MVVM (Model-View-ViewModel)
-*Owner: [Flutter Member 1] — Flutter*
+*Owner: Daniel Rudas — Flutter*
 
-- **Category:** Creational / Structural / Behavioral / Architectural  
-- **Context:** _Where in the app is it used?_  
-- **Problem solved:** _What issue does it address?_  
+- **Category:** Architectural  
+- **Context:** In UniRide’s Flutter app, MVVM is used in the presentation layer to structure screens such as Login, Home, Available Rides, Ride Details, and NFC Access. The View is implemented by Flutter widgets/screens, the ViewModel manages UI state and user actions, and the Model layer contains domain entities plus repositories/services that provide data from Firestore, Firebase Auth, and external APIs.
+- **Problem solved:** Without a clear presentation pattern, Flutter screens quickly become overloaded with UI rendering, local state handling, async calls, and business decisions all mixed in the same widget tree.
+In UniRide, this would make screens like ride search, ride details, and NFC access hard to maintain, difficult to test, and tightly coupled to Firebase and service calls.
+MVVM solves this by separating:
+
+the View, which only renders the interface and forwards user actions, the ViewModel, which contains presentation logic and exposes observable state, the Model, which encapsulates domain objects and data access through repositories.
+
 - **Diagram:**  
-  ![Pattern Diagram](images/pattern_X.png)  
-- **Rationale:** _Why this pattern in this context?_
+  
+<img width="4447" height="1192" alt="DiagramaF1" src="https://github.com/user-attachments/assets/a37f0d5b-4b05-4bca-a2c7-097ca0c9f6e8" />
+
+- **Rationale:** MVVM fits UniRide’s Flutter codebase because Flutter widgets are naturally well suited to act as Views, while ChangeNotifier/Provider-style classes can act as ViewModels that expose state and commands to the UI.
+In this structure, each screen depends on a dedicated ViewModel instead of directly calling Firebase SDKs or repositories from the widget tree. For example:
+
+AvailableRidesScreen delegates filtering, loading, and selection logic to a RidesViewModel
+RideDetailsScreen consumes state exposed by a RideDetailsViewModel
+NfcAccessScreen reacts to credential states managed by an NfcAccessViewModel
+
+Separation of concerns: UI code stays focused on rendering and interaction.
+Testability: ViewModels can be unit tested without Flutter widget tests or backend dependencies.
+Maintainability: changes in repositories or data sources do not force changes in the View.
+Scalability: new screens and features can follow the same structure consistently across the Flutter app.
 
 ---
 
