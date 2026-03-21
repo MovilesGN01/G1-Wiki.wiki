@@ -498,7 +498,7 @@ Slightly higher initial complexity: the architecture introduces more files and e
 
 
 <!-- Insert Flutter architecture diagram -->
-![Flutter Architecture](images/flutter_architecture.png)
+https://drive.google.com/file/d/1Sk2hub2VZHV36gVot5pKrgJZiFYi3K6s/view?usp=sharing
 
 **Rationale:** This structure fits Flutter well because Flutter already encourages building the UI as a tree of reusable widgets, which naturally aligns with the View layer. At the same time, ChangeNotifier and Provider offer a lightweight and practical way to implement ViewModels that expose observable state to those widgets.
 
