@@ -464,8 +464,8 @@ _Describe the layer/module structure used in the iOS project (e.g., MVVM, Coordi
 | ChatView| Provides a chatbot interface that allows users to interact with an assistant to plan their commute. It includes a message input field, assistant responses, and a modal presentation triggered from the floating chatbot button. | Edward Sánchez|
 | HomeView | Main entry point of the application where users can plan their commute, view recommended transportation options, and access contextual information such as weather and demand forecasts. It integrates multiple reusable UI components and a floating chatbot assistant. | Edward Sánchez|
 | TabView| Defines the main navigation structure of the application using a tab-based layout. It connects the primary views (Home, Rides, Community, Profile) and integrates a global floating chatbot button accessible across all sections. | Edward Sánchez|
-| ... | ... | Member Name |
-| ... | ... | Member Name |
+| LoginView | Is the first view that users find when downloading the application. It allows them to log into the app using their Uniandes Microsoft e-mail. | Juan Sebastian Ojeda Romero |
+| RidesView | Provides the passenger users a list of possible rides near them. It functions as the center of recommendation of possible rides that match the user's preferences, so they can select which one adapts the best to them. | Juan Sebastian Ojeda Romero |
 | ... | ... | Member Name |
 
 
