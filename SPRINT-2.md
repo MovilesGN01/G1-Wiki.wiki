@@ -591,14 +591,15 @@ The addition of the Service Layer prevents the “Massive View Controller” pro
 
 ### iOS Platform (Swift Subgroup – 3 members)
 
+### iOS Platform (Swift Subgroup – 3 members)
+
 | # | Feature | Category | Description | Implemented by |
 |---|---------|----------|-------------|----------------|
-| F1 | ... | Sensor | ... | Member Name |
-| F2 | ... | Type 2 BQ | ... | Member Name |
-| F3 | ... | Context Aware | ... | Member Name |
-| F4 | ... | Smart Feature | ... | Member Name |
-| F5 | ... | Authentication | ... | Member Name |
-| F6 | ... | External Service | ... | Member Name |
+| F1 | Personalized Ride Recommendations | Type 2 BQ | The system analyzes user ride history (rideHistory) to identify commuting patterns and recommends rides that match the user’s habitual zone and departure time. | Camilo Sánchez |
+| F2 | Weather-Based Context Awareness | Context Aware | The app adapts its behavior based on real-time weather conditions, displaying contextual messages (e.g., rain → recommend booking early) to guide user decisions. | Camilo Sánchez |
+| F3 | User Authentication | Authentication | Firebase Authentication is used for secure login and registration, managing user sessions and roles within the app. | Camilo Sánchez |
+| F4 | AI Chatbot Assistant (Gemini) | Smart feature| The app integrates an external AI service (Gemini) to provide intelligent responses using system analytics such as weather, demand, and user behavior. | Camilo Sánchez |
+| F5 | Firestore DB | External service | Utilizes Cloud Firestore as the primary document-oriented database for scalable data storage. | Camilo Sanchez|
 
 
 ## 5. Ethics video
