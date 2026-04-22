@@ -1,4 +1,4 @@
-# Sprint 3 — Wiki
+# Sprint 3 — Connectivity, Concurrency & Data Strategies
 
 ---
 
@@ -13,13 +13,21 @@
 
 ## 2. Sprint Overview
 
-Brief description of what was implemented in this sprint.
+Brief description of the functionalities implemented in this sprint.
 
 ---
 
 ## 3. Features List
 
-List ALL features (including Sprint 2 features).
+### iOS (Swift)
+
+| Feature | Description | Category | Author |
+|--------|------------|----------|--------|
+| | | | |
+
+---
+
+### Flutter (Dart)
 
 | Feature | Description | Category | Author |
 |--------|------------|----------|--------|
@@ -29,16 +37,34 @@ List ALL features (including Sprint 2 features).
 
 ## 4. Business Questions (BQ)
 
-List the BQs implemented in this sprint.
+### iOS (Swift)
 
-### BQ 1
+#### BQ 1
 - Description:
 - Data Source:
 - Pipeline:
 - Visualization:
 - Author:
 
-### BQ 2
+#### BQ 2
+- Description:
+- Data Source:
+- Pipeline:
+- Visualization:
+- Author:
+
+---
+
+### Flutter (Dart)
+
+#### BQ 1
+- Description:
+- Data Source:
+- Pipeline:
+- Visualization:
+- Author:
+
+#### BQ 2
 - Description:
 - Data Source:
 - Pipeline:
@@ -49,114 +75,179 @@ List the BQs implemented in this sprint.
 
 ## 5. Multi-threading / Concurrency Strategy
 
-### Description
-Explain the strategy implemented.
-
-### Swift Implementation
-- Code:
-- Explanation:
+### iOS (Swift)
+- Tools used:
+- Where applied:
+- Why:
 - Author:
 
-### Dart Implementation
-- Code:
-- Explanation:
+### Flutter (Dart)
+- Tools used:
+- Where applied:
+- Why:
 - Author:
 
 ---
 
 ## 6. Local Storage Strategy
 
-### Description
-Explain the strategy implemented.
-
-### Swift Implementation
+### iOS (Swift)
 - Technology:
-- Usage:
+- What is stored:
+- When used:
 - Author:
 
-### Dart Implementation
+### Flutter (Dart)
 - Technology:
-- Usage:
+- What is stored:
+- When used:
 - Author:
 
 ---
 
-## 7. Eventual Connectivity Strategy
+## 7. Caching Strategy
 
-### Description
-Explain the general approach.
-
----
-
-## 8. Eventual Connectivity Scenarios
-
-### Scenario 1
-- Description:
-- Behavior:
-- Strategy:
-- Author:
-
-### Scenario 2
-- Description:
-- Behavior:
-- Strategy:
-- Author:
-
-### Scenario 3
-- Description:
-- Behavior:
-- Strategy:
-- Author:
-
-### Scenario 4
-- Description:
-- Behavior:
-- Strategy:
-- Author:
-
----
-
-## 9. Caching Strategy
-
-### Description
-Explain caching approach.
-
-### Swift Implementation
+### iOS (Swift)
 - Structure:
-- Usage:
+- What is cached:
+- Why:
 - Author:
 
-### Dart Implementation
+### Flutter (Dart)
 - Structure:
-- Usage:
+- What is cached:
+- Why:
 - Author:
 
 ---
 
-## 10. Protected Views / Security
+## 8. Eventual Connectivity Strategy (General)
 
-| View | Protection Mechanism | Description | Author |
-|------|---------------------|------------|--------|
-| | | | |
+- Approach (online-first / offline-first):
+- Role of local storage:
+- Sync mechanism:
+- Author:
+
+---
+
+## 9. Eventual Connectivity per View
+
+### iOS (Swift)
+
+#### View 1 — [Name]
+- Offline behavior:
+- Online behavior:
+- Data source:
+- Sync:
+- Author:
+
+#### View 2 — [Name]
+- Offline behavior:
+- Online behavior:
+- Data source:
+- Sync:
+- Author:
+
+#### View 3 — [Name]
+- Offline behavior:
+- Online behavior:
+- Data source:
+- Sync:
+- Author:
+
+#### View 4 — [Name]
+- Offline behavior:
+- Online behavior:
+- Data source:
+- Sync:
+- Author:
+
+---
+
+### Flutter (Dart)
+
+#### View 1 — [Name]
+- Offline behavior:
+- Online behavior:
+- Data source:
+- Sync:
+- Author:
+
+#### View 2 — [Name]
+- Offline behavior:
+- Online behavior:
+- Data source:
+- Sync:
+- Author:
+
+#### View 3 — [Name]
+- Offline behavior:
+- Online behavior:
+- Data source:
+- Sync:
+- Author:
+
+#### View 4 — [Name]
+- Offline behavior:
+- Online behavior:
+- Data source:
+- Sync:
+- Author:
+
+---
+
+## 10. Eventual Connectivity Scenarios
+
+### Scenario 1 — Offline Read
+- Description:
+- Behavior:
+- Strategy:
+- Author:
+
+### Scenario 2 — Offline Write
+- Description:
+- Behavior:
+- Strategy:
+- Author:
+
+### Scenario 3 — Sync After Connectivity
+- Description:
+- Behavior:
+- Strategy:
+- Author:
+
+### Scenario 4 — Expired Data
+- Description:
+- Behavior:
+- Strategy:
+- Author:
+
+### Scenario 5 — Network Failure
+- Description:
+- Behavior:
+- Strategy:
+- Author:
 
 ---
 
 ## 11. Testing & Validation
 
-- Devices used:
+- Devices:
 - Scenarios tested:
 - Results:
+- Author:
 
 ---
 
-## 12. Implementation Notes
+## 12. Design Decisions
 
-- Design decisions:
+- Key decisions:
 - Trade-offs:
 - Limitations:
+- Author:
 
 ---
 
 ## 13. Conclusion
 
-Summary of the sprint implementation.
+- Summary:
