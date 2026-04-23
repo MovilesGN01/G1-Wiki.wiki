@@ -350,11 +350,115 @@ All CoreData writes use `newBackgroundContext()` to avoid blocking the main thre
 
 ## 7. Caching Strategy
 
+---
+
 ### iOS (Swift)
-- Structure:
-- What is cached:
-- Why:
-- Author:
+
+---
+
+**Structure:**
+
+`CacheService` is a singleton that wraps `NSCache<NSString, NSArray>`.  
+`NSCache` is a thread-safe, in-memory dictionary managed by the OS — it auto-evicts entries under memory pressure without any explicit cleanup code required.
+
+```swift
+final class CacheService {
+    static let shared = CacheService()
+
+    private let rideCache = NSCache<NSString, NSArray>()
+
+    private init() {
+        rideCache.countLimit = 100           // max 100 entries
+        rideCache.totalCostLimit = 5 * 1024 * 1024  // 5 MB total budget
+    }
+
+    func rides(forKey key: String) -> [Ride]? {
+        rideCache.object(forKey: key as NSString) as? [Ride]
+    }
+
+    func setRides(_ rides: [Ride], forKey key: String) {
+        rideCache.setObject(rides as NSArray, forKey: key as NSString)
+    }
+
+    func invalidate(forKey key: String) {
+        rideCache.removeObject(forKey: key as NSString)
+    }
+
+    func invalidateAll() {
+        rideCache.removeAllObjects()
+    }
+}
+```
+
+**Files:**
+- `Services/CacheService.swift` — owns the `NSCache` instance; exposes read, write, and invalidation API
+- `ViewModels/RecommendationsViewModel.swift` — only consumer; checks cache on every `loadRecommendations()` call
+
+---
+
+**What is cached:**
+
+| Key | Type | Content |
+|-----|------|---------|
+| `"recommendations"` | `[Ride]` | Filtered list of recommended rides for the current user (excludes `completed` and `in_progress` rides) |
+
+The cache stores the **result** of the full recommendations pipeline — not raw Firestore documents. By the time data enters the cache, it has already been filtered and is ready to render.
+
+---
+
+**Why:**
+
+The recommendations pipeline is expensive:
+
+```
+loadRecommendations()
+  → CloudFunctionsService.updateUserAnalytics()   ← writes to user_analytics (Cloud Function)
+  → FirestoreService.fetchRecommendedRides()      ← reads user_analytics + fetches each ride doc
+  → filter (exclude completed / in_progress)
+  → [Ride] array published to UI
+```
+
+`updateUserAnalytics` is a callable Cloud Function that rewrites the `user_analytics/{userId}` document on every call. Invoking it on every tab visit:
+- wastes Firebase quota (1 write + N reads per open)
+- adds 1–3 seconds of visible latency
+- is unnecessary when the user's ride history hasn't changed since the last fetch
+
+With `NSCache`, a user who opens the Recommendations tab twice in the same session pays the Firebase cost only **once**. On the second open, `loadRecommendations()` finds the cached `[Ride]` array and returns immediately — no spinner, no network call.
+
+```swift
+func loadRecommendations() {
+    guard let userId = Auth.auth().currentUser?.uid else { return }
+
+    // Cache hit → serve immediately, skip entire pipeline
+    if let cached = cache.rides(forKey: cacheKey) {
+        recommendedRides = cached
+        return
+    }
+
+    // Cache miss → run full pipeline, then populate cache
+    isLoading = true
+    CloudFunctionsService.shared.updateUserAnalytics { [weak self] in
+        guard let self else { return }
+        FirestoreService.shared.fetchRecommendedRides(userId: userId) { rides in
+            DispatchQueue.main.async {
+                let filtered = rides.filter {
+                    $0.status != "completed" && $0.status != "in_progress"
+                }
+                self.cache.setRides(filtered, forKey: self.cacheKey)  // populate cache
+                self.recommendedRides = filtered
+                self.isLoading = false
+            }
+        }
+    }
+}
+
+func refreshRecommendations() {
+    cache.invalidate(forKey: cacheKey)  // force-evict → next call runs full pipeline
+    loadRecommendations()
+}
+```
+**Author:** Camilo Sácnhez
+---
 
 ### Flutter (Dart)
 - Structure:
