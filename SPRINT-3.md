@@ -102,12 +102,21 @@ Brief description of the functionalities implemented in this sprint.
 
 ### Flutter (Dart)
 
-#### BQ 1
+BQ8
+Business Question:
+What is the percentage of female user adoption and ride frequency after the introduction of the in-app emergency button and verified badge system during early morning and late-night hours?
+
+Justification (Why Type 3?):
+This question is type 3 because it evaluates the in-app emergency button actually changes user behavior. It measures adoption and frequency before vs after implementation, and its answer helps us to determine the relevance of the feature based on if it had a real impact on the app usage.
+
+TYPE
+
+#### BQ 8
 - Description:
 - Data Source:
 - Pipeline:
 - Visualization:
-- Author:
+- Author: Andres Felipe Garcia
 
 #### BQ 2
 - Description:
