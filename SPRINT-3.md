@@ -574,39 +574,6 @@ func refreshRecommendations() {
 - **Sync:** N/A — read-only view. Cache is invalidated explicitly via `refreshRecommendations()`.
 - **Author:** Camilo Sanchez
 
----
-
-## 10. Eventual Connectivity Scenarios
-
----
-### iOS (Swift)
-
-### Scenario 1 — Offline Read
-
-- **Description:** The passenger opens the app with no internet connection. The app has been used before and rides are stored in CoreData.
-- **Behavior:** `RideRepository.fetchAllRides` attempts `CloudFunctionsService.getAllAvailableRides`, which returns `Result.failure`. The fallback branch reads `RideLocalDataSource.fetchRides()` and calls `onFallback([Ride])`. `PassengerRidesViewModel` sets `isOffline = true`, triggering the animated offline banner in `RidesView`. The passenger sees the last known ride list. `requestedRideIds` and `completedRideIds` are populated from `RideRequestEntity` and `RideHistoryEntity` in CoreData, so button states are correct. When connectivity returns and `onSuccess` fires, the banner disappears and the list updates.
-- **Strategy:** Online-first with CoreData fallback. Firebase is always tried first; CoreData is only read when Firebase fails. `Result<[Ride], Error>` distinguishes network error from an empty response.
-- **Author:** Camilo Sanchez
-
----
-
-### Scenario 2 — Offline Write
-
-- **Description:** The driver has no internet and creates a new ride from `CreateRideView`.
-- **Behavior:** `RideRepository.createRideOfflineFirst` calls `CloudFunctionsService.createRide`, which returns `nil` (network failure). A local `Ride` struct is built with `status = "pending"` and a UUID as `id`. `RideLocalDataSource.savePendingRide(_:)` persists it to CoreData on a background context. `CreateRideViewModel` receives `completion(localId, savedOffline: true)` on the main thread, sets `rideSavedOffline = true`, and a **"Saved Offline"** alert dismisses the form. The ride appears immediately in `DriverRidesSectionView` with a "Pending" badge.
-- **Strategy:** Offline-first write buffer. The `status` field acts as a sync-state marker (`"pending"` is never used by Firebase). `saveRides(_:)` uses `NSPredicate(format: "status != %@", "pending")` so cache refreshes never delete unsynced rides.
-- **Author:** Camilo Sanchez
-
----
-
-### Scenario 3 — Sync After Connectivity
-
-- **Description:** The driver created one or more rides while offline (Scenario 2). They re-open the app or navigate to the Rides screen with connectivity restored.
-- **Behavior:** `DriverRidesViewModel.startListening()` calls `syncAndRefresh()`, which runs `SyncManager.shared.syncPendingRides()`. For each `status = "pending"` row in CoreData where `Date() < ride.departureTime`: `CloudFunctionsService.createRide` is called. On a non-nil response (success), `RideLocalDataSource.deleteRide(id:)` removes the local row. The Firestore real-time listener (`listenToDriverRides`) picks up the newly created ride and adds it to `myRides`. The "Pending" badge disappears and action buttons reappear.
-- **Strategy:** Idempotent SyncManager triggered on screen appear. Rides are only deleted from CoreData after a confirmed Firebase success response. Failed pushes (still offline) are left in CoreData for the next attempt.
-- **Author:** Camilo Sanchez
-
-
 ### Flutter (Dart)
  
 The following screens cover the complete navigation graph of the UniRide Flutter app. Every screen has an individual `OfflineBanner` widget that slides in from the top (40px height, `AnimatedContainer` with 300ms duration); there is no global offline message at the app level.
@@ -764,11 +731,42 @@ NFC is one of the few features in UniRide that uses local hardware rather than n
   - Offline → in-memory session history only (read-only).
 - **Sync:** N/A — conversational turns are not queued.
 - **Author:** Andres Felipe Garcia
+
+
 ---
- 
+
 ## 10. Eventual Connectivity Scenarios
- 
-### Flutter (Dart)
+
+---
+### iOS (Swift)
+
+### Scenario 1 — Offline Read
+
+- **Description:** The passenger opens the app with no internet connection. The app has been used before and rides are stored in CoreData.
+- **Behavior:** `RideRepository.fetchAllRides` attempts `CloudFunctionsService.getAllAvailableRides`, which returns `Result.failure`. The fallback branch reads `RideLocalDataSource.fetchRides()` and calls `onFallback([Ride])`. `PassengerRidesViewModel` sets `isOffline = true`, triggering the animated offline banner in `RidesView`. The passenger sees the last known ride list. `requestedRideIds` and `completedRideIds` are populated from `RideRequestEntity` and `RideHistoryEntity` in CoreData, so button states are correct. When connectivity returns and `onSuccess` fires, the banner disappears and the list updates.
+- **Strategy:** Online-first with CoreData fallback. Firebase is always tried first; CoreData is only read when Firebase fails. `Result<[Ride], Error>` distinguishes network error from an empty response.
+- **Author:** Camilo Sanchez
+
+---
+
+### Scenario 2 — Offline Write
+
+- **Description:** The driver has no internet and creates a new ride from `CreateRideView`.
+- **Behavior:** `RideRepository.createRideOfflineFirst` calls `CloudFunctionsService.createRide`, which returns `nil` (network failure). A local `Ride` struct is built with `status = "pending"` and a UUID as `id`. `RideLocalDataSource.savePendingRide(_:)` persists it to CoreData on a background context. `CreateRideViewModel` receives `completion(localId, savedOffline: true)` on the main thread, sets `rideSavedOffline = true`, and a **"Saved Offline"** alert dismisses the form. The ride appears immediately in `DriverRidesSectionView` with a "Pending" badge.
+- **Strategy:** Offline-first write buffer. The `status` field acts as a sync-state marker (`"pending"` is never used by Firebase). `saveRides(_:)` uses `NSPredicate(format: "status != %@", "pending")` so cache refreshes never delete unsynced rides.
+- **Author:** Camilo Sanchez
+
+---
+
+### Scenario 3 — Sync After Connectivity
+
+- **Description:** The driver created one or more rides while offline (Scenario 2). They re-open the app or navigate to the Rides screen with connectivity restored.
+- **Behavior:** `DriverRidesViewModel.startListening()` calls `syncAndRefresh()`, which runs `SyncManager.shared.syncPendingRides()`. For each `status = "pending"` row in CoreData where `Date() < ride.departureTime`: `CloudFunctionsService.createRide` is called. On a non-nil response (success), `RideLocalDataSource.deleteRide(id:)` removes the local row. The Firestore real-time listener (`listenToDriverRides`) picks up the newly created ride and adds it to `myRides`. The "Pending" badge disappears and action buttons reappear.
+- **Strategy:** Idempotent SyncManager triggered on screen appear. Rides are only deleted from CoreData after a confirmed Firebase success response. Failed pushes (still offline) are left in CoreData for the next attempt.
+- **Author:** Camilo Sanchez
+
+
+## Flutter (Dart)
  
 ---
  
@@ -823,4 +821,5 @@ NFC is one of the few features in UniRide that uses local hardware rather than n
 - **When connectivity returns:**
   - Background refresh fires across all three data sources. Banners disappear. SQLite and LRU updated.
 - **Strategy applied:** Session persistence (SharedPreferences) + online-first with SQLite fallback on cold start.
+
 
