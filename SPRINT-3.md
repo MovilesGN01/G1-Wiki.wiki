@@ -72,12 +72,28 @@ Brief description of the functionalities implemented in this sprint.
 - Visualization:
 - Author:
 
-#### BQ 2
+### BQ 2
 - Description:
+How much does local caching reduce average data loading time (ms) when users open the profile view compared to fetching data from the network?
+
 - Data Source:
+User profile data from Firebase Firestore (users collection) and locally cached data using UserDefaults.
+
 - Pipeline:
+     1. When Profile View loads, a timer starts.
+     2. If cached data exists → load from UserDefaults.
+     3. If not → fetch from Firebase.
+     4. Measure elapsed time until UI is populated.
+     5. Store results locally for comparison.
+
 - Visualization:
+Simple comparison displayed in Profile View:
+     1. Cached load time (ms)
+     2. Network load time (ms)
+     3. Percentage improvement
+
 - Author:
+Carlos Santoyo
 
 ---
 
