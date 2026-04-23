@@ -117,11 +117,101 @@ Brief description of the functionalities implemented in this sprint.
 
 ## 6. Local Storage Strategy
 
+---
+
 ### iOS (Swift)
-- Technology:
-- What is stored:
-- When used:
-- Author:
+
+---
+
+### BD Local Relacional — CoreData (10 pts)
+
+**Technology:** CoreData (`NSPersistentContainer`, programmatic `NSManagedObjectModel`)
+
+**What is stored:**
+
+| Entity | Fields | Purpose |
+|--------|--------|---------|
+| `RideEntity` | id, driverId, driverName, driverRating, driverGender, origin, destination, zone, departureTime, seatsAvailable, status, price, originLat, originLng, destinationLat, destinationLng, createdAt | Ride list cache (passenger read) + offline write buffer (driver, `status = "pending"`) |
+| `RideRequestEntity` | id, rideId, passengerId, passengerName, driverId, status, requestTime | Passenger's active requests — drives "Reserve" button disabled state offline |
+| `RideHistoryEntity` | id, rideId, passengerId, driverId, origin, destination, zone, completedAt, passengerRating, driverRating | Passenger's completed rides — drives "Ride completed" button state offline |
+
+**When used:**
+
+*RideEntity:*
+- **Read path (passenger):** when `CloudFunctionsService.getAllAvailableRides` fails, `RideLocalDataSource.fetchRides()` serves the cached list as fallback via `RideRepository.fetchAllRides(onSuccess:onFallback:)`
+- **Write path (driver, offline):** when `CloudFunctionsService.createRide` fails, `RideLocalDataSource.savePendingRide(_:)` persists the ride locally with `status = "pending"`
+- **Cache refresh:** every successful Firebase fetch calls `RideLocalDataSource.saveRides(_:)`, which batch-deletes non-pending rows and inserts fresh data
+- **Sync path:** `SyncManager.syncPendingRides()` reads pending rows, pushes them to Firebase, and deletes them on success
+
+*RideRequestEntity + RideHistoryEntity:*
+- **Phase 1 (instant):** on `loadFullRideState()`, `RideLocalDataSource.fetchPassengerRequests(for:)` and `fetchRideHistory(for:)` are read immediately — the "Reserve" / "Ride completed" button states are correct from the first frame, even offline
+- **Phase 2 (online refresh):** Firebase is attempted in parallel via `FirestoreService.fetchPassengerRequestsResult` and `fetchRideHistoryResult` — both return `Result<[T], Error>` so network failure is distinguishable from "user has no data"
+- **On `.success`:** CoreData is updated via `savePassengerRequests(for:)` / `saveRideHistory(for:)` (batch delete + re-insert filtered by `passengerId`) and the UI is updated
+- **On `.failure`:** CoreData data from Phase 1 is kept; UI is unchanged
+
+**Files:**
+- `CoreData/PersistenceController.swift` — owns the `NSPersistentContainer`; model built in `makeModel()` (3 entities)
+- `CoreData/RideEntity.swift` — `NSManagedObject` subclass (17 attributes)
+- `CoreData/PassengerCacheEntities.swift` — `RideRequestEntity` (7 attributes) + `RideHistoryEntity` (10 attributes)
+- `CoreData/RideLocalDataSource.swift` — all CRUD operations including `savePassengerRequests`, `fetchPassengerRequests`, `saveRideHistory`, `fetchRideHistory`
+- `CoreData/RideRepository.swift` — orchestrates online-first load and offline-first create using `RideLocalDataSource`
+- `CoreData/SyncManager.swift` — consumes pending `RideEntity` rows and pushes to Firebase
+- `Services/FirestoreService.swift` — `fetchPassengerRequestsResult` + `fetchRideHistoryResult` (Result-based overloads)
+- `ViewModels/PassengerRidesViewModel.swift` — 3-phase load: CoreData first → Firebase parallel → CoreData update on success
+
+**Author:** Camilo Sanchez
+
+---
+
+### Preferences / UserDefaults (5 pts)
+
+**Technology:** `UserDefaults.standard` (key-value persistence, survives app termination and restarts)
+
+**What is stored:**
+
+| Key | Type | Value |
+|-----|------|-------|
+| `session_logged_in` | `Bool` | `true` when the user has an active authenticated session |
+| `session_user_id` | `String` | Firebase UID of the authenticated user |
+
+**When used:**
+- **On login:** `SessionManager.isLoggedIn.didSet` writes both keys to `UserDefaults` as soon as Firebase Auth succeeds
+- **On logout:** `session_user_id` is removed; `session_logged_in` is set to `false`
+- **On cold start:** `SessionManager.init()` reads both keys and cross-validates against `Auth.auth().currentUser` — if the Firebase token has expired, `shouldLogin` is `false` regardless of the stored flag, preventing stale sessions
+- **Session restoration:** if `shouldLogin == true`, `SessionManager.restoreSessionIfNeeded()` uses the stored `session_user_id` to fetch the full user profile from Firestore and populate `UserSession.shared` (name, role, gender, etc.) before any view appears
+
+**Files:**
+- `Services/SessionManager.swift` — all read/write logic for `UserDefaults`; exposes `isLoggedIn` and `isRestoring` as `@Published` properties
+
+**Author:** Camilo Sanchez
+
+---
+
+### BD Llave / Valor — NSCache (Caching — 10 pts rubric Caching)
+
+> Note: `NSCache` is an **in-memory** key-value store. It does not persist to disk and is evicted on app termination or under memory pressure. It contributes to the **Caching** rubric category, not Local Storage. Documented here for completeness.
+
+**Technology:** `NSCache<NSString, NSArray>` (thread-safe, auto-evicting in-memory dictionary)
+
+**What is stored:**
+- Filtered `[Ride]` arrays keyed by a string identifier (e.g. `"recommendations"`)
+- Entries are valid for the entire session; no TTL enforced
+
+**Configuration:**
+- `countLimit = 100` — max 100 entries before the OS evicts oldest
+- `totalCostLimit = 5 * 1024 * 1024` (5 MB) — total memory budget
+
+**When used:**
+- `RecommendationsViewModel.loadRecommendations()` checks the cache before issuing any Firebase call. On a **hit**, rides are returned immediately with zero network cost. On a **miss**, the full `updateUserAnalytics` → `fetchRecommendedRides` pipeline runs and the result is stored in the cache
+- `refreshRecommendations()` explicitly invalidates the cache entry and forces a fresh fetch
+
+**Files:**
+- `Services/CacheService.swift` — singleton wrapping `NSCache`; exposes `rides(forKey:)`, `setRides(_:forKey:)`, `invalidate(forKey:)`, `invalidateAll()`
+- `ViewModels/RecommendationsViewModel.swift` — only consumer; checks cache on every `loadRecommendations()` call
+
+**Author:** Camilo Sanchez
+
+---
 
 ### Flutter (Dart)
 - Technology:
