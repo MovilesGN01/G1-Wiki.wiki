@@ -576,7 +576,7 @@ func refreshRecommendations() {
 
 ### Flutter (Dart)
  
-The following screens cover the complete navigation graph of the UniRide Flutter app. Every screen has an individual `OfflineBanner` widget that slides in from the top (40px height, `AnimatedContainer` with 300ms duration); there is no global offline message at the app level.
+The following screens cover the complete navigation graph of the UniRide Flutter app. Every screen has an individual `OfflineBanner` widget that slides in from the top with 300ms duration; there is no global offline message at the app level.
  
 ---
  
