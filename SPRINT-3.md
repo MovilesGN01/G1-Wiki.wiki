@@ -256,11 +256,8 @@ All CoreData writes use `newBackgroundContext()` to avoid blocking the main thre
 - **`async let` for parallel Firebase calls:** requests and ride history are independent — fetching them sequentially wastes round-trip time. `async let` halves the latency of `loadFullRideState`.
 - **`@MainActor` + `await MainActor.run`:** SwiftUI requires `@Published` mutations on the main thread. Using `@MainActor` at the declaration level is safer than scattering `DispatchQueue.main.async` blocks, which can be forgotten.
 - **Background CoreData contexts:** CoreData's `NSPersistentContainer` is not thread-safe by default. Writes on background contexts prevent UI freezes during batch operations (e.g., `NSBatchDeleteRequest` on hundreds of cached rides).
-
----
-
 **Author:** Camilo Sanchez
-
+---
 
 ### Flutter (Dart)
 - Tools used:
