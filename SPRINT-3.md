@@ -66,11 +66,30 @@ Brief description of the functionalities implemented in this sprint.
 ### iOS (Swift)
 
 #### BQ 1
+
 - Description:
+  How does chatbot performance vary across different hours of the day in terms of response time and failure rate?
+
 - Data Source:
+  Raw API logs stored in Firestore (`api_logs` collection), including fields such as responseTimeMs, success, and timestamp.
+
 - Pipeline:
+  Firestore → BigQuery (via Firebase Extension "Stream Firestore to BigQuery") → SQL transformation (BigQuery View `api_logs_clean`) → Looker Studio.
+  
+  In BigQuery, raw JSON data is parsed and transformed into structured columns (responseTimeMs, success, hour_colombia). The timestamp is adjusted to the local timezone (America/Bogota) to ensure accurate time-based analysis.
+
 - Visualization:
+  Dashboard built in Looker Studio including:
+  - Line chart: Average response time by hour
+  - Line chart: Failure rate by hour
+  - Bar chart: Total calls by hour
+  - KPI cards: total calls, average response time, and failure rate
+
 - Author:
+  Camilo Sánchez
+
+- Dashboard:
+[View Dashboard](https://datastudio.google.com/s/uTwL1D5K3Tc)
 
 #### BQ 2
 - Description:
