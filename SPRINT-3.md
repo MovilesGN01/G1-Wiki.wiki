@@ -6,7 +6,7 @@
 
 | Platform | Members |
 |----------|--------|
-| iOS (Swift) | Edward Camilo Sánchez, Carlos Daniel Santoyo, |
+| iOS (Swift) | Edward Camilo Sánchez, , |
 | Flutter (Dart) | |
 
 ---
@@ -72,28 +72,12 @@ Brief description of the functionalities implemented in this sprint.
 - Visualization:
 - Author:
 
-### BQ 2
+#### BQ 2
 - Description:
-How much does local caching reduce average data loading time (ms) when users open the profile view compared to fetching data from the network?
-
 - Data Source:
-User profile data from Firebase Firestore (users collection) and locally cached data using UserDefaults.
-
 - Pipeline:
-     1. When Profile View loads, a timer starts.
-     2. If cached data exists → load from UserDefaults.
-     3. If not → fetch from Firebase.
-     4. Measure elapsed time until UI is populated.
-     5. Store results locally for comparison.
-
 - Visualization:
-Simple comparison displayed in Profile View:
-     1. Cached load time (ms)
-     2. Network load time (ms)
-     3. Percentage improvement
-
 - Author:
-Carlos Santoyo
 
 ---
 
@@ -117,11 +101,166 @@ Carlos Santoyo
 
 ## 5. Multi-threading / Concurrency Strategy
 
+---
+
 ### iOS (Swift)
-- Tools used:
-- Where applied:
-- Why:
-- Author:
+
+---
+
+**Tools used:**
+
+| Tool | Purpose |
+|------|---------|
+| `async/await` + `Task {}` | Bridges callback-based Firebase services into structured concurrency; used across all data-layer calls |
+| `withCheckedContinuation` | Wraps legacy completion-handler APIs (CloudFunctionsService, FirestoreService) into `async` functions without rewriting the service layer |
+| `async let` | Fires multiple independent Firebase calls simultaneously and waits for all to finish in a single `await` |
+| `@MainActor` / `await MainActor.run {}` | Guarantees UI-bound `@Published` properties are always mutated on the main thread from async contexts |
+| `context.perform {}` | Executes CoreData reads/writes on the correct context thread (background for writes, view context for reads) |
+| `DispatchQueue.main.async` | Used in Firestore real-time listener callbacks (pre-async code paths that deliver on background threads) |
+
+---
+
+**Where applied:**
+
+### 1. `RideRepository.fetchAllRides` — `Task` + `withCheckedContinuation`
+
+```swift
+Task {
+    let result: Result<[Ride], Error> = await withCheckedContinuation { continuation in
+        cloudService.getAllAvailableRides { result in
+            continuation.resume(returning: result)
+        }
+    }
+    switch result {
+    case .success(let rides):
+        await localSource.saveRides(rides)          // background write
+        await MainActor.run { onSuccess(rides) }    // main thread callback
+    case .failure:
+        let cached = await localSource.fetchRides()
+        await MainActor.run { onFallback(cached) }
+    }
+}
+```
+`withCheckedContinuation` bridges the Firebase callback into async/await. The `Result` type distinguishes network failure from an empty response, enabling the CoreData fallback.
+
+---
+
+### 2. `RideRepository.createRideOfflineFirst` — `Task` + `withCheckedContinuation` + `await MainActor.run`
+
+```swift
+Task {
+    let rideId: String? = await withCheckedContinuation { continuation in
+        cloudService.createRide(...) { continuation.resume(returning: $0) }
+    }
+    if let rideId {
+        await MainActor.run { completion(rideId, false) }
+        return
+    }
+    await localSource.savePendingRide(localRide)    // background write
+    await MainActor.run { completion(localId, true) }
+}
+```
+The completion block is always called on the main thread via `await MainActor.run` regardless of which branch (online/offline) executes.
+
+---
+
+### 3. `SyncManager.syncPendingRides` — `async func` + sequential `await`
+
+```swift
+func syncPendingRides() async -> [Ride] {
+    let pending = await localSource.fetchPendingRides()
+    for ride in pending {
+        if Date() < ride.departureTime {
+            let rideId = await pushToFirebase(ride)   // withCheckedContinuation inside
+            if rideId != nil { await localSource.deleteRide(id: ride.id) }
+        } else {
+            await localSource.deleteRide(id: ride.id)
+            expired.append(ride)
+        }
+    }
+    return expired
+}
+```
+Each pending ride is pushed and confirmed sequentially before moving to the next, guaranteeing that a failed push leaves the ride in CoreData for the next sync attempt.
+
+---
+
+### 4. `PassengerRidesViewModel.loadFullRideState` — `async let` parallel execution
+
+```swift
+Task { @MainActor [weak self] in
+    // Phase 1: CoreData immediately (last known state)
+    let cachedRequests = await localSource.fetchPassengerRequests(for: userId)
+    let cachedHistory  = await localSource.fetchRideHistory(for: userId)
+    self.requestedRideIds = Set(cachedRequests.map(\.rideId))
+    self.completedRideIds = Set(cachedHistory.map(\.rideId))
+
+    // Phase 2: Firebase in parallel
+    async let rqTask   = fetchRequestsResult(userId: userId)
+    async let histTask = fetchHistoryResult(userId: userId)
+    let (rqResult, histResult) = await (rqTask, histTask)   // both suspend simultaneously
+
+    // Phase 3: update CoreData + UI only on success
+    if case .success(let requests) = rqResult { ... }
+    if case .success(let history)  = histResult { ... }
+}
+```
+`async let` is the key concurrency primitive here: the two Firebase calls are dispatched at the same time instead of chained. The `Task { @MainActor }` annotation ensures all `@Published` mutations happen on the main thread without explicit `DispatchQueue.main.async` calls.
+
+---
+
+### 5. `SessionManager.restoreSessionIfNeeded` — `@MainActor` async + `withCheckedContinuation`
+
+```swift
+@MainActor
+func restoreSessionIfNeeded() async {
+    defer { isRestoring = false }
+    await withCheckedContinuation { continuation in
+        FirestoreService.shared.loadUser(userId: userId) { _ in
+            continuation.resume()
+        }
+    }
+}
+```
+`@MainActor` on the function declaration guarantees the `isRestoring` toggle happens on the main thread. `defer` ensures the spinner is always cleared even if the Firestore call errors.
+
+---
+
+### 6. `RideLocalDataSource` — `context.perform {}` on background contexts
+
+```swift
+func saveRides(_ rides: [Ride]) async {
+    let context = persistence.newBackgroundContext()   // off main thread
+    await context.perform {
+        // NSBatchDeleteRequest + bulk insert
+        try? context.save()
+    }
+}
+
+func fetchRides() async -> [Ride] {
+    let context = persistence.viewContext             // main thread context, but...
+    return await context.perform {                    // ...perform dispatches to its queue
+        let entities = (try? context.fetch(request)) ?? []
+        return entities.map { Ride(entity: $0) }
+    }
+}
+```
+All CoreData writes use `newBackgroundContext()` to avoid blocking the main thread. All reads use the view context via `context.perform {}`, which dispatches to the context's own serial queue. `automaticallyMergesChangesFromParent = true` on the view context ensures background saves surface to the UI automatically.
+
+---
+
+**Why:**
+
+- **`async/await` over callbacks:** eliminates callback pyramids and makes error propagation explicit. Each data-layer call reads as a straight sequence of steps.
+- **`withCheckedContinuation` instead of rewriting services:** Firebase SDK uses completion handlers. Wrapping them preserves the existing service layer while making it compatible with structured concurrency.
+- **`async let` for parallel Firebase calls:** requests and ride history are independent — fetching them sequentially wastes round-trip time. `async let` halves the latency of `loadFullRideState`.
+- **`@MainActor` + `await MainActor.run`:** SwiftUI requires `@Published` mutations on the main thread. Using `@MainActor` at the declaration level is safer than scattering `DispatchQueue.main.async` blocks, which can be forgotten.
+- **Background CoreData contexts:** CoreData's `NSPersistentContainer` is not thread-safe by default. Writes on background contexts prevent UI freezes during batch operations (e.g., `NSBatchDeleteRequest` on hundreds of cached rides).
+
+---
+
+**Author:** Camilo Sanchez
+
 
 ### Flutter (Dart)
 - Tools used:
