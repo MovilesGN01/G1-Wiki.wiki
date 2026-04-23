@@ -185,31 +185,6 @@ Brief description of the functionalities implemented in this sprint.
 
 **Author:** Camilo Sanchez
 
----
-
-### BD Llave / Valor — NSCache (Caching — 10 pts rubric Caching)
-
-> Note: `NSCache` is an **in-memory** key-value store. It does not persist to disk and is evicted on app termination or under memory pressure. It contributes to the **Caching** rubric category, not Local Storage. Documented here for completeness.
-
-**Technology:** `NSCache<NSString, NSArray>` (thread-safe, auto-evicting in-memory dictionary)
-
-**What is stored:**
-- Filtered `[Ride]` arrays keyed by a string identifier (e.g. `"recommendations"`)
-- Entries are valid for the entire session; no TTL enforced
-
-**Configuration:**
-- `countLimit = 100` — max 100 entries before the OS evicts oldest
-- `totalCostLimit = 5 * 1024 * 1024` (5 MB) — total memory budget
-
-**When used:**
-- `RecommendationsViewModel.loadRecommendations()` checks the cache before issuing any Firebase call. On a **hit**, rides are returned immediately with zero network cost. On a **miss**, the full `updateUserAnalytics` → `fetchRecommendedRides` pipeline runs and the result is stored in the cache
-- `refreshRecommendations()` explicitly invalidates the cache entry and forces a fresh fetch
-
-**Files:**
-- `Services/CacheService.swift` — singleton wrapping `NSCache`; exposes `rides(forKey:)`, `setRides(_:forKey:)`, `invalidate(forKey:)`, `invalidateAll()`
-- `ViewModels/RecommendationsViewModel.swift` — only consumer; checks cache on every `loadRecommendations()` call
-
-**Author:** Camilo Sanchez
 
 ---
 
