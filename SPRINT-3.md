@@ -477,105 +477,103 @@ func refreshRecommendations() {
 
 ---
 
+---
+
 ## 9. Eventual Connectivity per View
 
 ### iOS (Swift)
 
-#### View 1 — [Name]
-- Offline behavior:
-- Online behavior:
-- Data source:
-- Sync:
-- Author:
+---
 
-#### View 2 — [Name]
-- Offline behavior:
-- Online behavior:
-- Data source:
-- Sync:
-- Author:
+#### View 1 — RidesView (Passenger Mode)
 
-#### View 3 — [Name]
-- Offline behavior:
-- Online behavior:
-- Data source:
-- Sync:
-- Author:
-
-#### View 4 — [Name]
-- Offline behavior:
-- Online behavior:
-- Data source:
-- Sync:
-- Author:
+- **Offline behavior:** Serves the last cached ride list from CoreData (`RideLocalDataSource.fetchRides()`). An animated banner — "Viewing rides offline" — slides in from the top. The "Reserve" button shows the correct disabled state immediately because `requestedRideIds` and `completedRideIds` are pre-populated from `RideRequestEntity` and `RideHistoryEntity` in CoreData before any Firebase call is attempted.
+- **Online behavior:** `RideRepository.fetchAllRides(onSuccess:onFallback:)` contacts Firebase first. On success, CoreData is refreshed (`saveRides`), the banner disappears, and the ride list updates. Requests and history are fetched in parallel via `async let` and CoreData is updated on success.
+- **Data source:** Online → Firebase (`getAllAvailableRides` Cloud Function). Offline → CoreData (`RideEntity`, `RideRequestEntity`, `RideHistoryEntity`).
+- **Sync:** No sync needed for the read path — data flows from Firebase to CoreData on every successful fetch. The offline banner clears automatically when connectivity returns and `onSuccess` fires.
+- **Author:** Camilo Sanchez
 
 ---
 
-### Flutter (Dart)
+#### View 2 — RidesView (Driver Mode) / DriverRidesSectionView
 
-#### View 1 — [Name]
-- Offline behavior:
-- Online behavior:
-- Data source:
-- Sync:
-- Author:
+- **Offline behavior:** Pending rides created while offline are read immediately from CoreData (`RideLocalDataSource.fetchPendingRides()`) and displayed above the Firebase rides. Each pending ride shows an orange **"Pending"** badge and the label **"Will sync when online"** instead of action buttons. "Start Ride" and "View Requests" are disabled until the ride is confirmed in Firebase.
+- **Online behavior:** A Firestore real-time listener (`listenToDriverRides`) delivers the driver's Firebase rides. `syncAndRefresh()` runs in the background: pending CoreData rides are pushed to Firebase, confirmed rides are deleted from CoreData, and the Firestore listener picks up the newly created real ride.
+- **Data source:** Online → Firestore real-time listener. Offline → CoreData (`RideEntity` where `status = "pending"`).
+- **Sync:** `SyncManager.syncPendingRides()` triggered by `DriverRidesViewModel.startListening()` on every screen appear. Each pending ride is pushed via `CloudFunctionsService.createRide`; deleted from CoreData only on confirmed success.
+- **Author:** Camilo Sanchez
 
-#### View 2 — [Name]
-- Offline behavior:
-- Online behavior:
-- Data source:
-- Sync:
-- Author:
+---
 
-#### View 3 — [Name]
-- Offline behavior:
-- Online behavior:
-- Data source:
-- Sync:
-- Author:
+#### View 3 — CreateRideView
 
-#### View 4 — [Name]
-- Offline behavior:
-- Online behavior:
-- Data source:
-- Sync:
-- Author:
+- **Offline behavior:** The driver fills the form and taps "Create". `RideRepository.createRideOfflineFirst` attempts Firebase first. If the network call returns `nil` (failure), the ride is saved to CoreData with `status = "pending"` and a local UUID as its id. A **"Saved Offline"** alert is shown, then the sheet dismisses. No data is lost.
+- **Online behavior:** `CloudFunctionsService.createRide` succeeds, returns a Firebase ride id, coordinates are saved to Firestore, and the driver is navigated to `DriverRequestsView` for the new ride.
+- **Data source:** Online → Firebase Cloud Function (`createRide`). Offline → CoreData (`RideEntity`, `status = "pending"`).
+- **Sync:** Handled by `SyncManager` the next time the driver opens the Rides screen (see View 2).
+- **Author:** Camilo Sanchez
+
+---
+
+#### View 4 — RecommendationsView
+
+- **Offline behavior (with prior session):** `CacheService` serves the `[Ride]` array cached from the previous network fetch. No spinner, no Firebase call — the list appears instantly.
+- **Offline behavior (first session, cold cache):** `updateUserAnalytics` Cloud Function fails silently. `isLoading` stays `true` until the call times out, then the empty state ("No recommendations yet") is shown. There is no explicit offline message — this is a known limitation.
+- **Online behavior:** `updateUserAnalytics` refreshes `user_analytics/{userId}`, then `fetchRecommendedRides` reads the updated `recommendedRides[]` array and fetches each ride from `rides/`. The result is filtered and stored in `CacheService` for the session.
+- **Data source:** Online → Firebase (`user_analytics` + `rides` collections). Session cache → `CacheService` (NSCache, RAM only).
+- **Sync:** N/A — read-only view. Cache is invalidated explicitly via `refreshRecommendations()`.
+- **Author:** Camilo Sanchez
 
 ---
 
 ## 10. Eventual Connectivity Scenarios
 
+---
+### iOS (Swift)
+
 ### Scenario 1 — Offline Read
-- Description:
-- Behavior:
-- Strategy:
-- Author:
 
-### Scenario 2 — Offline Write
-- Description:
-- Behavior:
-- Strategy:
-- Author:
-
-### Scenario 3 — Sync After Connectivity
-- Description:
-- Behavior:
-- Strategy:
-- Author:
-
-### Scenario 4 — Expired Data
-- Description:
-- Behavior:
-- Strategy:
-- Author:
-
-### Scenario 5 — Network Failure
-- Description:
-- Behavior:
-- Strategy:
-- Author:
+- **Description:** The passenger opens the app with no internet connection. The app has been used before and rides are stored in CoreData.
+- **Behavior:** `RideRepository.fetchAllRides` attempts `CloudFunctionsService.getAllAvailableRides`, which returns `Result.failure`. The fallback branch reads `RideLocalDataSource.fetchRides()` and calls `onFallback([Ride])`. `PassengerRidesViewModel` sets `isOffline = true`, triggering the animated offline banner in `RidesView`. The passenger sees the last known ride list. `requestedRideIds` and `completedRideIds` are populated from `RideRequestEntity` and `RideHistoryEntity` in CoreData, so button states are correct. When connectivity returns and `onSuccess` fires, the banner disappears and the list updates.
+- **Strategy:** Online-first with CoreData fallback. Firebase is always tried first; CoreData is only read when Firebase fails. `Result<[Ride], Error>` distinguishes network error from an empty response.
+- **Author:** Camilo Sanchez
 
 ---
+
+### Scenario 2 — Offline Write
+
+- **Description:** The driver has no internet and creates a new ride from `CreateRideView`.
+- **Behavior:** `RideRepository.createRideOfflineFirst` calls `CloudFunctionsService.createRide`, which returns `nil` (network failure). A local `Ride` struct is built with `status = "pending"` and a UUID as `id`. `RideLocalDataSource.savePendingRide(_:)` persists it to CoreData on a background context. `CreateRideViewModel` receives `completion(localId, savedOffline: true)` on the main thread, sets `rideSavedOffline = true`, and a **"Saved Offline"** alert dismisses the form. The ride appears immediately in `DriverRidesSectionView` with a "Pending" badge.
+- **Strategy:** Offline-first write buffer. The `status` field acts as a sync-state marker (`"pending"` is never used by Firebase). `saveRides(_:)` uses `NSPredicate(format: "status != %@", "pending")` so cache refreshes never delete unsynced rides.
+- **Author:** Camilo Sanchez
+
+---
+
+### Scenario 3 — Sync After Connectivity
+
+- **Description:** The driver created one or more rides while offline (Scenario 2). They re-open the app or navigate to the Rides screen with connectivity restored.
+- **Behavior:** `DriverRidesViewModel.startListening()` calls `syncAndRefresh()`, which runs `SyncManager.shared.syncPendingRides()`. For each `status = "pending"` row in CoreData where `Date() < ride.departureTime`: `CloudFunctionsService.createRide` is called. On a non-nil response (success), `RideLocalDataSource.deleteRide(id:)` removes the local row. The Firestore real-time listener (`listenToDriverRides`) picks up the newly created ride and adds it to `myRides`. The "Pending" badge disappears and action buttons reappear.
+- **Strategy:** Idempotent SyncManager triggered on screen appear. Rides are only deleted from CoreData after a confirmed Firebase success response. Failed pushes (still offline) are left in CoreData for the next attempt.
+- **Author:** Camilo Sanchez
+
+---
+
+### Scenario 4 — Expired Data
+
+- **Description:** A driver created a ride offline (Scenario 2) but connectivity was not restored before the ride's `departureTime` passed.
+- **Behavior:** On the next `syncAndRefresh()` call, `SyncManager` checks `Date() >= ride.departureTime`. The expired ride is deleted from CoreData (`deleteRide(id:)`) and added to the returned `[Ride]` array. `DriverRidesViewModel` appends a message to `expiredRideMessages`. `RidesView` surfaces a **"Ride Not Created"** alert: `"<origin> → <destination>" could not be created — it expired while offline.` Alerts are consumed one at a time via `dismissExpiredMessage()`.
+- **Strategy:** Departure-time check inside `SyncManager.syncPendingRides()`. Expired rides are cleaned up proactively rather than silently accumulating in CoreData.
+- **Author:** Camilo Sanchez
+
+---
+
+### Scenario 5 — Network Failure Mid-Session
+
+- **Description:** The passenger was browsing normally and the network drops while `loadFullRideState()` is running (requests or history fetch in progress).
+- **Behavior:** `FirestoreService.fetchPassengerRequestsResult` and `fetchRideHistoryResult` return `Result.failure(error)`. In `PassengerRidesViewModel`, the `if case .success` branches are skipped — CoreData is not overwritten. `requestedRideIds` and `completedRideIds` remain populated from Phase 1 (the CoreData pre-load that ran before the Firebase attempt). The passenger continues to see correct button states. No alert is shown for this case — the offline banner from the ride list fetch covers the context.
+- **Strategy:** Result-based Firebase calls with a 3-phase load pattern: (1) CoreData immediately, (2) Firebase in parallel, (3) CoreData update only on `.success`. Network failure at Phase 2 leaves Phase 1 data intact.
+- **Author:** Camilo Sanchez
+
 
 ## 11. Testing & Validation
 
