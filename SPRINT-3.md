@@ -497,36 +497,28 @@ func refreshRecommendations() {
 ---
 
 ## 8. Eventual Connectivity Strategy (General)
-
-- Approach (online-first / offline-first):
-- Role of local storage:
-- Sync mechanism:
-- Author:
-
-### Flutter (Dart)
  
-- **Approach:** Online-first with a two-layer local fallback. Every read operation attempts Firestore first. On network failure, the app falls back to an in-session LRU cache (RAM), then to a persistent SQLite database on disk. Write operations that cannot reach Firestore are stored in a `pending_operations` table and replayed automatically when connectivity is restored.
+- **Approach:** Online-first with a two-layer local fallback. Every read operation attempts Firestore first. On network failure the app falls back to an in-session LRU cache (RAM), then to a persistent SQLite database on disk. Write operations that cannot reach Firestore are stored in a `pending_operations` table and replayed automatically when connectivity is restored.
  
 - **Role of local storage:**
  
   | Layer | Technology | Scope | Purpose |
   |---|---|---|---|
-  | L1 — Session cache | `LRUCache<String, List<RideModel>>` (in-memory, `LinkedHashMap`, capacity 50) | App session | Avoid redundant Firestore reads for the same query within a session |
+  | L1 — Session cache | `LRUCache<String, List<RideModel>>` (LinkedHashMap, capacity 50) | App session | Avoid redundant Firestore reads for the same query within a session |
   | L2 — Persistent cache | SQLite via `sqflite` (`rides` table) | Across sessions | Serve the last known ride list when Firestore is unreachable on cold start |
-  | L3 — Session preferences | `SharedPreferences` | Across sessions | Persist session token (`userId`) and last known weather snapshot |
-  | L4 — Write buffer | SQLite (`pending_operations` table) | Across sessions | Queue offline write operations (e.g., reserve ride) for later sync |
+  | L3 — Session preferences | `SharedPreferences` | Across sessions | Persist session token, last weather snapshot, and last user profile data |
+  | L4 — Write buffer | SQLite (`pending_operations` table) | Across sessions | Queue offline writes (reserve ride, create ride, ratings) for later sync |
  
-- **Sync mechanism:** `ConnectivityService` exposes a `Stream<bool>` backed by `connectivity_plus`. `SyncManager` listens to this stream and calls `processPending()` every time the status transitions from offline → online. Each row in `pending_operations` is executed against Firestore exactly once; on success the row is deleted; on failure the `retry_count` is incremented (max 3 attempts before the row is discarded to prevent stale data).
+- **Sync mechanism:** `ConnectivityService` exposes a `Stream<bool>` backed by `connectivity_plus`. `SyncManager` listens to this stream and calls `processPending()` every time the status transitions from offline → online. Each row in `pending_operations` is executed against Firestore exactly once; on success the row is deleted; on failure the `retry_count` is incremented (max 3 retries, then discarded).
  
 - **Key design decisions:**
-  1. **Online-first over offline-first:** UniRide's ride data changes in near real-time (seats decrement per reservation). Serving stale data by default would cause more user frustration than a brief spinner. Online-first guarantees freshness when the network is available.
+  1. **Online-first over offline-first:** UniRide ride data changes in near real-time (seats decrement per reservation). Serving stale data by default would cause passengers to attempt reserving rides that are already full. Online-first guarantees freshness when the network is available.
+  2. **Two-layer cache (LRU + SQLite):** The LRU cache handles repeated within-session reads with zero I/O overhead. SQLite handles cross-session cold-start reads. Each layer has a different latency profile; combining them is more efficient than relying on only one.
+  3. **Pending operations queue over silent discard:** A ride reservation or creation is a high-stakes action. Discarding it silently would destroy user trust. The queue gives the user assurance the action will be executed, communicated explicitly via a SnackBar.
+  4. **Single `OfflineBanner` widget per view:** Rather than one global offline message at the app level, each screen shows its own contextual banner (red = no connection, amber = cached data). This gives users precise, per-screen feedback.fault would cause more user frustration than a brief spinner. Online-first guarantees freshness when the network is available.
   2. **Two-layer cache (LRU + SQLite) over a single layer:** The LRU cache covers repeated within-session access with zero I/O overhead (~microseconds). SQLite covers cross-session cold-start access (~milliseconds). Each layer has a different cost profile; combining them is more efficient than relying on only one.
   3. **Pending operations queue over silent discard:** A ride reservation is a high-stakes action. Discarding it silently offline would destroy trust. The queue gives the user assurance that the action will be executed, and the SnackBar communicates the status explicitly.
  
-- **Author:** Andres Felipe Garcia
-
----
-
 ---
 
 ## 9. Eventual Connectivity per View
@@ -576,160 +568,193 @@ func refreshRecommendations() {
 
 ### Flutter (Dart)
  
-The following screens cover the complete navigation graph of the UniRide Flutter app. Every screen has an individual `OfflineBanner` widget that slides in from the top with 300ms duration; there is no global offline message at the app level.
+The following screens cover the complete MVP navigation graph of the UniRide Flutter app. Each screen has an individual `OfflineBanner` widget that slides in from the top (40px, `AnimatedContainer` 300ms). There is no global offline message at the app level. For critical screens (Available Rides and Create Ride), two features are documented; for all others, the most important feature per screen is covered.
  
 ---
  
-#### Screen 1 — LoginScreen (`features/auth/login_screen.dart`)
+### Shared screens (both roles)
  
-- **Offline behavior:**
-  - The "Iniciar Sesión" button is disabled (greyed out) while `ConnectivityService.isOnline()` returns `false`.
-  - A `SnackBar` is displayed: *"Login requires an internet connection."*
-  - The user cannot bypass this screen offline because Firebase Authentication requires a network call (`signInWithEmailAndPassword`).
-  - **Exception — session already active:** if the user has a valid session stored in `SharedPreferences` (`session_user_id` key), `AuthViewModel` detects this on app start and navigates directly to `/home` without re-authenticating. In this case, `LoginScreen` is never shown, even offline.
-- **Online behavior:**
-  - `AuthViewModel.signIn(email, password)` calls `FirebaseAuthRepository.signIn()` → Firebase Auth → Firestore user document load → navigates to `/home`.
-- **Data source:**
-  - Online → Firebase Auth + Firestore `users/{uid}`.
-  - Session restore → `SharedPreferences` (`session_user_id`).
-- **Sync:** N/A — authentication is strictly online. The only "offline path" is session restoration from SharedPreferences, which requires no sync.
+---
+ 
+#### Screen 1 — LoginScreen
+ 
+- **Feature covered:** Session restoration on cold start offline.
+- **Offline behavior:** The "Iniciar Sesión" button is disabled. A SnackBar shows: *"Login requires an internet connection."* However, if `SharedPreferences` contains a valid `session_user_id` from a previous session, `AuthViewModel` detects this on app start and navigates directly to `/home` without showing `LoginScreen` at all — the user is already in the app before the connectivity check.
+- **Online behavior:** `FirebaseAuthRepository.signIn()` calls Firebase Auth, loads the user document from Firestore, and navigates to `/home`.
+- **Data source:** Online → Firebase Auth + Firestore `users/{uid}`. Offline → `SharedPreferences` (`session_user_id`) for silent restoration.
+- **Sync:** N/A — authentication is strictly online. Session restoration requires no sync.
 - **Author:** Andres Felipe Garcia
 ---
  
-#### Screen 2 — HomeScreen (`features/home/home_screen.dart`)
+#### Screen 2 — RegisterScreen
  
-The Home screen aggregates three independent data sources, each with its own offline strategy.
- 
-- **Offline behavior:**
-  - `OfflineBanner` slides in at the top of the screen.
-  - **Rides carousel ("Available Now"):** served from the SQLite `rides` table via `FirebaseRideRepository.getAvailableRidesWithFallback()`. The carousel shows the last-fetched rides. If SQLite is also empty (first-ever launch offline), the section shows an empty state: *"No rides available — check your connection."*
-  - **Weather chip and banner:** `WeatherViewModel.loadWeather()` catches the network exception and returns `WeatherData.defaultData` (Sunny, 0% precipitation, `willRainSoon = false`). The weather chip shows `"-- °C"` and the rain warning banner is hidden. The last successful weather JSON is also persisted in `SharedPreferences` (`last_weather` key); if available, it is shown instead of the default.
-  - **Recurring routes section:** `AuthViewModel.loadRecurringRoutes()` reads `rideHistory` from Firestore. Offline, this call fails silently and the section shows *"No recent routes"* without an error state.
-  - The `_SearchCard` GPS auto-fill (`LocationUtils.detectZone()`) is hardware-based and works offline normally.
-- **Online behavior:**
-  - `RideViewModel.loadAvailableRides()` fetches from Firestore, updates LRU cache and SQLite in the background.
-  - `WeatherViewModel.loadWeather()` calls Open-Meteo API, updates `SharedPreferences` with the new JSON.
-  - `AuthViewModel.loadRecurringRoutes()` fetches `rideHistory` from Firestore.
-  - All three calls are fired in parallel from `initState` via `addPostFrameCallback`.
-- **Data source:**
-  - Online → Firestore (`rides` collection) + Open-Meteo API + Firestore (`rideHistory`).
-  - Offline → SQLite (`rides` table) + `SharedPreferences` (`last_weather`) + empty state.
-- **Sync:** On reconnect, `ConnectivityService` listener triggers `RideViewModel.loadAvailableRides()` which refreshes both caches. `WeatherViewModel.startAutoRefresh()` fires at the next 15-minute interval.
+- **Feature covered:** Form data preservation during connection loss mid-registration.
+- **Offline behavior:** The "Crear cuenta" button is disabled. All form fields remain editable so the user can continue filling in their information. When the button is tapped offline, a SnackBar shows: *"Registration requires an internet connection. Your data is saved here."* The form state is preserved in the ViewModel (`name`, `email`, `role`, `vehiclePlate`) — navigating away and returning does not reset it.
+- **Online behavior:** `FirebaseAuthRepository.register()` calls `createUserWithEmailAndPassword`, then writes the user document to Firestore `users/{uid}` with fields: `name`, `email`, `role`, `reputationScore: 5.0`, `driverRating: 5.0`, `verified: false`.
+- **Data source:** Online → Firebase Auth + Firestore. Offline → ViewModel in-memory state (no persistence needed, the user has not yet created an account).
+- **Sync:** N/A — registration is strictly online.
 - **Author:** Andres Felipe Garcia
 ---
  
-#### Screen 3 — AvailableRidesScreen (`features/rides/available_rides_screen.dart`)
+#### Screen 3 — HomeScreen
  
-This is the highest-stakes screen for connectivity, as it combines reads (ride list), user interactions (search, filters, ranking), and writes (reserve).
- 
-- **Offline behavior — reads:**
-  - `OfflineBanner` slides in (red: *"No connection — showing saved data"* if SQLite fallback, amber: *"Cached data — refreshing..."* if LRU hit).
-  - `RideViewModel.loadAvailableRides()` → `getAvailableRidesWithFallback()` → LRU miss → Firestore fails → SQLite `fetchAll()` → `RideViewModel.isFromCache = true`.
-  - The search (`_onSearch`) and chip filter (`_applyChipFilter`) work entirely on the in-memory `_filteredRides` list, regardless of whether it came from Firestore or SQLite. No additional network call is made.
-  - The ranking algorithm (`RideRankingService.rankAndFilter()`) runs on the cached list. Results are functionally correct but may not reflect the most current seat counts or new rides posted since the last sync.
-  - If SQLite is also empty (first launch offline): `_filteredRides` is empty and the empty state is shown: *"No rides found. Connect to the internet to load available rides."*
-- **Offline behavior — reserve:**
-  - The user taps "Reserve" on a `_RideCard`.
-  - `RideViewModel.reserveRide()` catches the Firestore exception.
-  - `SyncManager.enqueue('reserve_ride', jsonEncode({'rideId': id, 'userId': uid}))` inserts a row in `pending_operations`.
-  - A `SnackBar` is shown: *"Reservation saved — it will be confirmed when you reconnect."*
-  - The ride card visually reflects the pending state (the Reserve button shows a loading indicator briefly, then disables with label *"Pending"*).
-- **Online behavior:**
-  - Firestore call succeeds → LRU and SQLite updated.
-  - `reserveRide()` calls the Firestore transaction (decrement `seatsAvailable`, create `passengers/{id}` sub-document).
-  - On success, `loadAvailableRides()` is called to refresh the list (seat count updated).
-- **Data source:**
-  - Online → Firestore `rides` collection.
-  - Offline → L1 LRU cache → L2 SQLite `rides` table.
-  - Write offline → SQLite `pending_operations` table.
-- **Sync:** `SyncManager.processPending()` is triggered by the ConnectivityService listener. Each `reserve_ride` entry calls `FirebaseRideRepository.reserveRide(rideId, userId)`. On success, the row is deleted. On failure (max 3 retries), the row is discarded and a `SnackBar` notifies the user: *"A pending reservation could not be confirmed — the ride may no longer be available."*
+- **Feature covered:** Ride suggestions carousel with SQLite fallback.
+- **Offline behavior:** `OfflineBanner` slides in. `RideViewModel.loadAvailableRides()` attempts Firestore → fails → falls back to SQLite → the "Available Now" carousel renders the last-fetched rides. If SQLite is empty (first launch offline), the carousel shows an empty state: *"No rides available — connect to load the latest."* The weather chip falls back to `WeatherData.defaultData` or the last JSON stored in `SharedPreferences` (`last_weather`). GPS zone auto-fill (`LocationUtils.detectZone()`) is hardware-based and always works.
+- **Online behavior:** Rides loaded from Firestore, LRU and SQLite updated. Weather fetched from Open-Meteo API, `SharedPreferences` updated.
+- **Data source:** Online → Firestore `rides` + Open-Meteo. Offline → SQLite `rides` + `SharedPreferences` `last_weather`.
+- **Sync:** On reconnect, `ConnectivityService` listener triggers `RideViewModel.invalidateAndReload()`.
 - **Author:** Andres Felipe Garcia
 ---
  
-#### Screen 4 — RideDetailsScreen (`features/rides/ride_details_screen.dart`)
+#### Screen 4 — ProfileScreen
  
-- **Offline behavior:**
-  - `OfflineBanner` is shown at the top of the screen.
-  - **In `develop` branch (data via `state.extra`):** The ride data is passed in-memory from `AvailableRidesScreen` via `context.go('/rides/details', extra: {...})`. Because no new Firestore call is made on screen open, this screen is **fully readable offline** as long as the user arrived from the cached ride list. All sections (driver info, trip summary, meeting points, vehicle details) render from the in-memory map.
-  - **In `main` branch (data via `RideDetailsViewModel.load(rideId)`):** The ViewModel calls `FirebaseRideRepository.getRideDetails(rideId)`. If offline, this fails and the screen shows an error state: *"Cannot load ride details — check your connection."*
-  - **Reserve ("Reserve seat" button):** same write-queue strategy as Screen 3. If offline, the reservation is enqueued in `pending_operations` and a SnackBar confirms.
-  - **Chat button:** shows SnackBar *"Chat unavailable offline."*
-- **Online behavior:**
-  - `develop`: data is already in memory; no Firestore call.
-  - `main`: `RideDetailsViewModel.load(rideId)` fetches the `RideDetailsModel` from Firestore.
-  - `reserve()` calls the Firestore transaction; on success, navigates back or shows confirmation.
-- **Data source:**
-  - `develop` → in-memory `Map<String, dynamic>` from `AvailableRidesScreen`.
-  - `main` → Firestore `rides/{rideId}` document.
-  - Reserve offline → SQLite `pending_operations`.
-- **Sync:** same as Screen 3 — `SyncManager.processPending()` handles queued reserve operations.
-- **Author:** Andres Felipe Garcia
----
- 
-#### Screen 5 — NfcAccessScreen (`features/nfc/nfc_access_screen.dart`)
- 
-NFC is one of the few features in UniRide that uses local hardware rather than network data, making its offline behavior unique.
- 
-- **Offline behavior:**
-  - `OfflineBanner` is shown.
-  - **`develop` branch (simulated NFC):** The scan is a 2-second `Timer` simulation with no network dependency. The full flow (ready → scanning → authorized) completes normally offline. `_AccessPassCard` reads from `AuthViewModel.currentUser`, which is already in memory from login.
-  - **`main` branch (real NFC hardware):** `NfcService.scan()` reads the physical NFC tag — this works offline because it uses the device hardware, not the network. However, `NfcVerificationService.verifyTag(tagId)` calls the Cloud Run endpoint `https://verifynfc-u4aratg3tq-uc.a.run.app` via HTTP POST. If offline, this call fails and the screen shows: *"Identity verified locally — online confirmation unavailable."* The user sees the `authorized` visual state but with a warning badge indicating the server could not confirm the tag.
-  - The screen never blocks the user from navigating away.
-- **Online behavior:**
-  - `develop`: timer completes, status transitions to `authorized`.
-  - `main`: NFC hardware reads the tag → `NfcVerificationService.verifyTag(tagId)` → `{"authorized": true}` → `authorized` state.
-- **Data source:**
-  - NFC scan → local device hardware (NFC Manager).
-  - Verification → Online: Cloud Run HTTP endpoint. Offline: degraded (local-only).
-  - User display data → in-memory (`AuthViewModel.currentUser`).
-- **Sync:** N/A — NFC verification is stateless. There is no queuing for failed verifications.
-- **Author:** Daniel Alfonso Rudas Bohorquez
----
- 
-#### Screen 6 — ProfileScreen (`features/profile/profile_screen.dart`)
- 
-- **Offline behavior:**
-  - `OfflineBanner` is shown.
-  - User data (name, email, role, `reputationScore`, `driverRating`, `verified`) is served from `AuthViewModel.currentUser`, which was loaded from Firestore at login time and is kept in memory for the duration of the session. The profile screen is **fully readable offline** — no additional Firestore call is made on screen open.
-  - The "NFC Access" button navigates to `NfcAccessScreen` (Screen 5), which has its own offline behavior described above.
-  - No write operations are currently implemented on `ProfileScreen`.
-- **Online behavior:**
-  - Same as offline — the screen reads from the in-memory `AuthViewModel.currentUser`. The data is only refreshed if the user re-logs in.
-- **Data source:** In-memory (`UserModel` stored in `AuthViewModel.currentUser`).
-- **Sync:** N/A — read-only from memory. A future improvement would be to refresh the profile from Firestore on screen appear; for now this is not implemented (noted as technical debt in the codebase).
-- **Author:** Andres Felipe Garcia
----
- 
-#### Screen 7 — CommunityScreen (`features/community/community_screen.dart`)
- 
-- **Offline behavior:**
-  - The screen currently renders a static placeholder ("Community" text). There are no Firestore calls or network dependencies.
-  - The screen is fully functional offline.
-  - `OfflineBanner` is shown as a consistent UI signal across all screens, even when data is not affected.
-- **Online behavior:** Identical to offline — the screen has no live data yet.
-- **Data source:** None (static UI).
+- **Feature covered:** Profile data display from in-memory session.
+- **Offline behavior:** `OfflineBanner` is shown. `UserModel` stored in `AuthViewModel.currentUser` was loaded at login time and is held in memory for the session lifetime. The profile screen renders fully offline — name, email, role, `reputationScore`, `driverRating`, `verified` badge — with no additional Firestore call. No write operations are available on this screen.
+- **Online behavior:** Identical to offline — the screen reads from `AuthViewModel.currentUser`. Data refreshes only on the next login.
+- **Data source:** In-memory `UserModel` in `AuthViewModel`. No network call on screen open.
 - **Sync:** N/A.
-- **Note:** Community features (e.g., posts, groups) are planned for a future sprint. When implemented, the eventual connectivity strategy will follow the same online-first + SQLite fallback pattern described in this document.
+- **Author:** Daniel Rudas
+---
+ 
+#### Screen 5 — NfcAccessScreen
+ 
+- **Feature covered:** NFC scan with degraded offline verification.
+- **Offline behavior:** `OfflineBanner` is shown. The NFC hardware scan (`NfcService.scan()`) reads the physical tag — this works offline because it uses the device hardware, not the network. However, `NfcVerificationService.verifyTag(tagId)` calls the Cloud Run endpoint via HTTP POST. If offline, this call fails and the screen shows the `authorized` visual state with a warning badge: *"Verified locally — server confirmation unavailable."* The user can still pass through the gate but the server-side audit log is not updated.
+- **Online behavior:** Hardware reads the tag → HTTP POST to Cloud Run → `{"authorized": true}` → `authorized` state, audit log updated.
+- **Data source:** NFC scan → device hardware. Verification → Cloud Run HTTP (online) / local fallback (offline).
+- **Sync:** N/A — NFC verification is stateless. Failed verifications are not queued.
+- **Author:** Daniel Rudas
+---
+ 
+#### Screen 6 — ChatbotSheet (bottom sheet)
+ 
+- **Feature covered:** Graceful degradation when inference endpoint is unreachable.
+- **Offline behavior:** The chatbot floating button remains visible. On open, the message input and send button are disabled. A static message appears in the chat area: *"Assistant unavailable — please check your internet connection."* Previous messages from the current session remain visible (in-memory `_messages` list). No messages are queued for later delivery — chatbot turns are inherently real-time and stateless; a queued response would arrive out of context.
+- **Online behavior:** `ChatbotController.sendMessage()` calls the Firebase Cloud Function or Cloud Run inference endpoint. The response is appended to `_messages` and the list scrolls to the bottom.
+- **Data source:** Online → Firebase Cloud Functions / Cloud Run. Offline → in-memory session history (read-only).
+- **Sync:** N/A.
+- **Author:** Daniel Rudas
+---
+ 
+### Passenger flow
+ 
+---
+ 
+#### Screen 7 — AvailableRidesScreen
+ 
+Feature A and Feature B are both covered because this is the highest-traffic screen and the only place where offline writes are initiated.
+ 
+**Feature A — Ride list (read)**
+ 
+- **Offline behavior:** `OfflineBanner` (red if SQLite fallback, amber if LRU hit). `getAvailableRidesWithFallback()` → LRU miss → Firestore fails → SQLite `fetchAll()` → `isFromCache = true`. Search (`_onSearch`) and chip filters (`_applyChipFilter`) work on the in-memory `_filteredRides` list regardless of data source. `RideRankingService.rankAndFilter()` runs on the cached list in an `Isolate` for lists ≥20 rides.
+- **Online behavior:** Firestore call succeeds, LRU and SQLite updated in background. Ranking runs on fresh data.
+- **Data source:** Online → Firestore `rides`. Offline → L1 LRU → L2 SQLite.
+- **Sync:** On reconnect, `invalidateAndReload()` refreshes both cache layers.
+**Feature B — Reserve ride (write)**
+ 
+- **Offline behavior:** User taps "Reserve" on a `_RideCard`. `reserveRide()` catches the Firestore exception. `SyncManager.enqueue('reserve_ride', {'rideId': id, 'userId': uid})` inserts a row in `pending_operations`. SnackBar: *"Reservation saved — will be confirmed when you reconnect."* The card button disables with label *"Pending"*.
+- **Online behavior:** Firestore transaction decrements `seatsAvailable`, creates the passenger sub-document, and `loadAvailableRides()` refreshes the list.
+- **Data source:** Write online → Firestore. Write offline → SQLite `pending_operations`.
+- **Sync:** `SyncManager.processPending()` on reconnect. On max retries (3): SnackBar *"Reservation could not be completed — the ride may no longer be available."*
 - **Author:** Andres Felipe Garcia
 ---
  
-#### Screen 8 — Chatbot (bottom sheet — `features/chatbot/presentation/chatbot_sheet.dart`)
+#### Screen 8 — RideDetailsScreen
  
-- **Offline behavior:**
-  - The chatbot floating button (`Icons.smart_toy_outlined`) remains visible and tappable.
-  - On open, if `ConnectivityService.isOnline()` returns `false`:
-    - The message input field is disabled.
-    - The send button is disabled and greyed out.
-    - A static message is shown in the chat area: *"Assistant unavailable — please check your internet connection."*
-  - The chat history displayed on screen (messages already in the `ChatbotController._messages` list) remains visible. Previous messages in the session are readable.
-  - No messages are queued for later delivery. Chatbot interactions are inherently real-time and stateless; queuing would produce out-of-context responses.
-- **Online behavior:**
-  - `ChatbotController.sendMessage(text)` calls `ChatbotService` via Firebase Functions (`httpsCallable('chatbot')`) or the Cloud Run endpoint.
-  - The assistant response is appended to `_messages` and the `ListView` scrolls to the bottom.
-- **Data source:**
-  - Online → Firebase Cloud Functions / Cloud Run (external LLM inference).
-  - Offline → in-memory session history only (read-only).
-- **Sync:** N/A — conversational turns are not queued.
+- **Feature covered:** Full ride details display from in-memory data.
+- **Offline behavior:** `OfflineBanner` is shown. Ride data is passed in-memory from `AvailableRidesScreen` via `context.go('/rides/details', extra: rideMap)`. No Firestore call is made on screen open — all sections (driver info, trip summary, meeting points, vehicle details, seat count) render from the passed map. The "Reserve seat" button follows the same offline write-queue strategy as Feature B in Screen 7. The "Chat" button shows SnackBar: *"Chat unavailable offline."*
+- **Online behavior:** Data is already in-memory; no additional Firestore call needed. The Reserve button calls the Firestore transaction.
+- **Data source:** In-memory `Map<String, dynamic>` passed from `AvailableRidesScreen`. Reserve write → Firestore (online) or `pending_operations` (offline).
+- **Sync:** Same as Screen 7 Feature B.
+- **Author:** Daniel Rudas
+---
+ 
+#### Screen 9 — MyBookingsScreen
+ 
+- **Feature covered:** Bookings list with SQLite fallback.
+- **Offline behavior:** `OfflineBanner` slides in. `BookingRepository.getMyBookings(userId)` reads `rideRequests` from Firestore filtered by `passengerId == userId`. If offline, the call fails and the repository falls back to the SQLite `bookings` table (populated from the last successful fetch). Rows with `status == 'pending'` (created via the offline write queue) are shown with an orange *"Pending confirmation"* badge. If SQLite is also empty, empty state: *"No bookings yet."*
+- **Online behavior:** Firestore fetch returns the up-to-date list. SQLite `bookings` table is refreshed in background. Pending rows from `pending_operations` that succeeded are replaced with confirmed Firestore documents.
+- **Data source:** Online → Firestore `rideRequests`. Offline → SQLite `bookings` table.
+- **Sync:** On reconnect, `SyncManager.processPending()` resolves queued reservations; `getMyBookings()` is called again to reflect their final status.
+- **Author:** Andres Felipe Garcia
+---
+ 
+#### Screen 10 — ActiveRideScreen (passenger)
+ 
+- **Feature covered:** Live ride status display with last-known-state fallback.
+- **Offline behavior:** `OfflineBanner` (red). The screen initially loaded via Firestore real-time listener (`listenToRideStatus(rideId)`). If connectivity drops mid-ride, the listener stops receiving updates but the last emitted state is held in `ActiveRideViewModel.currentStatus`. The UI freezes on that state: driver name, vehicle, meeting point, and last-known status (e.g., *"Driver en route"*) remain visible. The emergency/panic button remains enabled — it calls a local notification rather than a server endpoint, so it works offline. A label shows: *"Live updates paused — reconnecting..."*
+- **Online behavior:** Real-time Firestore listener updates `currentStatus` continuously. ETA and driver location update as they change.
+- **Data source:** Online → Firestore real-time listener on `rides/{rideId}`. Offline → last emitted `RideStatusModel` in `ActiveRideViewModel`.
+- **Sync:** Listener re-subscribes automatically when connectivity returns; no manual sync required.
+- **Author:** Daniel Rudas
+---
+ 
+#### Screen 11 — RateRideSheet (bottom sheet popup)
+ 
+- **Feature covered:** Offline rating queue.
+- **Offline behavior:** `OfflineBanner` shown. The rating sheet opens normally after a ride is marked completed. User selects stars and taps "Submit". If offline, `SyncManager.enqueue('submit_rating', {'rideId': id, 'rating': stars, 'driverId': dId, 'userId': uid})` stores the rating in `pending_operations`. SnackBar: *"Rating saved — will be submitted when you reconnect."* The sheet dismisses normally. The driver's `driverRating` is NOT updated locally to avoid showing a stale computed value.
+- **Online behavior:** `FirebaseRideRepository.submitRating()` calls the `submitRating` Cloud Function, which updates `driverRating` via weighted average. The sheet dismisses on success.
+- **Data source:** Online → Cloud Function + Firestore. Offline → SQLite `pending_operations`.
+- **Sync:** `SyncManager.processPending()` on reconnect submits the rating. If the same ride already has a rating in Firestore (duplicate check by `rideId + userId`), the entry is discarded silently.
+- **Author:** Daniel Rudas
+---
+ 
+### Driver flow
+ 
+---
+ 
+#### Screen 12 — CreateRideScreen
+ 
+Feature A and Feature B are both covered because this is the most critical driver action and the primary offline-write scenario on the driver side, parallel to Reserve on the passenger side.
+ 
+**Feature A — Create ride form (online path)**
+ 
+- **Online behavior:** Driver fills form (origin, destination, zone, departure time, seats, price). `RideViewModel.createRide()` calls the `createRide` Cloud Function, which creates the `rides/{id}` document and returns the new `rideId`. On success, the app navigates to `MyRidesScreen` and shows a SnackBar: *"Ride published successfully."*
+- **Data source:** Firestore `rides` collection (via Cloud Function).
+**Feature B — Create ride offline (write queue path)**
+ 
+- **Offline behavior:** `OfflineBanner` shown on the form. Driver fills the form and taps "Publish". `RideViewModel.createRide()` catches the Firestore exception. `SyncManager.enqueue('create_ride', {'origin': ..., 'destination': ..., 'zone': ..., 'departureTime': ms, 'seats': n, 'price': p, 'driverId': uid})` inserts a row with a local UUID as the provisional `rideId`. SQLite `rides` table receives a local copy of the ride with `status = 'pending'`. The app navigates to `MyRidesScreen` and shows a SnackBar: *"Ride saved offline — will be published when you reconnect."* On `MyRidesScreen`, the ride appears with an orange *"Pending"* badge.
+- **Sync:** `SyncManager.processPending()` on reconnect calls the `createRide` Cloud Function. On success, the local SQLite row is updated with the real Firestore `rideId` and `status` is set to `'available'`. If `departureTime` has already passed when sync runs, the entry is discarded and a SnackBar notifies: *"A pending ride could not be published — its departure time has passed."*
+- **Author:** Andres Felipe Garcia
+---
+ 
+#### Screen 13 — MyRidesScreen
+ 
+- **Feature covered:** Driver's posted rides list with SQLite fallback.
+- **Offline behavior:** `OfflineBanner` slides in. `RideViewModel.getDriverRides(driverId)` attempts Firestore → fails → SQLite `fetchAll()` filtered by `driverId`. Rides with `status = 'pending'` (offline-created) are shown with an orange *"Pending"* badge and label *"Will publish when online."* Published rides show their current status from the last SQLite snapshot (e.g., *"2 seats remaining"*). The "Create New Ride" button is still accessible — it navigates to `CreateRideScreen`, which handles its own offline logic.
+- **Online behavior:** Firestore fetch returns all driver rides with live seat counts. SQLite refreshed in background.
+- **Data source:** Online → Firestore `rides` filtered by `driverId`. Offline → SQLite `rides` table.
+- **Sync:** On reconnect, `SyncManager.processPending()` resolves `create_ride` entries; `getDriverRides()` refreshes the list.
+- **Author:** Andres Felipe Garcia
+---
+ 
+#### Screen 14 — RideRequestsScreen
+ 
+- **Feature covered:** Passenger requests list with last-known-state fallback.
+- **Offline behavior:** `OfflineBanner` shown. `RequestRepository.getRequestsForRide(rideId)` attempts Firestore → fails → SQLite `requests` table (populated from last successful fetch for this `rideId`). The list renders with last-known passenger names, avatars, and request statuses. The "Accept" and "Reject" buttons are disabled offline — accepting or rejecting modifies `seatsAvailable` and notifies the passenger, both of which require a live Firestore transaction. A label below each row: *"Actions unavailable offline."*
+- **Online behavior:** Firestore fetch returns current pending requests. Accept/Reject buttons call `acceptRequest()` / `rejectRequest()` Cloud Functions.
+- **Data source:** Online → Firestore `rideRequests` filtered by `rideId`. Offline → SQLite `requests` table.
+- **Sync:** On reconnect, the screen auto-reloads via `ConnectivityService` listener. Any Accept/Reject actions the driver attempted offline are not queued — the decision requires seeing live seat availability, so it is blocked rather than buffered.
+- **Author:** Andres Felipe Garcia
+---
+ 
+#### Screen 15 — AcceptRejectSheet (bottom sheet popup)
+ 
+- **Feature covered:** Accept/Reject action with live guard.
+- **Offline behavior:** The bottom sheet (`AcceptRejectSheet`) can only be opened from `RideRequestsScreen`, which already disables the trigger buttons offline (Screen 14). As a second safeguard, if `ConnectivityService.isOnline()` returns `false` at the moment the sheet tries to confirm an action, the confirm button shows a spinner briefly then displays: *"Could not process — no connection. Try again when online."* The sheet does not dismiss. No entry is added to `pending_operations` — accepting a passenger seat offline is unsafe because `seatsAvailable` may have changed since the last fetch.
+- **Online behavior:** "Accept" calls `acceptRequest(requestId)` → Cloud Function decrements `seatsAvailable`, updates request `status = 'accepted'`, sends push to passenger. "Reject" calls `rejectRequest(requestId)` → updates `status = 'rejected'`. Sheet dismisses on success.
+- **Data source:** Online → Cloud Functions + Firestore. Offline → blocked (no queue).
+- **Sync:** N/A — the action is blocked, not queued.
+- **Author:** Andres Felipe Garcia
+---
+ 
+#### Screen 16 — ActiveRideScreen (driver)
+ 
+- **Feature covered:** Passenger list and ride control with degraded offline state.
+- **Offline behavior:** `OfflineBanner` (red). Like the passenger side (Screen 10), the last emitted state from the Firestore real-time listener is preserved in `DriverRideViewModel`. The confirmed passenger list (names, check-in states) remains visible from the last snapshot. The "Finish Ride" button is disabled offline — it calls the `finishRide` Cloud Function, which triggers payment processing and rating prompts for all passengers. Disabling it prevents a partial completion where the server does not know the ride ended. A label shows: *"Finish Ride unavailable offline — please reconnect."* The driver can still see the passenger list and meeting point.
+- **Online behavior:** Real-time listener updates passenger check-in states. "Finish Ride" calls `finishRide` Cloud Function → marks all requests completed → triggers rating prompts for all passengers → updates driver analytics.
+- **Data source:** Online → Firestore real-time listener on `rides/{rideId}`. Offline → last emitted `DriverRideModel` in `DriverRideViewModel`.
+- **Sync:** Listener re-subscribes automatically on reconnect.
 - **Author:** Andres Felipe Garcia
 
 
@@ -766,60 +791,60 @@ NFC is one of the few features in UniRide that uses local hardware rather than n
 - **Author:** Camilo Sanchez
 
 
-## Flutter (Dart)
+### Flutter (Dart)
  
 ---
  
-#### Scenario 1 — Offline Read: LRU → SQLite Fallback
+#### Scenario 1 — Offline Read: LRU → SQLite fallback
  
-- **Description:** The passenger opens the app or navigates to `AvailableRidesScreen` with no internet connection. The app has been previously used and the SQLite `rides` table is populated.
-- **Step-by-step behavior:**
-  1. `RideViewModel.loadAvailableRides()` sets `isLoading = true`, calls `FirebaseRideRepository.getAvailableRidesWithFallback()`.
-  2. `LRUCache.get('available_rides')` → miss (session cache empty after cold start).
-  3. `FirebaseRideRepository.getAvailableRides()` throws a network exception (no connectivity).
-  4. Catch block calls `RideDao.fetchAll()` → returns cached `List<RideModel>` from SQLite.
-  5. `LRUCache.put('available_rides', cachedRides)` — populates session cache from SQLite.
-  6. `RideViewModel.isFromCache = true`, `isLoading = false`, `notifyListeners()`.
-  7. **UI:** `OfflineBanner` shows amber: *"Cached data — showing saved rides"*. Ride list renders normally. Filter chips and search work on cached data.
-- **When connectivity returns:**
-  - `ConnectivityService` stream emits `true`.
-  - `RideViewModel.invalidateAndReload()` → LRU cleared → Firestore call succeeds → SQLite and LRU updated → banner disappears.
-- **Strategy applied:** Online-first with two-layer fallback (LRU → SQLite).
+- **Description:** The passenger opens the app or navigates to `AvailableRidesScreen` with no internet connection. The app has been used before and the SQLite `rides` table is populated.
+- **Step-by-step:**
+  1. `RideViewModel.loadAvailableRides()` sets `isLoading = true`, calls `getAvailableRidesWithFallback()`.
+  2. `LRUCache.get('available_rides')` → miss (cold start).
+  3. `getAvailableRides()` throws network exception.
+  4. Catch block: `RideDao.fetchAll()` → returns `List<RideModel>` from SQLite.
+  5. `LRUCache.put('available_rides', cachedRides)` — session cache seeded from disk.
+  6. `isFromCache = true`, `isLoading = false`, `notifyListeners()`.
+  7. UI: amber `OfflineBanner` — *"Cached data — showing saved rides."* Ride list renders. Filters and search work on the in-memory list.
+- **On reconnect:** `ConnectivityService` stream → `true` → `invalidateAndReload()` → LRU cleared → Firestore call succeeds → SQLite and LRU refreshed → banner disappears.
+- **Strategy:** Online-first with two-layer fallback (LRU → SQLite).
 ---
  
-#### Scenario 2 — Offline Write: Pending Reservation Queue
+#### Scenario 2 — Offline Write: pending operations queue
  
-- **Description:** The passenger selects a ride in `AvailableRidesScreen` and taps "Reserve" while offline.
-- **Step-by-step behavior:**
-  1. `RideViewModel.reserveRide(rideId, userId)` calls `FirebaseRideRepository.reserveRide()`.
-  2. Firestore transaction fails (no connectivity) → exception caught.
-  3. `SyncManager.enqueue('reserve_ride', jsonEncode({'rideId': rideId, 'userId': userId, 'timestamp': now}))`.
-  4. `DatabaseHelper` inserts row into `pending_operations` table: `{id: uuid, type: 'reserve_ride', payload: json, created_at: ms, retry_count: 0}`.
-  5. `SnackBar` shown: *"Reservation saved — will be confirmed when you reconnect."*
-  6. Reserve button disables on the card (label: *"Pending"*).
-- **When connectivity returns:**
-  1. `ConnectivityService` stream emits `true` → `SyncManager.processPending()` runs.
-  2. Reads all rows from `pending_operations`.
-  3. For each `type == 'reserve_ride'`: calls `FirebaseRideRepository.reserveRide(rideId, userId)`.
-  4. **Success:** deletes row from `pending_operations`. `SnackBar`: *"Your reservation for [ride] was confirmed."*
-  5. **Failure (seats no longer available or network still unstable):** increments `retry_count`. At `retry_count >= 3`, the row is deleted and `SnackBar` shown: *"A pending reservation could not be completed — the ride may no longer be available."*
-- **Strategy applied:** Offline-first write buffer (write queue in SQLite `pending_operations`).
+- **Description:** The passenger selects a ride and taps "Reserve" offline, or the driver taps "Publish" offline. Both follow the same queue mechanism.
+- **Passenger reserve path:**
+  1. `reserveRide()` → Firestore transaction fails → exception caught.
+  2. `SyncManager.enqueue('reserve_ride', {'rideId': id, 'userId': uid})`.
+  3. Row inserted into SQLite `pending_operations` with `retry_count = 0`.
+  4. SnackBar: *"Reservation saved — will be confirmed when you reconnect."*
+  5. Card button disables with label *"Pending."*
+- **Driver create path:**
+  1. `createRide()` → Cloud Function fails → exception caught.
+  2. `SyncManager.enqueue('create_ride', {...})`. Local SQLite `rides` row added with `status = 'pending'`.
+  3. SnackBar: *"Ride saved offline — will be published when you reconnect."*
+  4. `MyRidesScreen` shows ride with orange *"Pending"* badge.
+- **On reconnect (both paths):**
+  1. `ConnectivityService` → `true` → `SyncManager.processPending()`.
+  2. For each row: execute the corresponding Firestore/Cloud Function call.
+  3. **Success:** row deleted from `pending_operations`. SnackBar confirmation shown.
+  4. **Failure:** `retry_count++`. At `retry_count ≥ 3`: row discarded, SnackBar: *"Could not complete — the ride may no longer be available."*
+  5. For expired `create_ride` entries (departure time passed): row discarded with notification.
+- **Strategy:** Offline-first write buffer with retry logic and expiry guard.
 ---
  
-#### Scenario 3 — Cold Start Offline: Session Restoration
+#### Scenario 3 — Cold start offline: session restoration
  
-- **Description:** The user had previously logged in, closed the app, and reopens it while offline (e.g., in the TransMilenio tunnel).
-- **Step-by-step behavior:**
-  1. `main.dart` initializes `AuthViewModel`. `FirebaseAuthRepository` checks `SharedPreferences` for `session_user_id`.
-  2. Key exists and is non-empty → `AuthViewModel` sets `currentUser` from the in-memory `UserModel` reconstructed from the stored ID.
-  3. Router redirects from `/` (LoginScreen) to `/home` (HomeScreen) without showing LoginScreen.
-  4. **HomeScreen `initState`:**
-     - `RideViewModel.loadAvailableRides()` → Firestore fails → SQLite fallback → rides shown with `OfflineBanner`.
-     - `WeatherViewModel.loadWeather()` → Open-Meteo fails → reads `SharedPreferences['last_weather']` → `WeatherData` shown from last known values (or `WeatherData.defaultData` if key absent).
-     - `AuthViewModel.loadRecurringRoutes()` → Firestore fails silently → section shows empty state.
-  5. The user can navigate across all tabs, view cached ride data, and use NFC without needing connectivity.
-- **When connectivity returns:**
-  - Background refresh fires across all three data sources. Banners disappear. SQLite and LRU updated.
-- **Strategy applied:** Session persistence (SharedPreferences) + online-first with SQLite fallback on cold start.
-
-
+- **Description:** The user previously logged in, closed the app, and reopens it offline (e.g., in the TransMilenio tunnel or underground parking).
+- **Step-by-step:**
+  1. `main.dart` initializes `AuthViewModel`. `SharedPreferences` has `session_user_id` → `currentUser` reconstructed in-memory.
+  2. Router redirects directly to `/home` — `LoginScreen` is never shown.
+  3. `HomeScreen initState`:
+     - `loadAvailableRides()` → Firestore fails → SQLite fallback → rides shown with amber `OfflineBanner`.
+     - `loadWeather()` → Open-Meteo fails → `SharedPreferences['last_weather']` read → chip shows last known values (or `WeatherData.defaultData` if absent).
+  4. Passenger can browse cached rides, view details, and queue a reservation — all without connectivity.
+  5. Driver can view `MyRidesScreen` from SQLite cache and create a new ride (queued in `pending_operations`).
+  6. NFC access works (hardware + local fallback verification).
+  7. Profile, Community, and chatbot history remain visible from in-memory or SQLite data.
+- **On reconnect:** All pending operations sync. All caches refresh. Banners disappear.
+- **Strategy:** Session persistence (SharedPreferences) + online-first with SQLite fallback across the full navigation graph.
