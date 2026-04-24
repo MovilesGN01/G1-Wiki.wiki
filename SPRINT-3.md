@@ -7,7 +7,7 @@
 | Platform | Members |
 |----------|--------|
 | iOS (Swift) | Edward Camilo Sánchez, , |
-| Flutter (Dart) | |
+| Flutter (Dart) | Andres Felipe Garcia |
 
 ---
 
