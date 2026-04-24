@@ -676,7 +676,7 @@ Feature A and Feature B are both covered because this is the highest-traffic scr
 - **Online behavior:** Firestore fetch returns the up-to-date list. SQLite `bookings` table is refreshed in background. Pending rows from `pending_operations` that succeeded are replaced with confirmed Firestore documents.
 - **Data source:** Online → Firestore `rideRequests`. Offline → SQLite `bookings` table.
 - **Sync:** On reconnect, `SyncManager.processPending()` resolves queued reservations; `getMyBookings()` is called again to reflect their final status.
-- **Author:** Andres Felipe Garcia
+- **Author:** Daniel Rudas
 ---
  
 #### Screen 10 — ActiveRideScreen (passenger)
