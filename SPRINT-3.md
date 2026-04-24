@@ -4,10 +4,10 @@
 
 ## 1. Team Information
 
-| Platform | Members |
-|----------|--------|
-| iOS (Swift) | Edward Camilo Sánchez, Juan Sebastian Ojeda Romero, |
-| Flutter (Dart) | Andres Felipe Garcia |
+| Platform | Members |Repo |
+|----------|--------|--------|
+| iOS (Swift) | Edward Camilo Sánchez, Juan Sebastian Ojeda Romero, |[repo ios](https://github.com/MovilesGN01/GN1-Swift.git)|
+| Flutter (Dart) | Andres Felipe Garcia ||
 
 ---
 
