@@ -121,6 +121,24 @@ Simple comparison displayed in Profile View:
 - Author:
 Carlos Santoyo
 
+#### BQ 3
+- Description:
+Among users who completed at least 1 ride in the last 30 days: What is the 30-day retention rate for users with >= 1 badge unlocked versus users with 0 badges?
+
+- Data Source:
+User registration date, userId from user collection, userGamification collection, rides collection and Firebase Authentication.
+
+- Pipeline:
+1. Firestore collections (users, rides, userGamification, user_analytics) → BigQuery via Firebase Extension
+2. BigQuery SQL Views create users_active_30d and gamification_cohorts segmented by badge status
+3. Compute retention rates at 30-day checkpoint per segment and calculate gap (with_badges % - without_badges %)
+
+- Visualization:
+Looker Studio dashboard displays retention curves, KPI cards, and decision threshold (gap > 15 pp = expand feature)
+
+- Author:
+Juan Sebastian Ojeda Romero
+
 ---
 
 ### Flutter (Dart)
