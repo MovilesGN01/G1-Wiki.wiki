@@ -55,8 +55,7 @@ Brief description of the functionalities implemented in this sprint.
 | Ride Route Visualization | Uses MKDirections to compute and display real routes between origin and destination in RideInProgressView | Maps / Navigation | Carlos Santoyo |
 | Location-Based Ride Creation | Extends ride creation to store geographic coordinates (originLat, originLng, destinationLat, destinationLng) in Firebase | Data Pipeline / Rides | Carlos Santoyo |
 | Context-Aware Ride Experience | Adapts app behavior based on user location, enabling dynamic route generation and personalized ride interaction | Context-Aware | Carlos Santoyo |
-| Smart Ride Urgency Indicator | Analyzes ride seat availability and classifies rides into urgency levels (Almost Full, Filling Fast, Available) to guide user decisions | Smart Feature | Carlos Santoyo |
-| Profile Smart Dashboard | Displays user profile information with support for caching, local storage, and performance measurement for load time comparison (BQ2) | Profile / Storage / Performance | Carlos Santoyo |
+| Smart Ride Urgency Indicator | Analyzes ride seat availability and classifies rides into urgency levels (Almost Full, Filling Fast, Available) to guide user decisions | Rides | Carlos Santoyo |
 
 
 ---
