@@ -258,14 +258,15 @@ Firestore collection `analytics_cache`, document `topZones`. Fields used:
 
 **Tools used:**
 
-| Tool | Purpose |
-|------|---------|
-| `async/await` + `Task {}` | Bridges callback-based Firebase services into structured concurrency; used across all data-layer calls |
-| `withCheckedContinuation` | Wraps legacy completion-handler APIs (CloudFunctionsService, FirestoreService) into `async` functions without rewriting the service layer |
-| `async let` | Fires multiple independent Firebase calls simultaneously and waits for all to finish in a single `await` |
-| `@MainActor` / `await MainActor.run {}` | Guarantees UI-bound `@Published` properties are always mutated on the main thread from async contexts |
-| `context.perform {}` | Executes CoreData reads/writes on the correct context thread (background for writes, view context for reads) |
-| `DispatchQueue.main.async` | Used in Firestore real-time listener callbacks (pre-async code paths that deliver on background threads) |
+| Tool | Purpose | Author |
+|------|---------|---------|
+| `async/await` + `Task {}` | Bridges callback-based Firebase services into structured concurrency; used across all data-layer calls | Edward Camilo Sánchez |
+| `withCheckedContinuation` | Wraps legacy completion-handler APIs (CloudFunctionsService, FirestoreService) into `async` functions without rewriting the service layer | Edward Camilo Sánchez |
+| `async let` | Fires multiple independent Firebase calls simultaneously and waits for all to finish in a single `await` | Edward Camilo Sánchez |
+| `@MainActor` / `await MainActor.run {}` | Guarantees UI-bound `@Published` properties are always mutated on the main thread from async contexts | Edward Camilo Sánchez |
+| `context.perform {}` | Executes CoreData reads/writes on the correct context thread (background for writes, view context for reads) | Edward Camilo Sánchez |
+| `DispatchQueue.main.async` | Used in Firestore real-time listener callbacks (pre-async code paths that deliver on background threads) | Edward Camilo Sánchez |
+| `async let` + `withTaskGroup` | Used in Community View to load the profile progress and the leaderboard's data simultaneously | Juan Sebastian Ojeda Romero |
 
 ---
 
@@ -396,6 +397,43 @@ func fetchRides() async -> [Ride] {
 ```
 All CoreData writes use `newBackgroundContext()` to avoid blocking the main thread. All reads use the view context via `context.perform {}`, which dispatches to the context's own serial queue. `automaticallyMergesChangesFromParent = true` on the view context ensures background saves surface to the UI automatically.
 
+### 7. `async let` + `withTaskGroup`
+
+```swift
+Task {
+        isLoading = true
+        defer { isLoading = false }
+
+        guard let userId = Auth.auth().currentUser?.uid else { return }
+
+        async let profileTask: UserGamification? = fetchProfileAsync(userId: userId)
+        async let leaderboardTask: [UserGamification] = fetchLeaderboardAsync()
+
+        let (profile, leaderboard) = await (profileTask, leaderboardTask)
+
+        self.gamification = profile
+        self.topPlayers = leaderboard
+    }
+```
+```swift
+func fetchProfileAsync(userId: String) async -> UserGamification? {
+    await withCheckedContinuation { cont in
+        facade.fetchGamificationProfile(userId: userId) { profile in
+            cont.resume(returning: profile)
+        }
+    }
+}
+
+func fetchLeaderboardAsync() async -> [UserGamification] {
+    await withCheckedContinuation { cont in
+        facade.fetchLeaderboard { players in
+            cont.resume(returning: players)
+        }
+    }
+}
+```
+It runs profile and leaderboard loading in parallel, waits for both results, and then safely updates the UI state on the main thread.
+
 ---
 
 **Why:**
@@ -406,6 +444,8 @@ All CoreData writes use `newBackgroundContext()` to avoid blocking the main thre
 - **`@MainActor` + `await MainActor.run`:** SwiftUI requires `@Published` mutations on the main thread. Using `@MainActor` at the declaration level is safer than scattering `DispatchQueue.main.async` blocks, which can be forgotten.
 - **Background CoreData contexts:** CoreData's `NSPersistentContainer` is not thread-safe by default. Writes on background contexts prevent UI freezes during batch operations (e.g., `NSBatchDeleteRequest` on hundreds of cached rides).
 **Author:** Camilo Sanchez
+- **`async let` + `withTaskGroup`:** reduces perceived latency and keeps the community view responsive by fetching independent gamification data concurrently instead of sequentially.
+**Author:** Juan Sebastian Ojeda Romero
 ---
 
 ### Flutter (Dart)
@@ -605,6 +645,49 @@ The widget rebuilds automatically every 15 minutes without any user interaction 
 - `Services/SessionManager.swift` — all read/write logic for `UserDefaults`; exposes `isLoggedIn` and `isRestoring` as `@Published` properties
 
 **Author:** Camilo Sanchez
+
+
+---
+
+### Preferences / UserDefaults (5 pts)
+
+**Technology:** UserDefaults + Codable (JSONEncoder/JSONDecoder), con metadata de invalidación por hash/timestamp.
+
+**What is stored:**
+
+| Key | Type | Value |
+|-----|------|-------|
+| `cachedGamificationProfile` | `JSON` | Full UserGamification object for the current user |
+| `cachedLeaderboard` | `JSON` | Players List |
+| `gamificationCacheTimestamp` | `Double` | Unix timestamp of last profile write |
+| `gamificationCacheMetadata` | `JSON` | { profileHash, leaderboardHash, profileTimestamp, leaderboardTimestamp, version } |
+
+**When used:**
+Profile data:
+
+- Read path (offline-first): when loading profile, if memory cache is empty or network fails, cachedGamificationProfile is used.
+- Write path (online success): when Cloud Functions returns fresh profile data, it is persisted to UserDefaults.
+- No-auth fallback: if no authenticated user is available, local profile cache is attempted before failing.
+
+Leaderboard data:
+
+- Read path (offline-first): when loading leaderboard, if memory cache is empty or network fails, cachedLeaderboard is used.
+- Write path (online success): every successful leaderboard response updates UserDefaults.
+- Smart invalidation (hash + timestamp):
+
+TTL check: profileTimestamp and leaderboardTimestamp validate freshness (1 hour).
+- Change detection: new SHA-256 hash is compared with stored hash to avoid unnecessary UI refreshes and writes.
+- On valid cache: network call is skipped.
+- On stale cache: cloud fetch is executed, then local data and metadata are updated.
+
+**Files:**
+- `GamificationCacheManager.swift` — Handles UserDefaults persistence for profile and leaderboard data.
+- `GamificationCacheInvalidation.swift` — Handles SHA-256 hash calculation, metadata timestamps, and cache freshness/change validation.
+- `GamificationMemoryCache.swift` — Handles in-memory NSCache for fast runtime reads.
+- `GamificationViewModel.swift` — Orchestrates memory cache, local storage fallback, cloud fetch, and metadata updates.
+
+
+**Author:** Juan Sebastian Ojeda Romero
 
 
 ---
