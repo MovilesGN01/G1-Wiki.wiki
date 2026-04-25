@@ -7,7 +7,7 @@
 | Platform | Members |Repo |
 |----------|--------|--------|
 | iOS (Swift) | Edward Camilo Sánchez, Juan Sebastian Ojeda Romero, Carlos Santoyo |[repo ios](https://github.com/MovilesGN01/GN1-Swift.git)|
-| Flutter (Dart) | Andres Felipe Garcia ||
+| Flutter (Dart) | Andres Felipe Garcia, Daniel Alfonso Rudas ||[repo Android](https://github.com/MovilesGN01/GN1-Dart)||
 
 > ### Note on iOS Delivery
 > 
