@@ -1422,6 +1422,8 @@ Feature A and Feature B are both covered because this is the most critical drive
 - **Strategy:** Idempotent SyncManager triggered on screen appear. Rides are only deleted from CoreData after a confirmed Firebase success response. Failed pushes (still offline) are left in CoreData for the next attempt.
 - **Author:** Camilo Sanchez
 
+---
+
 ### Scenario 4 — Cold start offline: gamification restoration
  
 - **Description:** The user previously authenticated, closed the app, and reopens it fully offline (e.g., subway tunnel or underground parking), then opens Community/Profile.
