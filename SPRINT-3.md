@@ -240,12 +240,19 @@ Firestore collection `analytics_cache`, document `topZones`. Fields used:
 - Author: Andres Felipe Garcia
 
 #### BQ 2
-- Description:
+#### BQ 2 How does booking conversion behavior evolve over time (from ride view to reservation) and what factors influence whether a user completes a booking or abandons it?
+- Description: This question analyzes user behavior between viewing a ride (RideDetailsScreen) and completing a reservation (MyBookings). It helps identify friction points in the booking flow, such as low conversion rates, delays in confirmation, or abandonment patterns.
 - Data Source:
-- Pipeline:
-- Visualization:
-- Author:
-
+    - rideViews (or analytics of RideDetailsScreen interactions)
+    - rideRequests (core for MyBookings)
+    - rides
+- Pipeline: Hybrid
+    -Firestore (rideViews, rideRequests) → BigQuery via Firebase Extension
+    -BigQuery SQL View joins views and bookings to create bq14_booking_conversion
+    -Compute metrics: conversion rate, drop-off rate, avg time to book, status distribution
+    -Scheduled query updates results daily
+- Visualization: Looker Studio dashboard displays booking funnel (views to bookings), KPI cards (conversion rate, drop-off rate, avg time to book), time series of conversion trends, and booking status distribution.
+- Author: Daniel Rudas 
 ---
 
 ## 5. Multi-threading / Concurrency Strategy
