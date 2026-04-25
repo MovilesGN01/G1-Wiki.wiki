@@ -907,3 +907,12 @@ Feature A and Feature B are both covered because this is the most critical drive
   7. Profile, Community, and chatbot history remain visible from in-memory or SQLite data.
 - **On reconnect:** All pending operations sync. All caches refresh. Banners disappear.
 - **Strategy:** Session persistence (SharedPreferences) + online-first with SQLite fallback across the full navigation graph.
+
+
+
+
+## 11. Ethics video
+
+In this video, we analyze the ethical implications and social impact of our project.
+
+* **Video Link:** [Watch the Ethics Reflection Video](https://canva.link/npeip6r9m7zz0e6)
