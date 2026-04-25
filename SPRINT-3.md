@@ -6,14 +6,29 @@
 
 | Platform | Members |Repo |
 |----------|--------|--------|
-| iOS (Swift) | Edward Camilo Sánchez, Juan Sebastian Ojeda Romero, |[repo ios](https://github.com/MovilesGN01/GN1-Swift.git)|
+| iOS (Swift) | Edward Camilo Sánchez, Juan Sebastian Ojeda Romero, Carlos Santoyo |[repo ios](https://github.com/MovilesGN01/GN1-Swift.git)|
 | Flutter (Dart) | Andres Felipe Garcia ||
+
+> ### Nota sobre la distribución en Firebase
+> 
+> No fue posible cargar el archivo .ipa a Firebase App Distribution debido a las limitaciones de firma de la cuenta gratuita de Apple Developer. Por lo tanto, la entrega se centrará en el código fuente.
+> 
+> En caso de requerir una validación técnica, se puede coordinar una demostración en vivo o proporcionar alternativas de revisión del funcionamiento de la app.
 
 ---
 
 ## 2. Sprint Overview
 
-Brief description of the functionalities implemented in this sprint.
+In this sprint, we focused on implementing connectivity, data management, and analytics capabilities for the application.
+
+Key functionalities include:
+- Integration of Firestore with BigQuery using Firebase Extensions to enable real-time data streaming.
+- Implementation of an analytics pipeline based on raw API logs (`api_logs`), allowing dynamic computation of performance metrics.
+- Creation of a BigQuery view (`api_logs_clean`) to transform nested JSON data into structured fields and adjust timestamps to the local timezone (America/Bogota).
+- Development of a dashboard in Looker Studio to visualize chatbot performance, including response time, failure rate, and usage patterns across different hours of the day.
+- Application of online-first and eventual consistency strategies to ensure data synchronization and reliability.
+
+These features provide a complete end-to-end pipeline from data generation in the app to real-time analytics and visualization.
 
 ---
 
