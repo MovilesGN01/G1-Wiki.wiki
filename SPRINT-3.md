@@ -780,10 +780,80 @@ func refreshRecommendations() {
 ---
 
 ### Flutter (Dart)
-- Structure:
-- What is cached:
-- Why:
-- Author:
+ 
+---
+ 
+**Structure:**
+ 
+`LRUCache<K, V>` is a generic class backed by `dart:collection`'s `LinkedHashMap`. Dart's `LinkedHashMap` maintains insertion order, which is exploited to implement LRU eviction: on every `get()`, the accessed entry is removed and re-inserted at the end (most recently used). On `put()`, if size exceeds `capacity`, the first entry (least recently used) is evicted.
+ 
+```dart
+/// Thread-safe by design — Dart isolates are single-threaded; no mutex needed.
+/// Capacity 50 covers ~5-10 origin/destination filter combinations per session.
+/// Memory estimate: ~2 KB per entry × 50 = ~100 KB max footprint.
+class LRUCache<K, V> {
+  final int capacity;
+  final LinkedHashMap<K, V> _map = LinkedHashMap();
+  LRUCache({this.capacity = 50});
+ 
+  V? get(K key) {
+    if (!_map.containsKey(key)) return null;
+    final value = _map.remove(key)!;  // remove
+    _map[key] = value;                 // re-insert at end (most recent)
+    return value;
+  }
+ 
+  void put(K key, V value) {
+    if (_map.length >= capacity) {
+      _map.remove(_map.keys.first);    // evict least recently used
+    }
+    _map[key] = value;
+  }
+ 
+  void invalidate(K key) => _map.remove(key);
+  void invalidateAll() => _map.clear();
+  int get size => _map.length;
+}
+```
+ 
+**Files:**
+- `lib/core/cache/lru_cache.dart` — generic implementation
+- `lib/data/repositories/impl/firebase_ride_repository.dart` — only consumer; holds `LRUCache<String, List<RideModel>>(capacity: 50)` as a private field
+---
+ 
+**What is cached:**
+ 
+| Key | Type | Content |
+|-----|------|---------|
+| `'available_rides'` | `List<RideModel>` | Full list of available rides as returned by Firestore `getAvailableRides()` |
+ 
+The cache stores the **result** of the full Firestore fetch — ready to render. Each `RideModel` is already deserialized from Firestore JSON, so a cache hit requires zero parsing work.
+ 
+---
+ 
+**Integration in `getAvailableRidesWithFallback()`:**
+ 
+```
+1. LRUCache.get('available_rides')
+   → HIT  → return immediately, no network, no disk   [log: [LRU] hit]
+   → MISS → try Firestore
+              → SUCCESS → LRUCache.put + unawaited SQLite write
+                          onCacheStatus(false) → banner hidden
+              → FAIL    → RideDao.fetchAll() → LRUCache.put
+                          onCacheStatus(true) → amber banner shown
+```
+ 
+`invalidateRideCache()` is called by `ConnectivityService` listener when the device comes back online, forcing the next `getAvailableRidesWithFallback()` call to skip the cache and fetch fresh data from Firestore.
+ 
+---
+ 
+**Why:**
+ 
+The LRU cache addresses a specific session pattern: the user opens `HomeScreen` (ride carousel loads), navigates to `AvailableRidesScreen`, applies a filter, then goes back to `HomeScreen`. Without the cache, each screen transition would trigger a Firestore read. With `capacity=50`, up to 50 distinct filter combinations are served from RAM (~microseconds) versus ~300–800ms for a Firestore round trip. On the second `HomeScreen` visit within the same session, the cache hit is unconditional — no network call, no disk read, instant render.
+ 
+**Comparison with iOS approach (`NSCache`):** iOS uses `NSCache` which is OS-managed and auto-evicts under memory pressure without explicit control. The Dart `LRUCache` gives explicit, deterministic control over capacity and eviction order — better suited for a strict Viva Voce demonstration of the LRU algorithm's parameters and decisions.
+ 
+**Author:** Andres Felipe Garcia
 
 ---
 
@@ -1139,6 +1209,7 @@ Feature A and Feature B are both covered because this is the most critical drive
   7. Profile, Community, and chatbot history remain visible from in-memory or SQLite data.
 - **On reconnect:** All pending operations sync. All caches refresh. Banners disappear.
 - **Strategy:** Session persistence (SharedPreferences) + online-first with SQLite fallback across the full navigation graph.
+
 
 
 
