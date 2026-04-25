@@ -161,10 +161,55 @@ Juan Sebastian Ojeda Romero
 
 ### Flutter (Dart)
 
-#### BQ 13
-- Description:
-- Data Source:
-- Pipeline:
+### BQ 13
+
+**Business Question:**
+What are the peak demand corridors (origin zones) with the highest concentration 
+of ride requests per week, and which zones could be packaged as route optimization 
+intelligence for TransMilenio's feeder bus network?
+
+**Description:**
+This question identifies which origin zones generate the most ride requests on 
+UniRide, revealing unmet or high-demand corridors that public transit operators 
+like TransMilenio could use to plan new feeder bus routes. The answer is an 
+aggregated ranking of zones by request volume, updated daily via a scheduled 
+Cloud Function. It belongs to Type 4 because the users who generate this data 
+receive no direct benefit — the output is a data product valuable to a third 
+party (TransMilenio) for infrastructure planning.
+
+**Data Source:**
+Firestore collection `analytics_cache`, document `topZones`. Fields used:
+- `Zones.Chapinero` — total ride requests originating from Chapinero
+- `Zones.Usaquen` — total ride requests originating from Usaquen
+- `Zones.Suba` — total ride requests originating from Suba
+- `mostDemandedZone` — name of the zone with highest request volume
+- `leastDemandedZone` — name of the zone with lowest request volume
+- `updatedAt` — timestamp of last aggregation
+
+**Pipeline:**
+- **Type:** Batch
+- **Frequency:** On-demand via `calculateTopZones` callable Cloud Function
+  (v2, us-central1), triggered manually or scheduled
+- **Steps:**
+  1. `calculateTopZones` Cloud Function reads the `rideRequests` collection 
+     in Firestore, groups documents by origin zone, and counts total requests 
+     per zone.
+  2. Results are written to `analytics_cache/topZones` in Firestore.
+  3. The Firebase Extension **Stream Firestore to BigQuery** 
+     (`firestore-bigquery-export`, instance `firestore-bigquery-export-pxhe`) 
+     automatically streams every write on the `analytics_cache` collection 
+     to BigQuery dataset `firestore_export`, table `topZones_raw_changelog` 
+     and view `topZones_raw_latest`.
+  4. A BigQuery SQL view `bq13_zones_unpivot` transforms the columnar data 
+     (one column per zone) into a row-per-zone structure using `UNPIVOT`, 
+     making it compatible with Looker Studio chart dimensions.
+  5. Looker Studio connects directly to `bq13_zones_unpivot` via the native 
+     BigQuery connector and renders the dashboard in real time.
+
+- **Why Batch:** Zone demand aggregation is a historical metric that 
+  accumulates over days and weeks. Running this computation on every user 
+  request would be wasteful. A batch update on demand is sufficient for 
+  the intended use case (weekly report to TransMilenio).
 - Visualization: [DashBoard](https://datastudio.google.com/reporting/73dd4f85-f100-45fe-9abf-ce1ea04522da)
 - Author: Andres Felipe Garcia
 
