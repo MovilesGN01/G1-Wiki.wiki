@@ -9,11 +9,13 @@
 | iOS (Swift) | Edward Camilo Sánchez, Juan Sebastian Ojeda Romero, Carlos Santoyo |[repo ios](https://github.com/MovilesGN01/GN1-Swift.git)|
 | Flutter (Dart) | Andres Felipe Garcia ||
 
-> ### Nota sobre la distribución en Firebase
+> ### Note on Firebase Distribution
 > 
-> No fue posible cargar el archivo .ipa a Firebase App Distribution debido a las limitaciones de firma de la cuenta gratuita de Apple Developer. Por lo tanto, la entrega se centrará en el código fuente.
+> It was not possible to upload the .ipa file to Firebase App Distribution due to the signing limitations of the free Apple Developer account. Consequently, the installer is not included in this repository.
 > 
-> En caso de requerir una validación técnica, se puede coordinar una demostración en vivo o proporcionar alternativas de revisión del funcionamiento de la app.
+> **Validation Alternatives:**
+> * Running the source code directly in Xcode.
+> * Coordinating a live demo or providing a screen recording if a functional review is required.
 
 ---
 
