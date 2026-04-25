@@ -411,10 +411,129 @@ All CoreData writes use `newBackgroundContext()` to avoid blocking the main thre
 ---
 
 ### Flutter (Dart)
-- Tools used:
-- Where applied:
-- Why:
-- Author:
+ 
+**Tools used:**
+ 
+| Tool | Purpose |
+|------|---------|
+| `Future + callback` (`.then().catchError()`) | Legacy pattern demonstrated in `OpenMeteoRepository.fetchCurrentWithCallback()`; called at boot as fire-and-forget to show the pattern's evolution |
+| `Future + async/await` | All repository and ViewModel methods: `loadWeather()`, `loadAvailableRides()`, `getAvailableRidesWithFallback()`, `signIn()`, `registerUser()`, `createRide()` |
+| `StreamController.broadcast()` + `Timer.periodic` | `WeatherViewModel.weatherStream` emits a new `WeatherData` every 15 minutes without user interaction; consumed by `_WeatherChip` via `StreamBuilder` |
+| `unawaited()` | SQLite background writes (`_dao.insertOrReplaceAll`) and cache cleanup (`deleteExpiredRides`, `deleteStaleRides`) run without blocking the UI thread |
+ 
+---
+ 
+**Where applied:**
+ 
+### 1. `OpenMeteoRepository.fetchCurrentWithCallback` — Future + callback
+ 
+```dart
+// Demonstrates the legacy callback pattern (then/catchError)
+// Called once at app boot as a fire-and-forget demo
+void fetchCurrentWithCallback({
+  required void Function(WeatherData data) onSuccess,
+  required void Function(Object error) onError,
+}) {
+  getCurrentWeather()
+    .then(onSuccess)
+    .catchError(onError);
+}
+```
+ 
+Called in `main.dart` as:
+ 
+```dart
+OpenMeteoRepository().fetchCurrentWithCallback(
+  onSuccess: (data) => debugPrint('[Boot] Weather: ${data.description}'),
+  onError: (e) => debugPrint('[Boot] Weather failed: $e'),
+);
+```
+ 
+This call's result is intentionally discarded — it exists to demonstrate the pattern alongside the modern `async/await` variant in the same codebase.
+ 
+---
+ 
+### 2. `WeatherViewModel.loadWeather` + `getAvailableRidesWithFallback` — Future + async/await
+ 
+```dart
+Future<void> loadWeather() async {
+  _isLoading = true;
+  notifyListeners();
+  try {
+    _weather = await _repository.getCurrentWeather(); // awaits HTTP call
+    _weatherController?.add(_weather!);              // emits to stream
+    await _saveWeatherToPrefs(_weather!);             // persists to prefs
+  } catch (e) {
+    final saved = await _loadWeatherFromPrefs();      // offline fallback
+    if (saved != null) {
+      _weather = saved;
+      _weatherController?.add(_weather!);
+    }
+  } finally {
+    _isLoading = false;
+    notifyListeners();
+  }
+}
+```
+ 
+The `async/await` pattern makes the try/catch/finally flow readable as a straight sequence. All three paths (success, prefs fallback, default) are explicit.
+ 
+---
+ 
+### 3. `WeatherViewModel.startAutoRefresh` — Stream via `StreamController.broadcast` + `Timer.periodic`
+ 
+```dart
+// Field
+final StreamController<WeatherData>? _weatherController =
+    StreamController<WeatherData>.broadcast();
+ 
+// Getter consumed by StreamBuilder in _WeatherChip
+Stream<WeatherData> get weatherStream => _weatherController!.stream;
+ 
+// Auto-refresh — called in HomeScreen.initState
+void startAutoRefresh({
+  Duration interval = const Duration(minutes: 15),
+}) {
+  _refreshTimer?.cancel();
+  _refreshTimer = Timer.periodic(interval, (_) {
+    debugPrint('[Weather] auto-refresh triggered');
+    loadWeather(); // emits to stream on success
+  });
+}
+ 
+// Cleanup
+@override
+void dispose() {
+  _refreshTimer?.cancel();
+  _weatherController?.close();
+  super.dispose();
+}
+```
+ 
+`_WeatherChip` listens with:
+ 
+```dart
+StreamBuilder<WeatherData>(
+  stream: context.read<WeatherViewModel>().weatherStream,
+  initialData: context.read<WeatherViewModel>().weather,
+  builder: (context, snapshot) {
+    final weather = snapshot.data;
+    // renders chip using weather.temperature, weather.description, etc.
+  },
+)
+```
+ 
+The widget rebuilds automatically every 15 minutes without any user interaction or explicit `notifyListeners()` call.
+ 
+---
+ 
+**Why:**
+ 
+- **`Future + callback` is shown alongside `async/await`** to demonstrate the evolution of the pattern in Dart. Both exist in the codebase so the Viva Voce can show the contrast: the callback version requires nested `.then()` chains; `async/await` reads as sequential, imperative code.
+- **`Stream` over repeated `notifyListeners()`:** The weather chip needs to update itself on a timer. Using `notifyListeners()` would rebuild the entire `HomeScreen` subtree. A `StreamBuilder` scoped to the chip rebuilds only the chip widget — more efficient and semantically correct.
+- **`broadcast()` over single-subscription:** `broadcast()` allows multiple listeners (e.g., `StreamBuilder` in the chip plus the `ConnectivityService` listener in `RideViewModel`). A single-subscription stream would throw an error if listened to twice.
+- **`unawaited()` for background writes:** SQLite cache writes and cleanup are side effects that must not block the UI response. `unawaited()` makes the intent explicit and suppresses the Dart linter warning for ignored futures.
+**Author:** Andres Felipe Garcia
 
 ---
 
