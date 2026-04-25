@@ -533,6 +533,7 @@ The widget rebuilds automatically every 15 minutes without any user interaction 
 - **`Stream` over repeated `notifyListeners()`:** The weather chip needs to update itself on a timer. Using `notifyListeners()` would rebuild the entire `HomeScreen` subtree. A `StreamBuilder` scoped to the chip rebuilds only the chip widget — more efficient and semantically correct.
 - **`broadcast()` over single-subscription:** `broadcast()` allows multiple listeners (e.g., `StreamBuilder` in the chip plus the `ConnectivityService` listener in `RideViewModel`). A single-subscription stream would throw an error if listened to twice.
 - **`unawaited()` for background writes:** SQLite cache writes and cleanup are side effects that must not block the UI response. `unawaited()` makes the intent explicit and suppresses the Dart linter warning for ignored futures.
+
 **Author:** Andres Felipe Garcia
 
 ---
@@ -611,10 +612,58 @@ The widget rebuilds automatically every 15 minutes without any user interaction 
 ---
 
 ### Flutter (Dart)
-- Technology:
-- What is stored:
-- When used:
-- Author:
+ 
+---
+ 
+### BD Local Relacional — SQLite via `sqflite` (10 pts)
+ 
+**Technology:** `sqflite` package + `path_provider` for the database file path. Singleton `DatabaseHelper` manages the connection.
+ 
+**What is stored:**
+ 
+| Table | Fields | Purpose |
+|-------|--------|---------|
+| `rides` | `id, driver_id, driver_name, driver_rating, driver_gender, origin, destination, zone, departure_time (ms), seats_available, status, price, punctuality_rate, cached_at (ms)` | Ride list cache for passenger read + offline write buffer for driver (`status = 'pending'`) |
+| `pending_operations` | `id, type, payload (JSON), created_at (ms), retry_count` | Write buffer for offline actions: `reserve_ride`, `create_ride`, `submit_rating` |
+ 
+**When used:**
+ 
+*`rides` table:*
+- **Cache write:** every successful Firestore fetch calls `RideDao.insertOrReplaceAll(rides)` via `unawaited()` in background — batch insert using `sqflite` `batch()` for performance.
+- **Cache read (fallback):** when `getAvailableRides()` throws a network exception, `RideDao.fetchAll()` serves the last known list. The result is also placed in the LRU cache for session reuse.
+- **Expiry — by departure time:** `deleteExpiredRides()` removes rows where `departure_time < now()` at every app start. Past rides are never useful again.
+- **Expiry — by staleness:** `deleteStaleRides(maxAge: 6h)` removes rows where `cached_at < now() - 6h` at every app start. Forces a fresh Firestore fetch after extended periods, preventing outdated seat counts.
+- **Driver pending path:** when `createRide` CF fails offline, a row is inserted with `status = 'pending'`. `MyRidesScreen` reads these rows and shows an orange "Pending" badge. `SyncManager.processPending()` deletes the row on confirmed Firebase success.
+*`pending_operations` table:*
+- **Enqueue:** `SyncManager.enqueue(type, payloadJson)` inserts a row. Called when `reserve_ride`, `create_ride`, or `submit_rating` fails while offline.
+- **Process:** `SyncManager.processPending()` is triggered by `ConnectivityService.onStatusChanged` when the device goes online. Each row is executed; on success the row is deleted; on failure `retry_count` is incremented (max 3, then discarded).
+- **Expiry guard for `create_ride`:** if `departureTime` in the payload has already passed at sync time, the row is discarded with a SnackBar notification.
+**Files:**
+- `lib/core/db/database_helper.dart` — singleton, lazy-init, schema creation, versioning
+- `lib/core/db/entities/ride_entity.dart` — `RideModel ↔ Map<String,dynamic>` mapping; `hasRainForecast` always `false` from DB (runtime-only field)
+- `lib/core/db/daos/ride_dao.dart` — `insertOrReplaceAll`, `fetchAll`, `count`, `deleteAll`, `deleteExpiredRides`, `deleteStaleRides`
+- `lib/core/connectivity/sync_manager.dart` — `enqueue`, `processPending`, retry logic
+---
+ 
+### Preferences / SharedPreferences (5 pts)
+ 
+**Technology:** `shared_preferences` package (key-value, survives app termination)
+ 
+**What is stored:**
+ 
+| Key | Type | Value |
+|-----|------|-------|
+| `session_user_id` | `String` | Firebase UID of authenticated user; enables cold-start session restoration |
+| `last_weather_json` | `String` | Last successful `WeatherData` serialized as JSON (`temperature`, `description`, `willRainSoon`, `precipitationProbability`) |
+ 
+**When used:**
+- **`session_user_id`:** written after `signIn()` and `registerUser()` succeed. Read in `main.dart` — if present, `AuthViewModel` skips `LoginScreen` and navigates to `/home` directly. Cleared on logout.
+- **`last_weather_json`:** written by `WeatherViewModel._saveWeatherToPrefs()` after every successful Open-Meteo API call. Read in the `catch` block of `loadWeather()` — if Firestore fails offline, the last known weather is shown in the chip instead of `WeatherData.defaultData` (which shows 20°C hardcoded). This ensures the chip always shows real historical data when available.
+**Files:**
+- `lib/features/home/weather_viewmodel.dart` — `_saveWeatherToPrefs()`, `_loadWeatherFromPrefs()`
+- `main.dart` — reads `session_user_id` on cold start for session restoration
+
+**Author:** Andres Felipe Garcia
 
 ---
 
