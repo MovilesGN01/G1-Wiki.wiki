@@ -41,6 +41,12 @@ This wiki contains all deliverables for the ISIS-3510 Mobile App Development cou
 
 
 ---
+### Sprint 3 – App implementation
+
+[📋 Go to Sprint 3 Deliverable](SPRINT-3)
+
+
+---
 
 ## Team Members
 - Andres Felipe Garcia
