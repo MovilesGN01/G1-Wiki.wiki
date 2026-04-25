@@ -1154,6 +1154,8 @@ The LRU cache addresses a specific session pattern: the user opens `HomeScreen` 
 - **Sync:** `SyncManager.syncPendingRides()` triggered by `DriverRidesViewModel.startListening()` on every screen appear. Each pending ride is pushed via `CloudFunctionsService.createRide`; deleted from CoreData only on confirmed success.
 - **Author:** Camilo Sanchez
 
+
+
 ---
 
 #### View 3 — CreateRideView
@@ -1174,6 +1176,27 @@ The LRU cache addresses a specific session pattern: the user opens `HomeScreen` 
 - **Data source:** Online → Firebase (`user_analytics` + `rides` collections). Session cache → `CacheService` (NSCache, RAM only).
 - **Sync:** N/A — read-only view. Cache is invalidated explicitly via `refreshRecommendations()`.
 - **Author:** Camilo Sanchez
+
+---
+
+#### View 5 — CommunityView / My Profile tab
+
+- **Offline behavior:** Gamification profile is served immediately from cache with graceful degradation. `GamificationViewModel.loadGamificationProfile()` checks `GamificationMemoryCache` first and then `UserDefaults` via `GamificationCacheManager.loadCachedProfile()`. If there is no network, the last known level, points, streak, and badges remain visible; if no cached payload exists, the empty/default state is shown.
+- **Online behavior:** Community screen `onAppear` triggers profile loading. Fresh data is fetched from Cloud Functions (`getGamificationProfile`) through `AppFacade.fetchGamificationProfile`, rendered in `profileContent`, and persisted across all cache layers (memory + UserDefaults + metadata).
+- **Data source:** Online -> Cloud Functions (`getGamificationProfile`). Offline -> `GamificationMemoryCache` + UserDefaults (`cachedGamificationProfile`).
+- **Sync:** On each screen appear, profile load runs again; stale cache triggers cloud fetch, hash comparison prevents unnecessary UI updates, and metadata timestamps/hashes are refreshed only when data changes.
+- **Author:** Juan Sebastian Ojeda Romero
+
+---
+
+#### View 6 — CommunityView / Leaderboard tab
+
+- **Offline behavior:** Leaderboard tab serves cached rankings without blocking UI. `GamificationViewModel.loadTopPlayers()` checks `GamificationMemoryCache` first and then `UserDefaults` via `GamificationCacheManager.loadCachedLeaderboard()`. If network fails, cached rows remain visible; if no cache exists, the fallback message "Leaderboard coming soon" is displayed.
+- **Online behavior:** Community screen `onAppear` also loads leaderboard data. Fresh ranking data is fetched from Cloud Functions (`getLeaderboard`) through `AppFacade.fetchLeaderboard`, then rendered and persisted in memory + UserDefaults + metadata.
+- **Data source:** Online -> Cloud Functions (`getLeaderboard`). Offline -> `GamificationMemoryCache` + UserDefaults (`cachedLeaderboard`).
+- **Sync:** On each screen appear (or after reconnect), leaderboard load runs again; stale cache triggers cloud fetch, hash comparison avoids unnecessary redraws, and metadata is updated only on real payload changes.
+- **Author:** Juan Sebastian Ojeda Romero
+
 
 ### Flutter (Dart)
  
@@ -1399,6 +1422,21 @@ Feature A and Feature B are both covered because this is the most critical drive
 - **Strategy:** Idempotent SyncManager triggered on screen appear. Rides are only deleted from CoreData after a confirmed Firebase success response. Failed pushes (still offline) are left in CoreData for the next attempt.
 - **Author:** Camilo Sanchez
 
+### Scenario 4 — Cold start offline: gamification restoration
+ 
+- **Description:** The user previously authenticated, closed the app, and reopens it fully offline (e.g., subway tunnel or underground parking), then opens Community/Profile.
+- **Step-by-step:**
+    1. `CommunityView.onAppear` triggers `GamificationViewModel.loadGamificationProfile()` and `loadTopPlayers()`.
+    2. `loadGamificationProfile()` checks L1 memory cache first (`GamificationMemoryCache`). On cold start, memory is empty.
+    3. It falls back to L2 local storage (`GamificationCacheManager.loadCachedProfile()` from `UserDefaults`) and renders the last known gamification profile immediately.
+    4. `loadTopPlayers()` follows the same pattern: memory miss, then `loadCachedLeaderboard()` from `UserDefaults`.
+    5. Smart invalidation (`GamificationCacheInvalidation`) checks hash/timestamp metadata (`isProfileCacheValid`, `isLeaderboardCacheValid`) to decide whether cloud refresh is required.
+    6. Because the device is offline, cloud calls fail; UI keeps the cached profile/leaderboard without crashing.
+    7. Profile widgets (level, points, streak, badges) and leaderboard remain visible using cached data.
+- **On reconnect:** Fresh profile and leaderboard are fetched from Cloud Functions; hashes are compared; caches (memory + UserDefaults + metadata) are updated only when data changes.
+- **Strategy:** Multi-layer cache (NSCache + UserDefaults) + hash/timestamp smart invalidation for resilient eventual connectivity in gamification.
+
+**Author:** Juan Sebastian Ojeda Romero
 
 ### Flutter (Dart)
  
