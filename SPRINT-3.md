@@ -865,6 +865,166 @@ func refreshRecommendations() {
 }
 ```
 **Author:** Camilo Sácnhez
+
+### In-Memory Cache — NSCache for Recommendations
+
+`CacheService` is a singleton that wraps `NSCache<NSString, NSArray>`.
+`NSCache` is a thread-safe, in-memory dictionary managed by the OS, and it auto-evicts entries under memory pressure.
+
+```swift
+final class CacheService {
+    static let shared = CacheService()
+
+    private let rideCache = NSCache<NSString, NSArray>()
+
+    private init() {
+        rideCache.countLimit = 100
+        rideCache.totalCostLimit = 5 * 1024 * 1024  // 5 MB
+    }
+
+    func rides(forKey key: String) -> [Ride]? {
+        rideCache.object(forKey: key as NSString) as? [Ride]
+    }
+
+    func setRides(_ rides: [Ride], forKey key: String) {
+        rideCache.setObject(rides as NSArray, forKey: key as NSString)
+    }
+
+    func invalidate(forKey key: String) {
+        rideCache.removeObject(forKey: key as NSString)
+    }
+
+    func invalidateAll() {
+        rideCache.removeAllObjects()
+    }
+}
+```
+
+**Files:**
+- `GN1Swift/Services/CacheService.swift` — owns the `NSCache` instance and exposes read/write/invalidation.
+- `GN1Swift/ViewModels/RecommendationsViewModel.swift` — consumes the cache in `loadRecommendations()`.
+
+---
+
+### In-Memory Cache — NSCache for Gamification
+
+`GamificationMemoryCache` is a singleton that keeps gamification payloads in memory for instant reads.
+It uses two `NSCache` instances: one for profile objects and one for leaderboard/badges arrays.
+
+```swift
+class GamificationMemoryCache {
+    static let shared = GamificationMemoryCache()
+
+    private let cache = NSCache<NSString, CachedGamificationObject>()
+    private let leaderboardCache = NSCache<NSString, NSArray>()
+
+    init() {
+        cache.totalCostLimit = 50 * 1024 * 1024
+        cache.countLimit = 100
+
+        leaderboardCache.totalCostLimit = 20 * 1024 * 1024
+        leaderboardCache.countLimit = 10
+    }
+}
+```
+
+**Files:**
+- `GN1Swift/Services/GamificationMemoryCache.swift` — memory cache API for profile, leaderboard, and badges.
+- `GN1Swift/ViewModels/GamificationViewModel.swift` — first cache lookup layer in profile/leaderboard loading.
+
+---
+
+### Local Storage — UserDefaults for Gamification
+
+`GamificationCacheManager` persists gamification data to disk with `UserDefaults` using `Codable`.
+This provides offline fallback even after app restart.
+
+```swift
+class GamificationCacheManager {
+    static let shared = GamificationCacheManager()
+
+    private let defaults = UserDefaults.standard
+    private let profileKey = "cachedGamificationProfile"
+    private let leaderboardKey = "cachedLeaderboard"
+    private let cacheTimestampKey = "gamificationCacheTimestamp"
+}
+```
+
+**What is stored:**
+
+| Key | Type | Content |
+|-----|------|---------|
+| `cachedGamificationProfile` | `Data` | Encoded `UserGamification` profile |
+| `cachedLeaderboard` | `Data` | Encoded `[UserGamification]` leaderboard |
+| `gamificationCacheTimestamp` | `TimeInterval` | Last write timestamp for profile cache |
+
+**Files:**
+- `GN1Swift/Services/GamificationCacheManager.swift` — UserDefaults read/write/clear for profile and leaderboard.
+- `GN1Swift/ViewModels/GamificationViewModel.swift` — disk fallback when memory/network is unavailable.
+
+---
+
+### Smart Invalidation — Hash + Timestamp Metadata
+
+`GamificationCacheInvalidation` tracks cache freshness and payload changes with SHA-256 hashes and timestamps.
+This avoids unnecessary network requests and unnecessary UI updates when data did not change.
+
+```swift
+struct GamificationCacheMetadata: Codable {
+    let profileHash: String?
+    let leaderboardHash: String?
+    let profileTimestamp: Double
+    let leaderboardTimestamp: Double
+    let version: Int = 1
+}
+```
+
+```swift
+func calculateHash<T: Encodable>(_ object: T) -> String {
+    let data = try JSONEncoder().encode(object)
+    let digest = SHA256.hash(data: data)
+    return digest.map { String(format: "%02hhx", $0) }.joined()
+}
+```
+
+**What is stored:**
+
+| Key | Type | Content |
+|-----|------|---------|
+| `gamificationCacheMetadata` | `Data` | Encoded metadata with `profileHash`, `leaderboardHash`, `profileTimestamp`, `leaderboardTimestamp`, `version` |
+
+**Files:**
+- `GN1Swift/Services/GamificationCacheInvalidation.swift` — hash generation, metadata persistence, TTL checks, change detection.
+- `GN1Swift/ViewModels/GamificationViewModel.swift` — uses `isProfileCacheValid`, `isLeaderboardCacheValid`, `hasProfileChanged`, `hasLeaderboardChanged`.
+
+---
+
+### Relational Local Cache — CoreData (Project-wide Offline Layer)
+
+The project also includes a relational local cache layer with CoreData for rides and passenger state.
+This is separate from gamification but part of the app caching/offline strategy.
+
+**Files:**
+- `GN1Swift/CoreData/PersistenceController.swift`
+- `GN1Swift/CoreData/RideLocalDataSource.swift`
+- `GN1Swift/CoreData/RideRepository.swift`
+- `GN1Swift/CoreData/PassengerCacheEntities.swift`
+- `GN1Swift/CoreData/RideEntity.swift`
+
+---
+
+### End-to-End Cache Flow for Gamification
+
+`GamificationViewModel` uses a 3-step strategy when loading profile and leaderboard:
+
+1. Try memory cache (`GamificationMemoryCache`) for instant UI data.
+2. Fallback to local storage (`GamificationCacheManager` / UserDefaults).
+3. Check invalidation metadata (`GamificationCacheInvalidation`):
+   - If cache is valid, skip network.
+   - If stale, fetch from cloud, compare hashes, and update all cache layers.
+
+**Author:** Juan Sebastian Ojeda Romero
+
 ---
 
 ### Flutter (Dart)
