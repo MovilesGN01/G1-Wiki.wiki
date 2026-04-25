@@ -106,11 +106,6 @@ These features provide a complete end-to-end pipeline from data generation in th
 | My Bookings Screen | Passenger's active and past ride requests from Firestore; offline shows SQLite `bookings` table with pending badge | Rides | Daniel Alfonso Rudas |
 | Active Ride Screen (Passenger) | Real-time Firestore listener on `rides/{id}`; freezes on last-known state when offline; panic button uses local notification (hardware, works offline) | Rides | Daniel Alfonso Rudas |
 | Rate Ride Sheet | Post-trip star rating popup; calls rating Cloud Function online; queues in `pending_operations` offline with duplicate-check on sync | Rides | Daniel Alfonso Rudas |
-| Create Ride Screen | Driver form (origin, destination, zone, departure time, seats, price COP); calls `createRide` CF; queues in `pending_operations` with expiry guard when offline | Driver | Andres Felipe Garcia |
-| My Rides Screen | Driver's posted rides from Firestore; SQLite fallback offline; pending rides show orange badge; navigates to Ride Requests per ride | Driver | Andres Felipe Garcia |
-| Ride Requests Screen | List of passengers who requested a ride; Accept/Reject disabled offline (requires live seat count); SQLite fallback for read | Driver | Andres Felipe Garcia |
-| Accept / Reject Sheet | Bottom sheet popup that calls `acceptRide` / `rejectRide` CF; blocked with error message when offline (no write queue — decision requires live seat count) | Driver | Andres Felipe Garcia |
-| Active Ride Screen (Driver) | Real-time listener shows confirmed passengers; Finish Ride calls `finishRide` CF; disabled offline to prevent partial completion | Driver | Andres Felipe Garcia |
 
 ---
 
