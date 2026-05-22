@@ -2,7 +2,7 @@
 
 ---
 
-## 1. Team Information
+# 1. Team Information
 
 | Platform | Members |Repo |
 |----------|--------|--------|
