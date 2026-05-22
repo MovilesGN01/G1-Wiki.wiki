@@ -1332,7 +1332,9 @@ WHERE event_name IN (
   - **34.69 MiB persistent heap is healthy** for an app with active Firestore listeners, NSCache, CoreData, and Combine pipelines running simultaneously.
 - **No optimization needed.** Memory footprint is within expected bounds; no leaks or abnormal retention detected.
 - **Files monitored:** `Services/AnalyticsCacheService.swift`, `ViewModels/AnalyticsDashboardViewModel.swift`
-- **Screenshots:** [Allocations timeline — gradual growth then plateau over 1m 12s; heap & anonymous VM summary showing 56.85 MiB persistent / 841.72 MiB total]
+- **Screenshots:** 
+<img width="1600" height="938" alt="image" src="https://github.com/user-attachments/assets/8b2978d4-4974-487a-9ea0-e4df80ad269e" />
+
 - **Author:** Camilo Sánchez
 
 ---
@@ -1351,7 +1353,9 @@ WHERE event_name IN (
   | `DynamicContainerInfo` max duration | **32.91 ms** |
   | Total SwiftUI updates | 317,005 |
 
-- **Screenshots:** [Before — Summary: Long Updates con _ConditionalContent expandido mostrando DynamicContainerInfo avg 5.41ms / max 32.91ms]
+- **Screenshots:** 
+<img width="1600" height="755" alt="image" src="https://github.com/user-attachments/assets/06a9fb8c-800e-4cc1-a945-a22e32077f83" />
+
 
 #### Optimization — RideCard extracted as a struct
 
@@ -1382,6 +1386,9 @@ WHERE event_name IN (
   | `RideCard` body max | N/A | 200.12 µs | — |
 
   SwiftUI now reports `RideCard` as `StaticBody<ViewBodyAccessor<RideCard>>` — confirming it treats the card as a stable diffable unit. Individual card bodies average **86 µs** instead of re-evaluating as part of the parent's full layout pass.
+
+<img width="1600" height="1016" alt="image" src="https://github.com/user-attachments/assets/a9bb8fb4-c907-431a-8457-3baf15241572" />
+
 
 - **Files:** `GN1Swift/Views/RidesView.swift`
 - **Author:** Camilo Sánchez
