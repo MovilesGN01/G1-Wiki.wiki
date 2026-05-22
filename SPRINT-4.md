@@ -1387,8 +1387,9 @@ WHERE event_name IN (
 
   SwiftUI now reports `RideCard` as `StaticBody<ViewBodyAccessor<RideCard>>` — confirming it treats the card as a stable diffable unit. Individual card bodies average **86 µs** instead of re-evaluating as part of the parent's full layout pass.
 
-<img width="1600" height="1016" alt="image" src="https://github.com/user-attachments/assets/a9bb8fb4-c907-431a-8457-3baf15241572" />
-
+<img src="https://github.com/user-attachments/assets/a9bb8fb4-c907-431a-8457-3baf15241572"
+     style="max-width:100%; height:auto;"
+/>
 
 - **Files:** `GN1Swift/Views/RidesView.swift`
 - **Author:** Camilo Sánchez
