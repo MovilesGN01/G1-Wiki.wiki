@@ -120,5 +120,239 @@
 | Feature | Description | Category | Author |
 |--------|------------|----------|--------|
 
+# 5. Multi-threading / Concurrency Strategies
 
-## 4. Business Questions (BQ)
+## Swift (iOS)
+
+### Strategy 1 — Structured Concurrency with MainActor
+
+- Description:
+- Justification:
+- Why MainActor was required:
+- Files:
+- Code Snippets:
+- Results:
+- Author:
+
+---
+
+### Strategy 2 — Parallel Async I/O with async let
+
+- Description:
+- Justification:
+- Concurrent Operations:
+- Files:
+- Code Snippets:
+- Results:
+- Author:
+
+---
+
+### Strategy 3 — Nested Async I/O Operations
+
+- Description:
+- Justification:
+- Input/Output Dependency Flow:
+- Files:
+- Code Snippets:
+- Results:
+- Author:
+
+---
+
+### Strategy 4 — I/O to Main Thread Synchronization
+
+- Description:
+- Justification:
+- Why UI synchronization was required:
+- Files:
+- Code Snippets:
+- Results:
+- Author:
+
+---
+
+## Flutter (Dart)
+
+### Strategy 1 — Streams + Timer.periodic
+
+- Description:
+- Justification:
+- Files:
+- Code Snippets:
+- Results:
+- Author:
+
+---
+
+### Strategy 2 — Future-based Asynchronous Operations
+
+- Description:
+- Justification:
+- Files:
+- Code Snippets:
+- Results:
+- Author:
+
+---
+
+# 6. Local Storage Strategies
+
+## Swift (iOS)
+
+### Strategy 1 — CoreData Relational Persistence
+
+- Description:
+- Justification:
+- Entities:
+- Predicates / Queries:
+- Background Context Usage:
+- Files:
+- Code Snippets:
+- Author:
+
+---
+
+### Strategy 2 — JSON Local File Persistence
+
+- Description:
+- Justification:
+- Serialization Strategy:
+- FileManager Usage:
+- Files:
+- Code Snippets:
+- Author:
+
+---
+
+### Strategy 3 — UserDefaults Session Persistence
+
+- Description:
+- Justification:
+- Stored Keys:
+- Session Restoration Flow:
+- Files:
+- Code Snippets:
+- Author:
+
+---
+
+## Flutter (Dart)
+
+### Strategy 1 — SQLite Local Persistence
+
+- Description:
+- Justification:
+- Tables:
+- DAO Layer:
+- Files:
+- Code Snippets:
+- Author:
+
+---
+
+### Strategy 2 — SharedPreferences Key-Value Persistence
+
+- Description:
+- Justification:
+- Stored Keys:
+- Files:
+- Code Snippets:
+- Author:
+
+---
+
+# 7. Caching Strategies
+
+## Swift (iOS)
+
+### Strategy 1 — NSCache In-Memory Caching
+
+- Description:
+- Justification:
+- Memory Limits:
+- Cache Keys:
+- Files:
+- Code Snippets:
+- Author:
+
+---
+
+### Strategy 2 — Stale-While-Revalidate (SWR)
+
+- Description:
+- Justification:
+- Cache Refresh Flow:
+- Cache Invalidation:
+- Files:
+- Code Snippets:
+- Author:
+
+---
+
+## Flutter (Dart)
+
+### Strategy 1 — LRU Cache
+
+- Description:
+- Justification:
+- Eviction Policy:
+- Capacity Limits:
+- Files:
+- Code Snippets:
+- Author:
+
+---
+
+# 8. Eventual Connectivity Strategies
+
+## Swift (iOS)
+
+### Strategy 1 — Online-First with CoreData Fallback
+
+- Description:
+- Justification:
+- Connectivity Flow:
+- Fallback Strategy:
+- Files:
+- Code Snippets:
+- Author:
+
+---
+
+### Strategy 2 — Pending Ride Synchronization
+
+- Description:
+- Justification:
+- SyncManager Flow:
+- Expiration Handling:
+- Files:
+- Code Snippets:
+- Author:
+
+---
+
+## Flutter (Dart)
+
+### Strategy 1 — SQLite Pending Operations Queue
+
+- Description:
+- Justification:
+- Retry Strategy:
+- Reconnection Handling:
+- Files:
+- Code Snippets:
+- Author:
+
+---
+
+### Strategy 2 — Connectivity Monitoring
+
+- Description:
+- Justification:
+- connectivity_plus Integration:
+- Offline Banner:
+- Files:
+- Code Snippets:
+- Author:
+
