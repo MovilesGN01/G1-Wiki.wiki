@@ -139,6 +139,7 @@
 | Wallet | Balance display, last 10 transactions, and preferred payment method selector backed by Firebase Firestore. Uses a 3-layer cache strategy (NSCache → JSON snapshot → Firebase) so the wallet always loads instantly and works fully offline. `NWPathMonitor` auto-refreshes on reconnect. Fires Firebase Analytics events for the BQ10 offline usage pipeline. | Finance / Offline | Carlos Santoyo |
 | Help Center | Self-service FAQ (from Firestore `faq` collection, cached 10 min via `FAQCacheService`) and offline-capable support ticket system. Tickets created offline are saved to `pending_support.json` and synced to Firebase automatically on reconnect via `SupportTicketService`. Fires Firebase Analytics events for the BQ10 pipeline. | Support / Offline | Carlos Santoyo |
 | Firebase Analytics Pipeline (BQ10) | `AnalyticsService` fires 8 custom events (`wallet_opened`, `wallet_loaded_from_cache`, `wallet_transaction_viewed`, `wallet_offline_snapshot_loaded`, `help_opened`, `ticket_created`, `pending_ticket_synced`, `faq_loaded_cache`) tagged with `online`, `createdOffline`, `syncSuccess`, `cacheHit`, `syncTime`, and `loadTime` parameters. Events flow Firebase Analytics → BigQuery export → Looker Studio dashboard to answer BQ10. | Analytics / Business Intelligence | Carlos Santoyo |
+| Report User | Users can report other community members from `UserProfileView`, accessible by tapping any row in the leaderboard. Sheet-based `ReportUserView` presents 5 predefined categories and a 300-character description field; `ReportSource` enum tracks the originating view for future entry points. `ReportViewModel` runs on `@MainActor` and bridges the Cloud Function completion handler to async/await via `withCheckedContinuation` inside a `Task`. Offline: pending report serialized to `UserDefaults` and retried on reconnect. On success, a confirmation screen is shown with no identifying information before dismissal. Cloud Function `reportUser` validates auth, category, and input length before writing to the `reports` Firestore collection. | Community / Safety / Offline | Juan Sebastian Ojeda |
 
 ### Flutter (Dart)
 
@@ -228,6 +229,28 @@
 - **Entry point:** `ProfileView` → `ProfileQuickLinksCard` → `NavigationLink` → `HelpCenterView`
 - **Design decision:** Ticket creation shows success feedback and adds to the pending list immediately without waiting for Firebase confirmation, giving instant user feedback regardless of connectivity.
 - **Author:** Carlos Santoyo
+
+---
+
+### UserProfileView
+
+- **File:** `GN1Swift/Views/UserProfileView.swift`
+- **Description:** Displays the public gamification profile of another community member - avatar, level, XP progress, streaks, and unlocked badges. Renders a "Report user" button only when the viewed profile does not belong to the current authenticated user, preventing self-reports at the UI level.
+- **ViewModel:** `GamificationViewModel` (shared) - profile data passed directly as a `UserGamification` parameter from the leaderboard, avoiding a redundant fetch.
+- **Entry point:** `CommunityView` -> Leaderboard tab -> `NavigationLink` per row -> `UserProfileView` (current entry point; designed to support additional origins such as ride detail or post-ride rating flow)
+- **Design decision:** Profile data is injected from the leaderboard payload rather than re-fetched, keeping the transition instant and cache-coherent with what the user already sees in the ranking.
+- **Author:** Juan Sebastian Ojeda
+
+---
+
+### ReportUserView
+
+- **File:** `GN1Swift/Views/ReportUserView.swift`
+- **Description:** Sheet-based report form presenting a 5-category picker (`ReportCategory` enum: inappropriate behavior, harassment, false information, poor vehicle condition, other) and a 300-character description field. On successful submission replaces the form with a confirmation screen containing no identifying information before dismissal. Accepts a `ReportSource` parameter (`leaderboard`, `rideDetail`) that records the originating context for future entry points without affecting dismissal behavior (`@Environment(\.dismiss`) handles navigation back regardless of source).
+- **ViewModel:** `ReportViewModel` - decorated with `@MainActor`. Submission runs inside a Task bridging the Cloud Function completion handler to async/await via withCheckedContinuation. On network failure the pending report is serialized to UserDefaults and can be retried via retryPendingReportIfNeeded() on reconnect.
+- **Model:** `IncidentReport` - holds `reportedUserId`, `reportedUserName`, `ReportCategory`, and `description`.
+- **Entry point:** `UserProfileView` -> "Report user" button -> `.sheet(isPresented:)` -> `ReportUserView`
+- **Author:** Juan Sebastian Ojeda
 
 ---
 
