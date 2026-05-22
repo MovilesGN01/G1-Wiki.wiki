@@ -114,11 +114,67 @@
 
 | Feature | Description | Category | Author |
 |--------|------------|----------|--------|
+| Ride Search | Full-text ride search presented as `fullScreenCover`; `SearchRidesViewModel` uses Combine `debounce(300ms) + removeDuplicates()` piped to `DispatchQueue.global(qos: .userInitiated)` for background filtering; results published on main thread; `LazyVStack` for efficient rendering | Search / Concurrency | Camilo Sánchez | Sprint 4 |
+| Ride Filter Sheet | Bottom sheet (`RideFilterSheet`) with three filter controls: horizontal zone pill scroller, +/− minimum seats stepper (1–8), and minimum rating picker (All / 4.0+ / 4.5+); replaces previous inline filter UI in `RidesView` | Rides / UX | Camilo Sánchez | Sprint 4 |
+| Analytics Dashboard | `AnalyticsDashboardView` sheet accessible from a card in `HomeView`; backed by `AnalyticsCacheService` with two `NSCache` instances (300-second TTL) for zone peak hours and top zones data; falls back to Firestore on cache miss | Analytics / Caching | Camilo Sánchez | Sprint 4 |
+| Favorite Routes (Local Storage) | Drivers can save origin → destination pairs as favorites stored in a dedicated CoreData stack (`FavoritePersistenceController`); duplicate saves increment `useCount`; favorites sorted by `useCount DESC` and surfaced in `CreateRideView` to pre-fill the form | Local Storage | Camilo Sánchez | Sprint 4 |
+| calculateZonePeakHours (CF) | Firestore trigger (`onDocumentCreated("rides/{rideId}")`); reads all rides, normalises zone names (`trim().toLowerCase()`), builds a zone × hour count matrix, and writes to `analytics_cache/zonePeakHours` as a JSON array; paired with a BigQuery view (`zone_peak_hours`) for the BQ9 dashboard | Analytics / Cloud Functions | Camilo Sánchez | Sprint 4 |
 
 ### Flutter (Dart)
  
 | Feature | Description | Category | Author |
 |--------|------------|----------|--------|
+
+---
+
+# 3.5 Views
+
+## Swift (iOS)
+
+### AnalyticsDashboardView
+
+- **File:** `GN1Swift/Views/AnalyticsDashboardView.swift`
+- **Description:** Sheet that displays the analytics dashboard — zone peak hours list and top zones card. Presented from `HomeView` when the user taps the demand analytics card.
+- **ViewModel:** `AnalyticsDashboardViewModel` — fetches from `AnalyticsCacheService` (NSCache, 300 s TTL); falls back to Firestore on miss.
+- **Data displayed:**
+  - Zone peak hours: zone name, peak hour (0–23), rides at peak, total rides — sourced from `analytics_cache/zonePeakHours`
+  - Top zones — sourced from `analytics_cache/topZones`
+- **Entry point:** `HomeView` → `@State var showAnalytics = false` → `.sheet(isPresented: $showAnalytics) { AnalyticsDashboardView() }`
+- **Design decision:** Moved from a dedicated tab to a HomeView sheet to keep the tab bar to 4 items and reduce navigation depth.
+- **Author:** Camilo Sánchez
+
+---
+
+### SearchRidesView
+
+- **File:** `GN1Swift/Views/SearchRidesView.swift`
+- **Description:** Full-screen ride search. Presented as `.fullScreenCover` from `RidesView` when the passenger taps the magnifying glass button in the navigation bar.
+- **ViewModel:** `SearchRidesViewModel` — Combine pipeline: `$query.debounce(300ms).removeDuplicates()` → background filter on `DispatchQueue.global(qos: .userInitiated)` → publish results on main thread.
+- **Key UI decisions:**
+  - Search bar pinned to bottom via `.safeAreaInset(edge: .bottom)` — results scroll above it without being covered by the keyboard.
+  - `LazyVStack` for ride results — only renders visible cards.
+  - Keyboard auto-focuses on appear.
+  - Empty state shown when query is non-empty but no rides match.
+- **Author:** Camilo Sánchez
+
+---
+
+### RideFilterSheet
+
+- **File:** `GN1Swift/Views/RideFilterSheet.swift`
+- **Description:** Bottom sheet for filtering the available rides list. Presented as `.sheet` from `RidesView` via the sliders button in the `filterBar`.
+- **Controls:**
+
+  | Section | Control | Values |
+  |---------|---------|--------|
+  | Zone | Horizontal pill scroller | All + every zone from loaded rides |
+  | Minimum Seats | +/− stepper | 1–8 |
+  | Minimum Rating | 3 pill cards | All (0.0) / 4.0+ / 4.5+ |
+
+- **Bindings** (two-way, passed from `PassengerRidesViewModel` via `RidesView`): `selectedZone`, `minSeats`, `minRating`
+- **Toolbar:** Reset (restores defaults) · Done (dismisses)
+- **Replaces:** The previous inline `filterCard + ratingChipsRow` in `RidesView`.
+- **Author:** Camilo Sánchez
 
 ---
 
@@ -163,13 +219,38 @@
 
 ### Strategy 4 — I/O to Main Thread Synchronization
 
-- Description:
-- Justification:
-- UI Synchronization Flow:
-- Files:
-- Code Snippets:
-- Results:
-- Author:
+- **Description:** Background ride filtering using `DispatchQueue.global(qos: .userInitiated)` with results published back on `DispatchQueue.main`. The search query pipeline uses Combine `debounce + removeDuplicates` to avoid redundant filter operations before dispatching to the background queue.
+- **Justification:** Filtering a potentially large list of rides against a search query on the main thread would block UI rendering. Offloading to a global queue keeps the scroll and keyboard animations smooth while the filter runs.
+- **UI Synchronization Flow:**
+  ```
+  User types → $query (main thread)
+    → .debounce(300ms) → .removeDuplicates()
+      → DispatchQueue.global(qos: .userInitiated).async {
+            let filtered = allRides.filter { ... }
+            DispatchQueue.main.async { self.results = filtered }
+        }
+  ```
+- **Files:** `ViewModels/SearchRidesViewModel.swift`
+- **Code Snippets:**
+  ```swift
+  $query
+      .debounce(for: .milliseconds(300), scheduler: RunLoop.main)
+      .removeDuplicates()
+      .sink { [weak self] query in
+          guard let self else { return }
+          DispatchQueue.global(qos: .userInitiated).async {
+              let filtered = self.allRides.filter { ride in
+                  query.isEmpty || ride.origin.localizedCaseInsensitiveContains(query)
+                      || ride.destination.localizedCaseInsensitiveContains(query)
+                      || ride.zone.localizedCaseInsensitiveContains(query)
+              }
+              DispatchQueue.main.async { self.results = filtered }
+          }
+      }
+      .store(in: &cancellables)
+  ```
+- **Results:** Search response feels instant; no dropped frames on keyword input even with 50+ rides loaded.
+- **Author:** Camilo Sánchez
 
 ---
 
@@ -203,14 +284,31 @@
 
 ### Strategy 1 — CoreData Relational Persistence
 
-- Description:
-- Justification:
-- Entities:
-- Predicates / Queries:
-- Background Context Usage:
-- Files:
-- Code Snippets:
-- Author:
+- **Description:** A dedicated, standalone `NSPersistentContainer` built entirely in code (no `.xcdatamodeld` file) stores user favorite routes. The entity `FavoriteRouteEntity` holds origin, destination, zone, and a `useCount` that increments on duplicate saves. All reads and writes run on a background context.
+- **Justification:** Favorites are durable user data that must survive app restarts and work offline. CoreData was chosen over UserDefaults because the data is relational (each favorite is an independent record with its own ID and counter) and the list needs to be queried and sorted at runtime.
+- **Entities:**
+
+  | Entity | Attributes |
+  |--------|-----------|
+  | `FavoriteRouteEntity` | `id: UUID`, `origin: String`, `destination: String`, `zone: String`, `useCount: Int32`, `savedAt: Date` |
+
+- **Predicates / Queries:**
+  - Fetch all: `NSSortDescriptor(key: "useCount", ascending: false)`
+  - Duplicate check: `NSPredicate(format: "origin == %@ AND destination == %@", origin, destination)`
+- **Background Context Usage:** `container.newBackgroundContext()` used for all save and delete operations to avoid blocking the main thread.
+- **Files:** `Services/FavoritePersistenceController.swift`, `Services/FavoriteRouteLocalDataSource.swift`, `ViewModels/FavoritesViewModel.swift`
+- **Code Snippets:**
+  ```swift
+  // Standalone stack — no .xcdatamodeld
+  let model = NSManagedObjectModel()
+  let entity = NSEntityDescription()
+  entity.name = "FavoriteRouteEntity"
+  entity.managedObjectClassName = "FavoriteRouteEntity"
+  // ... attributes added programmatically
+  model.entities = [entity]
+  container = NSPersistentContainer(name: "FavoritesModel", managedObjectModel: model)
+  ```
+- **Author:** Camilo Sánchez
 
 ---
 
@@ -267,15 +365,27 @@
 
 ## Swift (iOS)
 
-### Strategy 1 — NSCache In-Memory Cache
+### Strategy 1 — NSCache In-Memory Cache with TTL
 
-- Description:
-- Justification:
-- Memory Limits:
-- Cache Keys:
-- Files:
-- Code Snippets:
-- Author:
+- **Description:** `AnalyticsCacheService` wraps two `NSCache` instances — one for zone peak hours and one for top zones — each with a 300-second TTL enforced by storing a `cachedAt` timestamp alongside the data. On cache hit within TTL the Firestore read is skipped entirely.
+- **Justification:** Analytics data (`zonePeakHours`, `topZones`) changes only when a new ride is created or the batch function runs. Re-fetching from Firestore on every sheet open is wasteful. A 5-minute TTL matches the update cadence without staling user data.
+- **Memory Limits:** No explicit `countLimit` or `totalCostLimit` — data volume is small (< 20 zones); OS pressure evicts if needed.
+- **Cache Keys:** `"zonePeakHours"`, `"topZones"`
+- **Files:** `Services/AnalyticsCacheService.swift`, `ViewModels/AnalyticsDashboardViewModel.swift`
+- **Code Snippets:**
+  ```swift
+  private let ttl: TimeInterval = 300
+  private var zoneCache = NSCache<NSString, NSArray>()
+  private var zoneCachedAt: Date?
+
+  func getZonePeakHours() -> [ZonePeakHour]? {
+      guard let cached = zoneCache.object(forKey: "zonePeakHours"),
+            let ts = zoneCachedAt, Date().timeIntervalSince(ts) < ttl
+      else { return nil }
+      return cached as? [ZonePeakHour]
+  }
+  ```
+- **Author:** Camilo Sánchez
 
 ---
 
@@ -367,13 +477,32 @@
 
 ### Swift (iOS)
 
-#### BQ 1
+#### BQ9 — Zone Peak Hours
 
-- Description:
-- Data Source:
-- Pipeline:
-- Visualization:
-- Author:
+- **Description:** Which geographic zones have the highest ride volume at their peak hour? Identifies when and where demand concentrates so the platform can recommend driver availability.
+- **Data Source:** `rides` Firestore collection → `analytics_cache/zonePeakHours` → BigQuery view `firestore_export.zone_peak_hours`
+- **Pipeline:**
+  1. A Firestore trigger (`calculateZonePeakHours`) fires on every new ride document.
+  2. The function reads all rides, normalises zone names, and builds a zone × hour count matrix.
+  3. For each zone it stores: `peakHour` (0–23), `peakHourCount`, `totalRides`.
+  4. Result is written to `analytics_cache/zonePeakHours` as a JSON array.
+  5. The Firestore → BigQuery extension syncs the document automatically.
+  6. A BigQuery view unnests the array:
+     ```sql
+     SELECT
+       JSON_VALUE(z, '$.zone') AS zone,
+       CAST(JSON_VALUE(z, '$.peakHour') AS INT64) AS peak_hour,
+       CAST(JSON_VALUE(z, '$.peakHourCount') AS INT64) AS peak_hour_count,
+       CAST(JSON_VALUE(z, '$.totalRides') AS INT64) AS total_rides
+     FROM `uniride-a5bd7.firestore_export.analytics_cache_raw_latest`,
+     UNNEST(JSON_QUERY_ARRAY(data, '$.zones')) AS z
+     WHERE document_id = 'zonePeakHours'
+     ```
+- **Visualization (Looker Studio):**
+  - *Card* — Zone with the highest `peak_hour_count` (most active in its peak hour), showing zone name + peak hour + count.
+  - *Horizontal bar chart* — Total rides per zone sorted descending.
+  - *Table with data bars* — Zone + peak hour + `peak_hour_count` (with bar) + `total_rides`, sorted by `peak_hour_count DESC`.
+- **Author:** Camilo Sánchez
 
 ---
 
