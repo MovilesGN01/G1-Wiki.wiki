@@ -1272,80 +1272,124 @@ WHERE event_name IN (
 
 ---
 
-# 9. Micro-Optimization Strategies
+#  9. Profiling & Optimizations
 
 ## Swift (iOS)
 
-### Optimization 1 — Cache-First Load for Wallet and FAQ
+### Profile 1 — CPU Profiler
 
-- **Problem:** `WalletView` and `HelpCenterView` required a full Firebase round-trip (DNS resolution + TLS handshake + Firestore query + JSON deserialization) on every open. On campus Wi-Fi this averaged ~450 ms for the wallet and ~380 ms for the FAQ, causing a visible loading spinner on every navigation to these screens. On congested network conditions the wait could exceed 1 second, degrading the perceived reliability of the Profile section.
+- **Tool:** Xcode Instruments — CPU Profiler (Heaviest Stack Trace by Cycles)
+- **Session:** Scrolling the rides list, opening `RideFilterSheet` multiple times.
+- **Finding:** Opening `RideFilterSheet` caused heavy layout recalculation on the Main Thread. SwiftUI was measuring the text of every zone pill simultaneously during the sheet opening animation via `icu::BreakIterator` (Unicode character boundary detection) — a CPU-intensive operation that blocked the UI thread.
+- **Heaviest stack before:** `__54-[UISheetPresentationController _transitionWillBegin:]` = **1.06 G cycles** — marked in pink by Instruments. Call chain: `UISheetPresentationController` → `StackLayout.prioritize` → `NSCoreTypesetter` → `icu::BreakIterator::buildInstance`. Total app cycles: 11.65 G.
+- **Screenshots:** [Before 1 — Heaviest Stack Trace con UISheetPresentationController a 1.06 G marcado en rosado] [Before 2 — Timeline CPU mostrando spike al momento de abrir el filter sheet] [Before 3 — Samples table con 6 entradas de UISheetPresentationController en Main Thread] [After — Heaviest Stack Trace con UISheetPresentationController a 761 M sin rosado]
 
-- **Profiling Tool:** Custom `Date()` timestamp measurement built directly into `WalletViewModel`. `cacheLoadTime` and `networkLoadTime` are `@Published` properties visible in the Connection State card in `WalletView` during development. This allows real-device measurement without Instruments, providing direct before/after comparison during every test run.
+#### Optimization — LazyHStack in RideFilterSheet
 
-```swift
-let cacheStart = Date()
-// ... read from NSCache or JSON
-cacheLoadTime = Date().timeIntervalSince(cacheStart) * 1000  // ms
+- **Fix:** Changed `HStack` to `LazyHStack` in the zone pills scroll view. `LazyHStack` defers layout calculation to only the visible pills instead of measuring all of them at once during the sheet transition.
+  ```swift
+  // Before
+  HStack(spacing: 10) {
+      ForEach(zones, id: \.self) { zone in ... }
+  }
 
-let networkStart = Date()
-// ... await Firebase
-networkLoadTime = Date().timeIntervalSince(networkStart) * 1000  // ms
-```
+  // After
+  LazyHStack(spacing: 10) {
+      ForEach(zones, id: \.self) { zone in ... }
+  }
+  ```
+- **After:** `__54-[UISheetPresentationController _transitionWillBegin:]` = **761 M cycles** — no longer highlighted as the bottleneck. Total app cycles: 4.01 G.
+- **Result: −28% cycles on sheet transition.**
+- **Files:** `GN1Swift/Views/RideFilterSheet.swift`
+- **Author:** Camilo Sánchez
 
-- **Before Results:**
+---
 
-  | View | Load Time | User Experience |
-  |------|-----------|----------------|
-  | Wallet (cold, no cache) | ~450 ms | Visible spinner, blank state before data |
-  | FAQ (cold, no cache) | ~380 ms | Visible spinner, empty list before data |
+### Profile 2 — Allocations
 
-- **Optimization Applied:**
-  - **Layer 1 — WalletCacheService (NSCache, 5 min TTL):** `NSCache<NSString, NSArray>` with `countLimit = 20`. Cache hit returns decoded transactions in ~1.5 ms with zero network activity. Implemented in `Services/WalletCacheService.swift`.
-  - **Layer 2 — wallet_snapshot.json (JSON file, survives restarts):** `WalletLocalStorageService` reads the last-persisted `WalletSnapshot` from disk in ~8 ms. Available even after app termination and relaunch.
-  - **Stale-While-Revalidate:** Both layers serve data immediately; a background `Task {}` always fires a Firebase refresh concurrently. The UI shows data first and updates silently when fresh data arrives — no second spinner.
+- **Tool:** Xcode Instruments — Allocations (All Heap & Anonymous VM)
+- **Session:** ~1 minute 12 seconds — tabs navigation, Analytics Dashboard opened/closed multiple times, filter sheet.
+- **Results:**
 
-- **After Results:**
+  | Metric | Value |
+  |--------|-------|
+  | All Heap & Anonymous VM — Persistent size | 56.85 MiB |
+  | All Heap & Anonymous VM — Persistent count | 226,249 |
+  | All Heap & Anonymous VM — Transient | 4,721,983 |
+  | All Heap Allocations — Persistent size | 34.69 MiB |
+  | All Heap Allocations — Persistent count | 225,956 |
+  | Total allocated over session | 841.72 MiB |
 
-  | Metric | Before | After | Improvement |
-  |--------|--------|-------|-------------|
-  | Wallet load (no cache) | ~450 ms | — | baseline |
-  | Wallet load (NSCache hit) | — | ~1.5 ms | **99.7%** faster |
-  | Wallet load (JSON snapshot) | — | ~8 ms | **98.2%** faster |
-  | FAQ load (no cache) | ~380 ms | — | baseline |
-  | FAQ load (NSCache hit) | — | ~1 ms | **99.7%** faster |
+- **Findings:**
+  - **No memory leak.** Timeline showed gradual growth during initial navigation then stabilization. Memory did not grow linearly with repeated Analytics Dashboard opens.
+  - **NSCache working correctly.** Reopening `AnalyticsDashboardView` multiple times did not produce new heap growth — cache hit path skips Firestore allocation entirely.
+  - **4.7 M transient allocations are normal.** SwiftUI creates and immediately frees millions of small objects during rendering and state diffing over 72 seconds of active use.
+  - **34.69 MiB persistent heap is healthy** for an app with active Firestore listeners, NSCache, CoreData, and Combine pipelines running simultaneously.
+- **No optimization needed.** Memory footprint is within expected bounds; no leaks or abnormal retention detected.
+- **Files monitored:** `Services/AnalyticsCacheService.swift`, `ViewModels/AnalyticsDashboardViewModel.swift`
+- **Screenshots:** [Allocations timeline — gradual growth then plateau over 1m 12s; heap & anonymous VM summary showing 56.85 MiB persistent / 841.72 MiB total]
+- **Author:** Camilo Sánchez
 
-- **Improvement formula:** `((networkLoadTime − cacheLoadTime) / networkLoadTime) × 100`
+---
 
-- **Files:** `Services/WalletCacheService.swift`, `Services/FAQCacheService.swift`, `Services/WalletLocalStorageService.swift`, `ViewModels/WalletViewModel.swift`, `ViewModels/HelpCenterViewModel.swift`
+### Profile 3 — SwiftUI Instrument
 
-- **Screenshots:** Load times are visible in the "Connection State" card rendered inside `WalletView` during development. The card shows `cacheLoadTime` and `networkLoadTime` as published properties, providing a live profiling display on any physical device.
+- **Tool:** Xcode Instruments — SwiftUI (Long View Body Updates)
+- **Session:** Scrolling the rides list, opening/closing filter sheet, navigating between tabs.
+- **Finding:** `_ConditionalContent` produced 41 long updates with a max of **32.91 ms** — a full frame blocked. Root cause: `rideCard` was a function returning `some View`. SwiftUI cannot diff function results; it re-executed the entire card body (including three nested `if/else` branches) for every ride in the list on every Firestore listener update.
+- **Before results:**
 
-- **Author:** Carlos Santoyo
+  | Metric | Before |
+  |--------|--------|
+  | `_ConditionalContent` long updates | 41 |
+  | `DynamicContainerInfo` avg duration | 5.41 ms |
+  | `DynamicContainerInfo` max duration | **32.91 ms** |
+  | Total SwiftUI updates | 317,005 |
+
+- **Screenshots:** [Before — Summary: Long Updates con _ConditionalContent expandido mostrando DynamicContainerInfo avg 5.41ms / max 32.91ms]
+
+#### Optimization — RideCard extracted as a struct
+
+- **Fix:** Converted `rideCard(ride:highlighted:)` from a private function to a private `struct RideCard: View` with explicit properties. SwiftUI uses structural identity on view structs — if no property changed, the body is skipped entirely.
+  ```swift
+  // Before — function, no diffing possible
+  private func rideCard(ride: Ride, highlighted: Bool = false) -> some View { ... }
+
+  // After — struct, SwiftUI diffs properties before evaluating body
+  private struct RideCard: View {
+      let ride: Ride
+      let highlighted: Bool
+      let alreadyRequested: Bool
+      let isCompleted: Bool
+      let isReserving: Bool
+      let isOffline: Bool
+      let onReserve: () -> Void
+      var body: some View { ... }
+  }
+  ```
+- **After results:**
+
+  | Metric | Before | After | Change |
+  |--------|--------|-------|--------|
+  | `DynamicContainerInfo` avg | 5.41 ms | **1.06 ms** | **−80%** |
+  | `DynamicContainerInfo` max | 32.91 ms | 30.60 ms | −7% |
+  | `RideCard` body avg | N/A (function) | **86.71 µs** | — |
+  | `RideCard` body max | N/A | 200.12 µs | — |
+
+  SwiftUI now reports `RideCard` as `StaticBody<ViewBodyAccessor<RideCard>>` — confirming it treats the card as a stable diffable unit. Individual card bodies average **86 µs** instead of re-evaluating as part of the parent's full layout pass.
+
+- **Files:** `GN1Swift/Views/RidesView.swift`
+- **Author:** Camilo Sánchez
 
 ---
 
 ## Flutter (Dart)
 
-### Optimization 1 — LRU Cache Eliminates Redundant Firestore Reads
+### Profile 1
 
-- **Problem:** Every zone filter change in the Available Rides screen triggered a new Firestore read, even when the user had already viewed that zone's results seconds earlier within the same session. This caused redundant network calls, unnecessary read charges, and ~300–500 ms re-load delays on repeated queries.
-
-- **Profiling Tool:** Flutter DevTools Network tab — used to observe the frequency of Firestore reads per user session and confirm that repeated queries for the same zone no longer produced network traffic after the LRU cache was introduced.
-
-- **Before Results:**
-  - Every zone filter change → Firestore read (~300–500 ms)
-  - Switching back and forth between 2 zones → 4+ Firestore reads in a single session
-
-- **Optimization Applied:** `LRUCache<String, List<RideModel>>` backed by `LinkedHashMap` with capacity 50. Cache key = composite query string (zone + filter parameters). On cache hit, results are returned from memory with no network call. Cache is populated on every Firestore read so subsequent identical queries are served instantly.
-
-- **After Results:**
-  - First query for a zone → Firestore read (~300–500 ms) — unavoidable, populates cache
-  - All subsequent queries for the same zone within the session → LRU cache hit (~0 ms)
-  - Repeated zone switching: zero additional Firestore reads after first load per zone
-
-- **Files:** `Cache/LRUCache.dart`, `Repositories/RideRepository.dart`
-
-- **Screenshots:** Flutter DevTools Network panel — Firestore read count per session drops from N (one per filter interaction) to at most one per unique zone per session.
-
-- **Author:** Andres Felipe Garcia
----
+- Tool:
+- Session:
+- Finding:
+- Results:
+- Optimization:
+- Author:
