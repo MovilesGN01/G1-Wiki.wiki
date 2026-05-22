@@ -19,6 +19,18 @@
 > * I am available for a live demo or to provide a screen recording if a functional validation is required.
 
 ---
+
+# 2. Value Proposition
+
+- Description:
+- Target Users:
+- Revenue Model:
+- Implemented Features Supporting the Value Proposition:
+- Business Questions Supporting the Value Proposition:
+- Collected Data:
+- Justification:
+
+---
 ## 3. Features List
 
 # iOS Features — UniRide (Swift)
