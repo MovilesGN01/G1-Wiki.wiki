@@ -235,7 +235,7 @@
 ### UserProfileView
 
 - **File:** `GN1Swift/Views/UserProfileView.swift`
-- **Description:** Displays the public gamification profile of another community member - avatar, level, XP progress, streaks, and unlocked badges. Renders a "Report user" button only when the viewed profile does not belong to the current authenticated user, preventing self-reports at the UI level.
+- **Description:** Displays the public gamification profile of another community member - avatar, level, XP progress, streaks, and unlocked badges. Renders a "Report user" button only when the viewed profile does not belong to the current authenticated user to prevent self-reports.
 - **ViewModel:** `GamificationViewModel` (shared) - profile data passed directly as a `UserGamification` parameter from the leaderboard, avoiding a redundant fetch.
 - **Entry point:** `CommunityView` -> Leaderboard tab -> `NavigationLink` per row -> `UserProfileView` (current entry point; designed to support additional origins such as ride detail or post-ride rating flow)
 - **Design decision:** Profile data is injected from the leaderboard payload rather than re-fetched, keeping the transition instant and cache-coherent with what the user already sees in the ranking.
