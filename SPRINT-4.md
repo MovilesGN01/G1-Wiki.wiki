@@ -149,8 +149,8 @@
 
 | Feature | Description | Category | Author |
 |---------|-------------|----------|--------|
-| Emergency Button (Passenger Safety) | Full emergency alert system for passengers during an active ride. A persistent panic button on `ActiveRideScreen` triggers a 5-second countdown confirmation modal before dispatching an alert. The alert captures the current GPS location via `Geolocator` in a background `Isolate`, stores the emergency event in SQLite (`emergency_events` table) for offline durability, and calls the `triggerEmergency` Cloud Function to write to Firestore `emergencies/{id}` and send a push notification to the driver. If offline, the SQLite write is always performed first (offline-first strategy for this feature) and the Cloud Function call is enqueued for sync on reconnect via an extended `SyncManager._syncEmergencies()` method with no retry cap. | Safety / Concurrency / Local Storage / Offline | Daniel Alfonso Rudas |
-| Trip History with Statistics | Dedicated `TripHistoryScreen` for passengers displaying all completed rides with personal aggregate statistics: total trips, total COP spent, average driver rating given, most frequent origin zone, and a weekly trips bar chart (4-week window). Data is loaded from Firestore `rideRequests` (filtered by `passengerId`, `status == 'completed'`) with a SQLite `trip_history` table as offline fallback. Statistics are computed in a background `Isolate` via `TripStatsService.compute()` to avoid frame drops on large histories. Results are cached via a dedicated `LRUCache<String, List<TripModel>>` (capacity 10, key: `'trip_history_{userId}'`) for instant re-entry within the same session. The screen is accessible from `ProfileScreen`. | Analytics / Caching / Local Storage / Offline | Andres Felipe Garcia |
+|Emergency Button (Female Passenger Safety)| In-app panic button exclusively for female passengers during an active ride. Allows them to discreetly signal that they feel unsafe due to harassment from the driver or another passenger. A persistent purple button on ActiveRideScreen triggers a 5-second countdown confirmation modal before dispatching an alert. The alert captures the current GPS location via Geolocator in a background Isolate, stores the emergency event in SQLite (emergency_events table) for offline durability, and calls the triggerEmergency Cloud Function to write to Firestore emergencies/{id} and notify the platform. If offline, the SQLite write is always performed first (offline-first strategy) and the Cloud Function call is retried on reconnect via SyncManager._syncEmergencies() with no retry cap. The button is only rendered when UserSession.gender == 'female'.| Safety / Concurrency / Local Storage / Offline | Daniel Alfonso Rudas |
+| Trip History with Statistics | Dedicated `TripHistoryScreen` for passengers displaying all completed rides with personal aggregate statistics: total trips, total COP spent, average driver rating given, most frequent origin zone, and a weekly trips bar chart (4-week window). Data is loaded from Firestore `rideRequests` (filtered by `passengerId`, `status == 'completed'`) with a SQLite `trip_history` table as offline fallback. Statistics are computed in a background `Isolate` via `TripStatsService.compute()` to avoid frame drops on large histories. Results are cached via a dedicated `LRUCache<String, List<TripModel>>` (capacity 10, key: `'trip_history_{userId}'`) for instant re-entry within the same session. The screen is accessible from `ProfileScreen`. | Analytics / Caching / Local Storage / Offline | Daniel Alfonso Rudas |
 
 ---
 
@@ -263,16 +263,17 @@
 
 ### EmergencyConfirmationModal
 
-- **File:** `lib/features/ride/widgets/emergency_confirmation_modal.dart`
-- **Description:** Bottom sheet modal presented when the passenger taps the panic button on `ActiveRideScreen`. Displays a 5-second countdown (`Timer.periodic`, 1-second ticks) with a large animated countdown ring and a "Cancel" button. If the countdown reaches zero without cancellation, it automatically triggers the emergency flow. Manual tap on "SEND ALERT" also dispatches immediately. The modal is non-dismissible by swipe (`isDismissible: false`) to prevent accidental cancellation during a real emergency.
-- **ViewModel:** `EmergencyViewModel` — orchestrates GPS capture in a background `Isolate`, SQLite write, Cloud Function call, and `pending_operations` fallback.
+- **File:** lib/features/ride/widgets/emergency_confirmation_modal.dart
+- **Description:** Bottom sheet modal presented exclusively to female passengers when they tap the purple panic button on ActiveRideScreen. The modal is designed for discreet, low-friction use — the passenger can signal distress without the driver noticing a dramatic UI change. Displays a 5-second countdown (Timer.periodic, 1-second ticks) with a large animated countdown ring and a "Cancel" button. If the countdown reaches zero without cancellation, it automatically triggers the emergency flow. Manual tap on "SEND ALERT" also dispatches immediately. The modal is non-dismissible by swipe (isDismissible: false) to prevent accidental cancellation.
+- **ViewModel:** EmergencyViewModel — orchestrates GPS capture in a background Isolate, SQLite write, Cloud Function call, and pending_operations fallback.
 - **Key UI decisions:**
-  - Countdown ring uses `TweenAnimationBuilder` for a smooth circular progress indicator.
-  - Red color scheme (`Colors.red[700]`) throughout to signal urgency.
+  - Purple color scheme to match the app's verified badge system and signal the feature is female-exclusive.
+  - Countdown ring uses TweenAnimationBuilder for a smooth circular progress indicator.
   - Large tap targets (minimum 56 px height) for accessibility compliance.
   - "Cancel" styled as a secondary outlined button to reduce accidental taps.
-  - `isDismissible: false` prevents swipe-to-dismiss during a real emergency.
-- **Entry point:** `ActiveRideScreen` → panic button `IconButton` → `showModalBottomSheet(isDismissible: false)` → `EmergencyConfirmationModal`
+  - isDismissible: false prevents swipe-to-dismiss.
+  - Button only rendered when UserSession.gender == 'female'; invisible to other roles.
+- **Entry point:** ActiveRideScreen -> purple panic IconButton (visible only to female passengers) -> showModalBottomSheet(isDismissible: false) ->                 EmergencyConfirmationModal
 - **Author:** Daniel Alfonso Rudas
 
 ---
@@ -287,7 +288,7 @@
   - Trip list: `origin`, `destination`, `completedAt`, `price`, `ratingGiven`
 - **Entry point:** `ProfileScreen` → "Trip History" list tile → `context.push('/profile/trip-history')`
 - **Design decision:** Statistics are pre-computed in an `Isolate` so the UI renders the chart and cards with no jank even for passengers with 100+ completed rides. The LRU cache key `'trip_history_{userId}'` ensures statistics are not recomputed on repeated visits within the same session.
-- **Author:** Andres Felipe Garcia
+- **Author:** Daniel Alfonso Rudas
 
 ---
 
@@ -480,7 +481,7 @@ StreamBuilder<WeatherData>(
 ```
 
 - **Results:** Weather chip auto-refreshes every 15 minutes without user interaction. Multiple widgets share the same data stream with no duplicate API calls.
-- **Author:** Andres Felipe Garcia
+- **Author:** Daniel Alfonso Rudas
 
 ---
 
@@ -508,7 +509,7 @@ void fetchCurrentWithCallback() {
 ```
 
 - **Results:** Smooth app boot with no blocking; fallback to SharedPreferences prevents a blank weather chip on API failure.
-- **Author:** Andres Felipe Garcia
+- **Author:** Daniel Alfonso Rudas
 
 ---
 
@@ -516,7 +517,7 @@ void fetchCurrentWithCallback() {
 
 - **Description:** CPU-intensive work that must not block the UI thread is offloaded to a separate Dart `Isolate` using `Isolate.run()`. Two features use this pattern: (1) `TripStatsService.compute()` aggregates statistics (total spend, average rating, top zone, weekly counts) across potentially hundreds of completed trip records; (2) `EmergencyService.captureLocation()` acquires and formats the GPS fix for the emergency alert payload. Both operations are awaited inside async ViewModel methods and their results applied to published state on the main isolate.
 
-- **Justification:** Dart is single-threaded by default — long-running computations on the main isolate drop frames. `Isolate.run()` provides the simplest API for one-shot background computation: spawn, compute, return result, isolate exits. It is the correct tool for stateless, CPU-bound work where the input and output can be serialized.
+- **Justification:** Dart is single-threaded by default — long-running computations on the main isolate drop frames and make the app feel unresponsive. `Isolate.run()` provides the simplest API for one-shot background computation: spawn, compute, return result, isolate exits. It is the correct tool for stateless, CPU-bound work where the input and output can be serialized.
 
 - **Where applied:**
 
@@ -531,15 +532,15 @@ void fetchCurrentWithCallback() {
 
 ```dart
 class TripStatsService {
-  static Future<TripStats> compute(List<Map<String, dynamic>> trips) {
+  static Future compute(List<Map> trips) {
     return Isolate.run(() => _computeStats(trips));
   }
 
-  static TripStats _computeStats(List<Map<String, dynamic>> trips) {
+  static TripStats _computeStats(List<Map> trips) {
     double totalSpent = 0;
     double totalRating = 0;
     int ratedCount = 0;
-    final zoneCounts = <String, int>{};
+    final zoneCounts = {};
     final weekBuckets = List.filled(4, 0);
     final now = DateTime.now();
 
@@ -566,8 +567,8 @@ class TripStatsService {
   }
 }
 
-// GPS capture in isolate
-static Future<EmergencyPayload> captureLocation() {
+// GPS capture in isolate — used by EmergencyService
+static Future captureLocation() {
   return Isolate.run(() async {
     final pos = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high);
@@ -581,8 +582,8 @@ static Future<EmergencyPayload> captureLocation() {
 }
 ```
 
-- **Results:** `TripHistoryScreen` renders the statistics cards and bar chart without dropping frames even for users with 200+ completed trips. The emergency alert button responds instantly — GPS work never blocks the UI, so the countdown modal appears in under 16 ms.
-- **Author:** Andres Felipe Garcia (trip stats), Daniel Alfonso Rudas (emergency GPS)
+- **Results:** `TripHistoryScreen` renders statistics cards and bar chart without dropping frames even for users with 200+ completed trips. The emergency alert button responds instantly — GPS work never blocks the UI, so the countdown modal appears in under 16 ms.
+- **Author:** Daniel Alfonso Rudas
 
 ---
 
@@ -590,7 +591,7 @@ static Future<EmergencyPayload> captureLocation() {
 
 - **Description:** `EmergencyCountdownController` uses `Timer.periodic` with a 1-second interval to drive the confirmation modal countdown. Each tick decrements a `ValueNotifier<int>`. When the counter reaches zero, the timer cancels itself and calls `onConfirmed()`. The `ValueNotifier` is consumed by a `ValueListenableBuilder` so only the countdown ring and label rebuild on each tick — not the entire modal tree.
 
-- **Justification:** `Timer.periodic` is more predictable than `Future.delayed` chains (which can drift) and more resource-efficient than `Stream.periodic` for this use case. Rebuilding only the countdown widget via `ValueListenableBuilder` avoids unnecessary re-layouts during a performance-critical emergency state.
+- **Justification:** `Timer.periodic` is more predictable than `Future.delayed` chains (which can drift) and more resource-efficient than `Stream.periodic` for this use case. Rebuilding only the countdown widget via `ValueListenableBuilder` avoids unnecessary re-layouts during a performance-critical state where the user may be in distress.
 
 - **Files:** `lib/features/ride/controllers/emergency_countdown_controller.dart`, `lib/features/ride/widgets/emergency_confirmation_modal.dart`
 
@@ -599,7 +600,7 @@ static Future<EmergencyPayload> captureLocation() {
 ```dart
 class EmergencyCountdownController {
   static const int _totalSeconds = 5;
-  final ValueNotifier<int> secondsLeft = ValueNotifier(_totalSeconds);
+  final ValueNotifier secondsLeft = ValueNotifier(_totalSeconds);
   Timer? _timer;
   final VoidCallback onConfirmed;
 
@@ -621,12 +622,12 @@ class EmergencyCountdownController {
 }
 
 // Widget — only countdown ring rebuilds on each tick
-ValueListenableBuilder<int>(
+ValueListenableBuilder(
   valueListenable: _controller.secondsLeft,
   builder: (context, seconds, _) => Column(children: [
     CountdownRing(seconds: seconds, total: 5),
     Text('$seconds', style: Theme.of(context).textTheme.displayLarge
-        ?.copyWith(color: Colors.red[700])),
+        ?.copyWith(color: Colors.purple[700])),
   ]),
 )
 ```
@@ -791,7 +792,7 @@ Future<void> cacheAll(List<TripModel> trips, String userId) async {
 }
 ```
 
-- **Author:** Andres Felipe Garcia (rides, trip_history), Daniel Alfonso Rudas (emergency_events)
+- **Author:** Daniel Alfonso Rudas (emergency_events, rides, trip_history)
 
 ---
 
@@ -826,7 +827,76 @@ Future<WeatherData?> loadCachedWeather() async {
 }
 ```
 
-- **Author:** Andres Felipe Garcia
+- **Author:** Daniel Alfonso Rudas
+
+### Strategy 3 — SQLite Emergency Events Table and Trip History Table
+
+- **Description:** Two new SQLite tables extend the existing `uniride.db` schema (version bump 2 → 3 via `onUpgrade`). The `emergency_events` table stores emergency alerts dispatched by female passengers — both as a durable offline write buffer and as a permanent audit log. The `trip_history` table caches completed trip records for `TripHistoryScreen`, avoiding a repeated Firestore fetch on every profile visit.
+
+- **Justification:** Emergency events are the highest-stakes write in the app — losing one because the device had no connectivity at the moment of panic would be a critical failure. SQLite persistence guarantees the event survives app termination and is replayed when connectivity is restored. Trip history is an ideal cache target: it is append-only (completed trips never change), grows slowly, and is read frequently by passengers checking their history.
+
+- **Schema:**
+
+  | Table | Key Columns | Purpose |
+  |-------|------------|---------|
+  | `emergency_events` | `id TEXT PK`, `userId TEXT`, `rideId TEXT`, `latitude REAL`, `longitude REAL`, `accuracy REAL`, `createdAt INTEGER`, `synced INTEGER DEFAULT 0` | Durable offline write buffer for female passenger emergency alerts |
+  | `trip_history` | `id TEXT PK`, `userId TEXT`, `rideId TEXT`, `origin TEXT`, `destination TEXT`, `zone TEXT`, `price REAL`, `ratingGiven REAL`, `completedAt INTEGER`, `cachedAt INTEGER` | Completed trip cache for TripHistoryScreen offline fallback |
+
+- **Expiry Policies:**
+  - `emergency_events`: rows with `synced = 1` older than 30 days are purged at app start via `deleteOldSyncedEmergencies()`.
+  - `trip_history`: rows older than 7 days (`cachedAt < now - 7d`) are deleted by `deleteStaleHistory()` at app start via the same `addPostFrameCallback` hook used by `deleteStaleRides()`.
+
+- **Files:** `lib/core/db/database_helper.dart` (schema migration), `lib/core/db/daos/emergency_dao.dart`, `lib/core/db/daos/trip_history_dao.dart`, `lib/features/ride/services/emergency_service.dart`, `lib/features/profile/repositories/trip_history_repository.dart`
+
+- **Code Snippets:**
+
+```dart
+// Schema — added in onUpgrade (version bump 2 → 3)
+await db.execute('''
+  CREATE TABLE IF NOT EXISTS emergency_events (
+    id TEXT PRIMARY KEY,
+    userId TEXT NOT NULL,
+    rideId TEXT NOT NULL,
+    latitude REAL NOT NULL,
+    longitude REAL NOT NULL,
+    accuracy REAL NOT NULL,
+    createdAt INTEGER NOT NULL,
+    synced INTEGER NOT NULL DEFAULT 0
+  )
+''');
+
+await db.execute('''
+  CREATE TABLE IF NOT EXISTS trip_history (
+    id TEXT PRIMARY KEY,
+    userId TEXT NOT NULL,
+    rideId TEXT NOT NULL,
+    origin TEXT, destination TEXT, zone TEXT,
+    price REAL, ratingGiven REAL,
+    completedAt INTEGER, cachedAt INTEGER NOT NULL
+  )
+''');
+
+// EmergencyDao — insert event offline
+Future insertEmergency(EmergencyEvent event) async {
+  final db = await database;
+  await db.insert('emergency_events', event.toMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace);
+}
+
+// TripHistoryDao — batch cache after Firestore fetch
+Future cacheAll(List trips, String userId) async {
+  final db = await database;
+  final batch = db.batch();
+  final now = DateTime.now().millisecondsSinceEpoch;
+  for (final trip in trips) {
+    batch.insert('trip_history', {...trip.toMap(), 'cachedAt': now},
+        conflictAlgorithm: ConflictAlgorithm.replace);
+  }
+  await batch.commit(noResult: true);
+}
+```
+
+- **Author:** Daniel Alfonso Rudas
 
 ---
 
@@ -936,15 +1006,17 @@ class LRUCache<K, V> {
 }
 ```
 
-- **Author:** Andres Felipe Garcia
+- **Author:** Daniel Alfonso Rudas
 
 ---
 
 ### Strategy 2 — LRU Cache for Trip History
 
-- **Description:** A dedicated `LRUCache<String, List<TripModel>>` (capacity 10) held by `TripHistoryRepository` caches completed trip lists per user. Cache key: `'trip_history_{userId}'`. On a hit, `TripStatsService.compute()` runs immediately on the cached list in a background `Isolate` — no network call, no SQLite read. On a miss, Firestore is queried, the result is stored in both SQLite and the LRU cache, and stats are computed from the fresh list.
+- **Description:** A dedicated `LRUCache<String, List<TripModel>>` (capacity 10) held by `TripHistoryRepository` caches completed trip lists per user. Cache key: `'trip_history_{userId}'`. On a hit, `TripStatsService.compute()` runs immediately on the cached list in a background `Isolate` — no network call, no SQLite read. On a miss, Firestore is queried, the result is stored in both SQLite and the LRU cache, and stats are computed from the fresh list. `invalidate()` is called when a ride is marked completed so the next load reflects the new entry.
 
-- **Justification:** Trip history is read every time a passenger opens their profile section. The list is append-only during a session — `invalidate()` is called when a ride is marked completed so the next load reflects the new entry. Capacity 10 is sufficient since only one user's history is needed at a time.
+- **Justification:** Trip history is read every time a passenger opens their profile section. The list is append-only during a session. Capacity 10 is sufficient since only one user's history is needed at a time, keeping memory use negligible while still covering repeated profile visits within a session.
+
+- **Eviction Policy:** Least Recently Used — same `LinkedHashMap`-backed algorithm as the rides cache. `invalidate('trip_history_{userId}')` called on ride completion.
 
 - **Files:** `lib/core/cache/lru_cache.dart` (reused), `lib/features/profile/repositories/trip_history_repository.dart`, `lib/features/profile/viewmodels/trip_history_viewmodel.dart`
 
@@ -952,21 +1024,25 @@ class LRUCache<K, V> {
 
 ```dart
 class TripHistoryRepository {
-  final _cache = LRUCache<String, List<TripModel>>(capacity: 10);
+  final _cache = LRUCache>(capacity: 10);
   final _dao = TripHistoryDao();
 
-  Future<List<TripModel>> getTrips(String userId) async {
+  Future<List> getTrips(String userId) async {
     final key = 'trip_history_$userId';
-    final cached = _cache.get(key);
-    if (cached != null) return cached;   // L1: LRU hit
 
+    // L1: LRU in-memory cache
+    final cached = _cache.get(key);
+    if (cached != null) return cached;
+
+    // L2: Firestore
     try {
-      final trips = await _fetchFromFirestore(userId);  // L2: Firestore
+      final trips = await _fetchFromFirestore(userId);
       _cache.put(key, trips);
-      unawaited(_dao.cacheAll(trips, userId));           // background SQLite write
+      unawaited(_dao.cacheAll(trips, userId));  // background SQLite write
       return trips;
     } catch (_) {
-      return _dao.getByUserId(userId);                   // L3: SQLite fallback
+      // L3: SQLite offline fallback
+      return _dao.getByUserId(userId);
     }
   }
 
@@ -974,8 +1050,8 @@ class TripHistoryRepository {
 }
 ```
 
-- **Results:** Second and subsequent `TripHistoryScreen` opens within the same session are served from RAM. `TripStatsService.compute()` still runs in an `Isolate` on the cached list to keep the UI thread free even on cache hits.
-- **Author:** Andres Felipe Garcia
+- **Results:** Second and subsequent `TripHistoryScreen` opens within the same session are served from RAM (~microseconds). `TripStatsService.compute()` still runs in an `Isolate` on the cached list to keep the UI thread free even on cache hits.
+- **Author:** Daniel Alfonso Rudas
 
 ---
 
@@ -1122,27 +1198,84 @@ Future<void> processQueue() async {
 }
 ```
 
-- **Author:** Andres Felipe Garcia, Daniel Alfonso Rudas
+- **Author:** Daniel Alfonso Rudas
 
 ---
 
-### Strategy 2 — Connectivity Monitoring
+### Strategy 3 — Emergency Alert Offline Queue (Female Passenger Safety)
 
-- **Description:** `ConnectivityService` is a singleton wrapping `connectivity_plus` that exposes a reactive `Stream<bool> onStatusChanged` and a one-shot `Future<bool> isOnline()`. The `OfflineBanner` widget (red = offline, amber = cached) is placed as the first child inside `SafeArea` on every screen.
+- **Description:** `EmergencyService` implements a dedicated offline-first write path for emergency alerts dispatched exclusively by female passengers who feel unsafe during a ride due to harassment from the driver or another passenger. When `dispatchAlert()` is called: (1) the `EmergencyEvent` is immediately written to the SQLite `emergency_events` table with `synced = 0`; (2) the `triggerEmergency` Cloud Function is called concurrently; (3) if the Cloud Function succeeds, the SQLite row is updated to `synced = 1`; (4) if it fails (no connectivity), the row remains `synced = 0` and `SyncManager._syncEmergencies()` retries on reconnect with no retry cap. The passenger always receives immediate "Help is on the way" visual feedback regardless of Cloud Function outcome — the SQLite write is the durability guarantee.
 
-- **Files:** `Services/ConnectivityService.dart`, `Widgets/OfflineBanner.dart`
+- **Justification:** An emergency alert that silently fails because the device is offline defeats the entire purpose of the feature. Writing to SQLite first inverts the typical online-first pattern deliberately: in an emergency, durable persistence takes priority over freshness. No retry cap is applied — unlike the 3-retry limit for regular operations — because a safety alert must eventually reach the backend no matter how many reconnection attempts it takes.
+
+- **Offline-First Write Flow:**
+
+EmergencyService.dispatchAlert(userId, rideId, payload)
+│
+├── (1) SQLite INSERT emergency_events (synced = 0)  ← always first, synchronous
+│
+├── (2) triggerEmergency Cloud Function              ← concurrent, may fail
+│         ├── success → SQLite UPDATE synced = 1
+│         └── failure → row stays synced = 0
+│
+└── (3) UI: show "Help is on the way" regardless of step 2 outcome
+ConnectivityService.onStatusChanged (isOnline = true)
+└── SyncManager._syncEmergencies()
+├── SELECT WHERE synced = 0
+└── for each: call triggerEmergency CF → success → UPDATE synced = 1
+- **Files:** `lib/features/ride/services/emergency_service.dart`, `lib/core/connectivity/sync_manager.dart` (new `_syncEmergencies()` method), `lib/core/db/daos/emergency_dao.dart`
 
 - **Code Snippets:**
 
 ```dart
-late final Stream<bool> onStatusChanged = _connectivity
-    .onConnectivityChanged
-    .map((result) => result != ConnectivityResult.none)
-    .distinct()
-    .asBroadcastStream();
+Future<void> dispatchAlert({
+  required String userId,
+  required String rideId,
+  required EmergencyPayload payload,
+}) async {
+  // Step 1 — SQLite write first (offline-first for this feature)
+  final event = EmergencyEvent(
+    id: const Uuid().v4(),
+    userId: userId,
+    rideId: rideId,
+    latitude: payload.latitude,
+    longitude: payload.longitude,
+    accuracy: payload.accuracy,
+    createdAt: payload.timestamp,
+    synced: false,
+  );
+  await _dao.insertEmergency(event);
+
+  // Step 2 — Cloud Function call (best-effort, may fail offline)
+  try {
+    await _functions.httpsCallable('triggerEmergency').call({
+      'userId': userId,
+      'rideId': rideId,
+      'latitude': payload.latitude,
+      'longitude': payload.longitude,
+      'timestamp': payload.timestamp,
+    });
+    await _dao.markSynced(event.id);
+  } catch (_) {
+    // Row stays synced = 0; SyncManager retries on reconnect (no retry cap)
+  }
+}
+
+// SyncManager extension — no retry cap for emergency alerts
+Future<void> _syncEmergencies() async {
+  final unsynced = await _emergencyDao.getUnsynced();
+  for (final event in unsynced) {
+    try {
+      await _functions.httpsCallable('triggerEmergency').call(event.toMap());
+      await _emergencyDao.markSynced(event.id);
+    } catch (_) {
+      // Will retry on next reconnect — no discard limit
+    }
+  }
+}
 ```
 
-- **Author:** Andres Felipe Garcia
+- **Author:** Daniel Alfonso Rudas
 
 ---
 
@@ -1292,36 +1425,70 @@ WHERE event_name IN (
 
 ## Flutter (Dart)
 
-### BQ — Emergency Alert Distribution by Zone and Hour
+## Flutter (Dart)
 
-- **Description:** *"At which zones and hours of the day do passengers trigger emergency alerts most frequently, and what is the average time elapsed between alert creation and confirmed sync to the backend?"* Identifies safety hotspots on and around campus and validates the emergency feature's offline durability by measuring sync success rates and recovery times.
+### BQ8 — Female User Adoption and Ride Frequency After Emergency Button
 
-- **Data Source:** Firestore `emergencies` collection (written by `triggerEmergency` Cloud Function) → BigQuery via Firebase Extension → Looker Studio.
+- **Description:** *"What is the percentage of female user adoption and ride frequency after the introduction of the in-app emergency button and verified badge system during early morning and late-night hours?"* This question evaluates whether the in-app emergency button actually changes user behavior. It measures adoption and frequency before vs. after implementation to determine whether the feature had a real impact on app usage among the target demographic.
+
+- **Type:** Type 3 — evaluates whether the feature changes observable user behavior (ride frequency and adoption rate among female users at high-risk hours), not just whether it is used.
+
+- **Justification (Why Type 3?):** The answer requires comparing a behavioral metric (ride frequency at high-risk hours) across two time periods (before and after feature launch) for a specific user segment (female passengers). The feature's value is validated only if a measurable behavioral change is observed — not merely by counting emergency button presses.
+
+- **Data Source:** Firestore `users` collection (`gender` field), `rideRequests` (`completedAt`, `passengerId`, `status`), `emergencies` (`createdAt`, `userId`) → BigQuery via Firebase Extension → Looker Studio.
 
 - **Pipeline:**
-  1. `triggerEmergency` Cloud Function writes to `emergencies/{id}` with fields: `userId`, `rideId`, `latitude`, `longitude`, `zone` (resolved from coordinates), `createdAt`, `syncedAt`, `deviceWasOffline`.
-  2. The Firebase Extension streams every write to BigQuery dataset `firestore_export`, table `emergencies_raw_changelog`.
-  3. A BigQuery view `bq_emergency_distribution` computes:
+  1. The Firebase Extension streams writes on `users`, `rideRequests`, and `emergencies` to BigQuery dataset `firestore_export`.
+  2. A BigQuery view `bq8_female_adoption` computes adoption and frequency metrics split by a before/after cutoff date (feature launch date) and filtered to early morning (00:00–06:00) and late night (21:00–23:59) hours:
 
 ```sql
+WITH female_users AS (
+  SELECT JSON_VALUE(data, '$.userId') AS userId
+  FROM `project.firestore_export.users_raw_latest`
+  WHERE JSON_VALUE(data, '$.gender') = 'female'
+),
+rides_with_period AS (
+  SELECT
+    JSON_VALUE(r.data, '$.passengerId')                                       AS userId,
+    EXTRACT(HOUR FROM TIMESTAMP_MILLIS(
+      CAST(JSON_VALUE(r.data, '$.completedAt') AS INT64)))                    AS hour_of_day,
+    CASE
+      WHEN TIMESTAMP_MILLIS(CAST(JSON_VALUE(r.data, '$.completedAt') AS INT64))
+           < TIMESTAMP('2026-05-01') THEN 'before'
+      ELSE 'after'
+    END AS period
+  FROM `project.firestore_export.rideRequests_raw_latest` r
+  WHERE JSON_VALUE(r.data, '$.status') = 'completed'
+),
+female_rides AS (
+  SELECT r.*
+  FROM rides_with_period r
+  INNER JOIN female_users f ON r.userId = f.userId
+  WHERE r.hour_of_day BETWEEN 0 AND 5
+     OR r.hour_of_day BETWEEN 21 AND 23
+),
+emergency_users AS (
+  SELECT DISTINCT JSON_VALUE(data, '$.userId') AS userId
+  FROM `project.firestore_export.emergencies_raw_latest`
+)
 SELECT
-  JSON_VALUE(data, '$.zone')                                                   AS zone,
-  EXTRACT(HOUR FROM TIMESTAMP_MILLIS(
-    CAST(JSON_VALUE(data, '$.createdAt') AS INT64)))                           AS hour_of_day,
-  COUNT(*)                                                                      AS alert_count,
-  COUNTIF(JSON_VALUE(data, '$.deviceWasOffline') = 'true')                    AS offline_alerts,
-  AVG(CAST(JSON_VALUE(data, '$.syncedAt') AS INT64) -
-      CAST(JSON_VALUE(data, '$.createdAt') AS INT64)) / 1000.0                AS avg_sync_delay_seconds
-FROM `project.firestore_export.emergencies_raw_latest`
-GROUP BY zone, hour_of_day
-ORDER BY alert_count DESC
+  fr.period,
+  COUNT(DISTINCT fr.userId)                                        AS active_female_users,
+  COUNT(*)                                                         AS total_rides,
+  COUNT(*) / COUNT(DISTINCT fr.userId)                            AS avg_rides_per_user,
+  COUNT(DISTINCT eu.userId)                                        AS emergency_button_users,
+  COUNT(DISTINCT eu.userId) * 100.0 / COUNT(DISTINCT fr.userId)  AS adoption_rate_pct
+FROM female_rides fr
+LEFT JOIN emergency_users eu ON fr.userId = eu.userId
+GROUP BY fr.period
+ORDER BY fr.period DESC
 ```
 
 - **Visualization (Looker Studio):**
-  - Heatmap — Zone × Hour of Day grid with `alert_count` as color intensity.
-  - KPI cards — Total alerts, offline alert percentage, average sync delay (seconds).
-  - Bar chart — Top 5 zones by alert count.
-  - Time series — Daily alert count over the last 30 days.
+  - KPI cards — Female active users before vs. after (absolute + % change), emergency button adoption rate.
+  - Bar chart — Average rides per female user at high-risk hours, split by before/after period.
+  - Time series — Weekly female ride count at early morning and late-night hours, with feature launch date marked as a vertical reference line.
+  - Pie chart — Proportion of female passengers who have used the emergency button at least once.
 
 - **Author:** Daniel Alfonso Rudas
 
@@ -1331,7 +1498,7 @@ ORDER BY alert_count DESC
 
 - **Description:** *"How does total COP spent per passenger correlate with their gamification level and retention rate over 30 days, and which origin zones generate the highest revenue per trip?"* Validates the revenue model by identifying high-value passenger segments and geographic revenue concentration.
 
-- **Data Source:** Firestore `rideRequests` (completed trips with price), `userGamification` (level, points), `users` (registration date) → BigQuery via Firebase Extension → Looker Studio.
+- **Data Source:** Firestore `rideRequests` (completed trips with price), `userGamification` (level, points) → BigQuery via Firebase Extension → Looker Studio.
 
 - **Pipeline:**
   1. The Firebase Extension streams writes on `rideRequests` and `userGamification` to BigQuery.
@@ -1342,15 +1509,14 @@ WITH completed AS (
   SELECT
     JSON_VALUE(r.data, '$.passengerId')                                   AS userId,
     JSON_VALUE(r.data, '$.zone')                                          AS zone,
-    CAST(JSON_VALUE(r.data, '$.price') AS FLOAT64)                       AS price,
-    TIMESTAMP_MILLIS(CAST(JSON_VALUE(r.data, '$.completedAt') AS INT64)) AS completed_ts
+    CAST(JSON_VALUE(r.data, '$.price') AS FLOAT64)                       AS price
   FROM `project.firestore_export.rideRequests_raw_latest` r
   WHERE JSON_VALUE(r.data, '$.status') = 'completed'
 ),
 gamification AS (
   SELECT
-    JSON_VALUE(g.data, '$.userId')               AS userId,
-    CAST(JSON_VALUE(g.data, '$.level') AS INT64) AS level,
+    JSON_VALUE(g.data, '$.userId')                AS userId,
+    CAST(JSON_VALUE(g.data, '$.level') AS INT64)  AS level,
     CAST(JSON_VALUE(g.data, '$.points') AS INT64) AS points
   FROM `project.firestore_export.userGamification_raw_latest` g
 )
@@ -1370,7 +1536,7 @@ GROUP BY c.userId, g.level, g.points, c.zone
   - KPI cards — Total platform revenue, average spend per user, top revenue-generating zone.
   - Table — Top 10 passengers by total spend with their gamification level.
 
-- **Author:** Andres Felipe Garcia
+- **Author:** Daniel Alfonso Rudas
 
 ---
 
