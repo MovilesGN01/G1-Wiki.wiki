@@ -33,7 +33,7 @@
 ---
 ## 3. Features List
 
-## Sprint 2 & 3 features
+# Sprint 2 & 3 features
 
 ### iOS (Swift)
 
@@ -120,7 +120,9 @@
 | Feature | Description | Category | Author |
 |--------|------------|----------|--------|
 
-# 5. Multi-threading / Concurrency Strategies
+---
+
+# 4. Multi-threading / Concurrency Strategies
 
 ## Swift (iOS)
 
@@ -128,7 +130,6 @@
 
 - Description:
 - Justification:
-- Why MainActor was required:
 - Files:
 - Code Snippets:
 - Results:
@@ -136,7 +137,7 @@
 
 ---
 
-### Strategy 2 — Parallel Async I/O with async let
+### Strategy 2 — Parallel Async I/O using async let
 
 - Description:
 - Justification:
@@ -164,7 +165,7 @@
 
 - Description:
 - Justification:
-- Why UI synchronization was required:
+- UI Synchronization Flow:
 - Files:
 - Code Snippets:
 - Results:
@@ -185,7 +186,7 @@
 
 ---
 
-### Strategy 2 — Future-based Asynchronous Operations
+### Strategy 2 — Future-based Async Operations
 
 - Description:
 - Justification:
@@ -196,7 +197,7 @@
 
 ---
 
-# 6. Local Storage Strategies
+# 5. Local Storage Strategies
 
 ## Swift (iOS)
 
@@ -262,11 +263,11 @@
 
 ---
 
-# 7. Caching Strategies
+# 6. Caching Strategies
 
 ## Swift (iOS)
 
-### Strategy 1 — NSCache In-Memory Caching
+### Strategy 1 — NSCache In-Memory Cache
 
 - Description:
 - Justification:
@@ -304,7 +305,7 @@
 
 ---
 
-# 8. Eventual Connectivity Strategies
+# 7. Eventual Connectivity Strategies
 
 ## Swift (iOS)
 
@@ -356,3 +357,52 @@
 - Code Snippets:
 - Author:
 
+---
+
+# 8. Business Questions (BQ)
+
+## Sprint 2 & Sprint 3 BQs
+
+### Swift (iOS)
+
+| Sprint | BQ | Description | Visualization | Author |
+|---|---|---|---|---|
+| Sprint 2 |  |  |  |  |
+| Sprint 3 |  |  |  |  |
+
+---
+
+### Flutter (Dart)
+
+| Sprint | BQ | Description | Visualization | Author |
+|---|---|---|---|---|
+| Sprint 2 |  |  |  |  |
+| Sprint 3 |  |  |  |  |
+
+---
+
+## Sprint 4 BQs
+
+### Swift (iOS)
+
+#### BQ 1
+
+- Description:
+- Data Source:
+- Pipeline:
+- Visualization:
+- Dashboard Link:
+- Author:
+
+---
+
+### Flutter (Dart)
+
+#### BQ 1
+
+- Description:
+- Data Source:
+- Pipeline:
+- Visualization:
+- Dashboard Link:
+- Author:
