@@ -33,7 +33,7 @@
 ---
 ## 3. Features List
 
-# iOS Features — UniRide (Swift)
+## Sprint 2 & 3 features
 
 ### iOS (Swift)
 
@@ -107,5 +107,18 @@
 | Rate Ride Sheet | Post-trip star rating popup; calls rating Cloud Function online; queues in `pending_operations` offline with duplicate-check on sync | Rides | Daniel Alfonso Rudas | Sprint ?|
 
 ---
+
+## Sprint 4 features
+
+### iOS (Swift)
+
+| Feature | Description | Category | Author |
+|--------|------------|----------|--------|
+
+### Flutter (Dart)
+ 
+| Feature | Description | Category | Author | Sprint |
+|--------|------------|----------|--------|--------|
+
 
 ## 4. Business Questions (BQ)
