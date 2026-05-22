@@ -1743,7 +1743,7 @@ ListView.builder(
     return _TripCard(trip: vm.trips[i - headerCount]);
   },
 )
-
+```
 ### Profile 2 — Flutter DevTools Performance (Raster Thread)
 
 - **Tool:** Flutter DevTools — Performance tab (Raster thread timeline, Layer tree inspector)
@@ -1770,7 +1770,7 @@ if (i == 2) return _WeeklyChart(counts: vm.stats!.weeklyTripCounts);
 if (i == 2) return RepaintBoundary(
   child: _WeeklyChart(counts: vm.stats!.weeklyTripCounts),
 );
-
+```
 ### Profile 3 — Flutter DevTools CPU Profiler (Build Phase)
 
 - **Tool:** Flutter DevTools — CPU Profiler (method-level flame chart, filtered to `_WeeklyChart.build`)
