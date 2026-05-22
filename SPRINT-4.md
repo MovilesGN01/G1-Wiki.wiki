@@ -117,8 +117,8 @@
 
 ### Flutter (Dart)
  
-| Feature | Description | Category | Author | Sprint |
-|--------|------------|----------|--------|--------|
+| Feature | Description | Category | Author |
+|--------|------------|----------|--------|
 
 
 ## 4. Business Questions (BQ)
