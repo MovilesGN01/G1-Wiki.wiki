@@ -138,23 +138,14 @@
 
   | Feature | Description | Category | Author |
   |--------|------------|----------|--------|
-  | Ride Search | Full-text ride search presented as `fullScreenCover`; `SearchRidesViewModel` uses Combine `debounce(300ms) + removeDuplicates()` piped to `DispatchQueue.global(qos: .userInitiated)` for
-  background filtering; results published on main thread; `LazyVStack` for efficient rendering | Search / Concurrency | Camilo Sánchez |
-  | Ride Filter Sheet | Bottom sheet (`RideFilterSheet`) with three filter controls: horizontal zone pill scroller, +/− minimum seats stepper (1–8), and minimum rating picker (All / 4.0+ / 4.5+); replaces
-  previous inline filter UI in `RidesView` | Rides / UX | Camilo Sánchez |
-  | Analytics Dashboard | `AnalyticsDashboardView` sheet accessible from a card in `HomeView`; backed by `AnalyticsCacheService` with two `NSCache` instances (300-second TTL) for zone peak hours and top zones
-  data; falls back to Firestore on cache miss | Analytics / Caching | Camilo Sánchez |
-  | Favorite Routes (Local Storage) | Drivers can save origin → destination pairs as favorites stored in a dedicated CoreData stack (`FavoritePersistenceController`); duplicate saves increment `useCount`;
-  favorites sorted by `useCount DESC` and surfaced in `CreateRideView` to pre-fill the form | Local Storage | Camilo Sánchez |
-  | calculateZonePeakHours (CF) | Firestore trigger (`onDocumentCreated("rides/{rideId}")`); reads all rides, normalises zone names, builds a zone × hour count matrix, and writes to
-  `analytics_cache/zonePeakHours` as a JSON array; paired with a BigQuery view (`zone_peak_hours`) for the BQ9 dashboard | Analytics / Cloud Functions | Camilo Sánchez |
-  | Wallet | Balance display, last 10 transactions, and preferred payment method selector backed by Firebase Firestore. Uses a 3-layer cache strategy (NSCache → JSON snapshot → Firebase) so the wallet always
-  loads instantly and works fully offline. `NWPathMonitor` auto-refreshes on reconnect. Fires Firebase Analytics events for the BQ10 offline usage pipeline. | Finance / Offline | Carlos Santoyo |
-  | Help Center | Self-service FAQ (from Firestore `faq` collection, cached 10 min via `FAQCacheService`) and offline-capable support ticket system. Tickets created offline are saved to `pending_support.json`
-  and synced to Firebase automatically on reconnect via `SupportTicketService`. Fires Firebase Analytics events for the BQ10 pipeline. | Support / Offline | Carlos Santoyo |
-  | Firebase Analytics Pipeline (BQ10) | `AnalyticsService` fires 8 custom events (`wallet_opened`, `wallet_loaded_from_cache`, `wallet_transaction_viewed`, `wallet_offline_snapshot_loaded`, `help_opened`,
-  `ticket_created`, `pending_ticket_synced`, `faq_loaded_cache`) tagged with `online`, `createdOffline`, `syncSuccess`, `cacheHit`, `syncTime`, and `loadTime` parameters. Events flow Firebase Analytics →
-  BigQuery export → Looker Studio dashboard to answer BQ10. | Analytics / Business Intelligence | Carlos Santoyo |
+  | Ride Search | Full-text ride search presented as `fullScreenCover`; `SearchRidesViewModel` uses Combine `debounce(300ms) + removeDuplicates()` piped to `DispatchQueue.global(qos: .userInitiated)` for background filtering; results published on main thread; `LazyVStack` for efficient rendering | Search / Concurrency | Camilo Sánchez |
+  | Ride Filter Sheet | Bottom sheet (`RideFilterSheet`) with three filter controls: horizontal zone pill scroller, +/− minimum seats stepper (1–8), and minimum rating picker (All / 4.0+ / 4.5+); replaces previous inline filter UI in `RidesView` | Rides / UX | Camilo Sánchez |
+  | Analytics Dashboard | `AnalyticsDashboardView` sheet accessible from a card in `HomeView`; backed by `AnalyticsCacheService` with two `NSCache` instances (300-second TTL) for zone peak hours and top zones data; falls back to Firestore on cache miss | Analytics / Caching | Camilo Sánchez |
+  | Favorite Routes (Local Storage) | Drivers can save origin → destination pairs as favorites stored in a dedicated CoreData stack (`FavoritePersistenceController`); duplicate saves increment `useCount`; favorites sorted by `useCount DESC` and surfaced in `CreateRideView` to pre-fill the form | Local Storage | Camilo Sánchez |
+  | calculateZonePeakHours (CF) | Firestore trigger (`onDocumentCreated("rides/{rideId}")`); reads all rides, normalises zone names, builds a zone × hour count matrix, and writes to `analytics_cache/zonePeakHours` as a JSON array; paired with a BigQuery view (`zone_peak_hours`) for the BQ9 dashboard | Analytics / Cloud Functions | Camilo Sánchez |
+  | Wallet | Balance display, last 10 transactions, and preferred payment method selector backed by Firebase Firestore. Uses a 3-layer cache strategy (NSCache → JSON snapshot → Firebase) so the wallet always loads instantly and works fully offline. `NWPathMonitor` auto-refreshes on reconnect. Fires Firebase Analytics events for the BQ10 offline usage pipeline. | Finance / Offline | Carlos Santoyo |
+  | Help Center | Self-service FAQ (from Firestore `faq` collection, cached 10 min via `FAQCacheService`) and offline-capable support ticket system. Tickets created offline are saved to `pending_support.json` and synced to Firebase automatically on reconnect via `SupportTicketService`. Fires Firebase Analytics events for the BQ10 pipeline. | Support / Offline | Carlos Santoyo |
+  | Firebase Analytics Pipeline (BQ10) | `AnalyticsService` fires 8 custom events (`wallet_opened`, `wallet_loaded_from_cache`, `wallet_transaction_viewed`, `wallet_offline_snapshot_loaded`, `help_opened`, `ticket_created`, `pending_ticket_synced`, `faq_loaded_cache`) tagged with `online`, `createdOffline`, `syncSuccess`, `cacheHit`, `syncTime`, and `loadTime` parameters. Events flow Firebase Analytics → BigQuery export → Looker Studio dashboard to answer BQ10. | Analytics / Business Intelligence | Carlos Santoyo |
 
   ### Flutter (Dart)
 
