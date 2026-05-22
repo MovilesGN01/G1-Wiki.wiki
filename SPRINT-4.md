@@ -31,9 +31,9 @@
 - Justification:
 
 ---
-## 3. Features List
+# 3. Features List
 
-# Sprint 2 & 3 features
+## Sprint 2 & 3 features
 
 ### iOS (Swift)
 
