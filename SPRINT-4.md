@@ -1276,6 +1276,8 @@ WHERE event_name IN (
 
 ## Swift (iOS)
 
+Traces repository: [Link](https://drive.google.com/drive/folders/1uMeVOjhthj-qDBxRxg6d-53JQDcgF7M0?usp=sharing)
+
 ### Profile 1 — CPU Profiler
 
 - **Tool:** Xcode Instruments — CPU Profiler (Heaviest Stack Trace by Cycles)
@@ -1283,9 +1285,16 @@ WHERE event_name IN (
 - **Finding:** Opening `RideFilterSheet` caused heavy layout recalculation on the Main Thread. SwiftUI was measuring the text of every zone pill simultaneously during the sheet opening animation via `icu::BreakIterator` (Unicode character boundary detection) — a CPU-intensive operation that blocked the UI thread.
 - **Heaviest stack before:** `__54-[UISheetPresentationController _transitionWillBegin:]` = **1.06 G cycles** — marked in pink by Instruments. Call chain: `UISheetPresentationController` → `StackLayout.prioritize` → `NSCoreTypesetter` → `icu::BreakIterator::buildInstance`. Total app cycles: 11.65 G.
 - **Screenshots:**
-<img width="1112" height="870" alt="image" src="https://github.com/user-attachments/assets/cbbc06f3-57fe-4df3-bfaf-7ecc62b08049" />
-<img width="1600" height="716" alt="image" src="https://github.com/user-attachments/assets/62b57d6d-141d-4aab-b3fd-904a28ac246a" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/cbbc06f3-57fe-4df3-bfaf-7ecc62b08049"
+       style="max-width:100%; height:auto;"
+       alt="image">
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/62b57d6d-141d-4aab-b3fd-904a28ac246a"
+       style="max-width:100%; height:auto;"
+       alt="image">
+</p>
 
 #### Optimization — LazyHStack in RideFilterSheet
 
@@ -1302,8 +1311,11 @@ WHERE event_name IN (
   }
   ```
 - **After:** 
-<img width="1122" height="914" alt="image" src="https://github.com/user-attachments/assets/5156b4cc-5aff-43d4-a2f7-c5986d3cf9a8" />
-
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5156b4cc-5aff-43d4-a2f7-c5986d3cf9a8"
+       style="max-width:100%; height:auto;"
+       alt="image">
+</p>
 - **Result: −28% cycles on sheet transition.**
 - **Files:** `GN1Swift/Views/RideFilterSheet.swift`
 - **Author:** Camilo Sánchez
@@ -1333,8 +1345,11 @@ WHERE event_name IN (
 - **No optimization needed.** Memory footprint is within expected bounds; no leaks or abnormal retention detected.
 - **Files monitored:** `Services/AnalyticsCacheService.swift`, `ViewModels/AnalyticsDashboardViewModel.swift`
 - **Screenshots:** 
-<img width="1600" height="938" alt="image" src="https://github.com/user-attachments/assets/8b2978d4-4974-487a-9ea0-e4df80ad269e" />
-
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/8b2978d4-4974-487a-9ea0-e4df80ad269e"
+       style="max-width:100%; height:auto;"
+       alt="image">
+</p>
 - **Author:** Camilo Sánchez
 
 ---
@@ -1354,8 +1369,11 @@ WHERE event_name IN (
   | Total SwiftUI updates | 317,005 |
 
 - **Screenshots:** 
-<img width="1600" height="755" alt="image" src="https://github.com/user-attachments/assets/06a9fb8c-800e-4cc1-a945-a22e32077f83" />
-
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/06a9fb8c-800e-4cc1-a945-a22e32077f83"
+       style="max-width:100%; height:auto;"
+       alt="image">
+</p>
 
 #### Optimization — RideCard extracted as a struct
 
