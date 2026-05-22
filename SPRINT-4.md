@@ -1282,7 +1282,10 @@ WHERE event_name IN (
 - **Session:** Scrolling the rides list, opening `RideFilterSheet` multiple times.
 - **Finding:** Opening `RideFilterSheet` caused heavy layout recalculation on the Main Thread. SwiftUI was measuring the text of every zone pill simultaneously during the sheet opening animation via `icu::BreakIterator` (Unicode character boundary detection) — a CPU-intensive operation that blocked the UI thread.
 - **Heaviest stack before:** `__54-[UISheetPresentationController _transitionWillBegin:]` = **1.06 G cycles** — marked in pink by Instruments. Call chain: `UISheetPresentationController` → `StackLayout.prioritize` → `NSCoreTypesetter` → `icu::BreakIterator::buildInstance`. Total app cycles: 11.65 G.
-- **Screenshots:** [Before 1 — Heaviest Stack Trace con UISheetPresentationController a 1.06 G marcado en rosado] [Before 2 — Timeline CPU mostrando spike al momento de abrir el filter sheet] [Before 3 — Samples table con 6 entradas de UISheetPresentationController en Main Thread] [After — Heaviest Stack Trace con UISheetPresentationController a 761 M sin rosado]
+- **Screenshots:**
+<img width="1112" height="870" alt="image" src="https://github.com/user-attachments/assets/cbbc06f3-57fe-4df3-bfaf-7ecc62b08049" />
+<img width="1600" height="716" alt="image" src="https://github.com/user-attachments/assets/62b57d6d-141d-4aab-b3fd-904a28ac246a" />
+
 
 #### Optimization — LazyHStack in RideFilterSheet
 
@@ -1298,7 +1301,9 @@ WHERE event_name IN (
       ForEach(zones, id: \.self) { zone in ... }
   }
   ```
-- **After:** `__54-[UISheetPresentationController _transitionWillBegin:]` = **761 M cycles** — no longer highlighted as the bottleneck. Total app cycles: 4.01 G.
+- **After:** 
+<img width="1122" height="914" alt="image" src="https://github.com/user-attachments/assets/5156b4cc-5aff-43d4-a2f7-c5986d3cf9a8" />
+
 - **Result: −28% cycles on sheet transition.**
 - **Files:** `GN1Swift/Views/RideFilterSheet.swift`
 - **Author:** Camilo Sánchez
