@@ -22,34 +22,58 @@
 
 # 2. Value Proposition
 
-- **Description:** UniRide is a peer-to-peer carpooling platform designed exclusively for the Universidad de los Andes campus community. It connects verified students and faculty who share commutes, enabling cost-effective, safe, and trusted transportation within an institutional environment. The platform operates fully offline-capable, ensuring usability in low-connectivity campus zones.
+- **Description:** UniRide is a peer-to-peer carpooling platform designed exclusively for the Universidad de los Andes campus community. It connects verified students and faculty who share commutes, enabling cost-effective, safe, and trusted transportation within an institutional environment. The platform operates with a full offline-first architecture across both iOS and Flutter implementations, ensuring usability in low-connectivity campus zones — validated through real Firebase Analytics and BigQuery data pipelines.
 
 - **Target Users:** Students and faculty of Universidad de los Andes, verified by institutional `@uniandes.edu.co` email. Roles: passenger (books rides), driver (offers rides), or both.
 
 - **Revenue Model:** Per-ride commission as a percentage of the ride price paid through the in-app Wallet. Future roadmap includes a premium driver subscription tier with analytics insights and priority listing.
 
 - **Implemented Features Supporting the Value Proposition:**
-  - **Wallet** — cashless in-app payments with full offline access; users can review balance and transactions even without connectivity
-  - **Help Center** — self-service FAQ and offline-capable support ticket system; tickets created offline sync automatically on reconnect
-  - **Ride Search & Filtering** — fast, debounced full-text search and multi-criteria filtering for passengers
-  - **Analytics Dashboard** — demand heatmap by zone and hour so drivers know when and where to offer rides
-  - **Personalized Recommendations** — AI-powered ride suggestions based on user history via `updateUserAnalytics` Cloud Function
-  - **GPS & Route Visualization** — real-world MapKit routes between origin and destination
-  - **Gamification** — points, badges, and leaderboard to drive retention and repeat usage
-  - **AI Chatbot (Gemini)** — in-app trip assistance available from any tab
-  - **Emergency Button** — one-tap panic alert with GPS location capture, fully functional offline, giving passengers confidence in their safety at all times
-  - **Trip History with Statistics** — passengers can review all completed rides with aggregate spending and engagement metrics, reinforcing platform transparency and trust
+  - **Authentication & Trust**
+    - Institutional email verification (`@uniandes.edu.co`) enforces a campus-exclusive, trusted community
+    - Multi-step registration with role selection (passenger, driver, or both); password recovery via email reset
+    - Session restoration — persisted across app restarts and fully functional offline
+    - NFC Badge Verification — reads physical campus access tags; degrades gracefully to local verification when offline
+  - **Ride Marketplace**
+    - Available Rides with multi-layer offline fallback (CoreData / SQLite → Firebase) — passengers browse rides even without connectivity, with an animated offline banner indicating the data source
+    - Full-text Ride Search with 300 ms debounce — background thread filtering keeps the UI responsive at any list size
+    - Advanced Ride Filtering — zone picker, minimum seats stepper, minimum rating selector
+    - Quick Reserve and Ride Detail View — streamlined booking flow with duplicate-request guard
+    - Smart Ride Urgency Indicator — classifies rides as "Almost Full / Filling Fast / Available" to guide passenger decisions
+    - Create Ride with GPS address autocomplete and offline write support; pending rides sync automatically on reconnect; expired pending rides surface as one-at-a-time user alerts
+    - Favorite Routes — drivers save recurring origin → destination pairs (sorted by use frequency) to pre-fill the Create Ride form faster
+    - My Bookings — real-time and offline-capable view of active and past ride requests
+    - Rate Ride — post-trip star rating submitted online or queued offline and synced on reconnect
+  - **Navigation & Context-Awareness**
+    - GPS Location Service with real-time coordinate tracking and permission handling
+    - Ride Route Visualization — real-world routes between origin and destination (MapKit Directions)
+    - GPS Reverse Geocoding — auto-fills the origin field on HomeScreen using device coordinates
+    - Weather-Aware Home — integrates a public weather API for temperature and precipitation probability; rain warning banner auto-refreshes every 15 min and persists the last result for offline display
+  - **Safety**
+    - Emergency Button (female passengers) — one-tap panic alert during active rides; GPS captured in a background thread; fully offline-first with SQLite durability and unlimited sync retries; passenger receives immediate visual confirmation regardless of connectivity
+    - Report User — community moderation with 5 predefined categories and a 300-character description; pending reports queued and retried on reconnect
+  - **Finance**
+    - Wallet — balance, last 10 transactions, and preferred payment method; 3-layer cache (NSCache → JSON snapshot → Firebase) guarantees instant load and full offline access; auto-refreshes on reconnect; fires Firebase Analytics events for BQ10
+  - **Engagement & Retention**
+    - Gamification — points, level progress indicator, unlockable badges, and top-100 leaderboard; hash + timestamp validation avoids redundant cloud calls
+    - AI Chatbot (Gemini) — in-app trip assistance accessible from any tab; input disabled with contextual message when offline
+    - Personalized Ride Recommendations — AI-powered suggestions via `updateUserAnalytics` Cloud Function, cached per session to skip redundant calls on repeat visits
+    - Trip History with Statistics — all completed rides with aggregate data (total trips, total COP spent, average rating given, top origin zone, 4-week bar chart); statistics computed in a background thread for zero UI jank on large histories
+  - **Support**
+    - Help Center — self-service FAQ (Firestore, cached 10 min) + offline-capable support ticket system; tickets created offline sync automatically on reconnect; fires Firebase Analytics events for BQ10
+  - **Analytics & Intelligence**
+    - Analytics Dashboard — zone peak-hour heatmap and top zones card so drivers optimize their availability; backed by a 300-second in-memory cache
+    - Firebase Analytics Pipeline (BQ10) — 8 custom events tagged with `online`/`offline`, `cacheHit`, `loadTime`, and `syncTime` parameters, flowing from Firebase Analytics to BigQuery to Looker Studio
 
 - **Business Questions Supporting the Value Proposition:**
+  - **BQ8** — *What is the percentage of female user adoption and ride frequency after the introduction of the in-app emergency button at early morning and late-night hours?* → Validates safety feature ROI and measures real behavioral impact on the highest-risk demographic.
   - **BQ9** — *Which zones have the highest ride demand at their peak hour?* → Enables driver supply optimization and demand forecasting.
   - **BQ10** — *What percentage of support requests and wallet interactions happen while users are offline, and how does eventual connectivity improve feature usability?* → Quantifies the ROI of the offline-first architecture and validates the engineering investment in eventual connectivity.
-  - **BQ (Flutter) — Emergency Alert Distribution** — *At which zones and hours do passengers trigger emergency alerts most frequently?* → Identifies safety hotspots and validates offline durability of the emergency feature.
-  - **BQ (Flutter) — Passenger Spending & Engagement** — *How does total COP spent per passenger correlate with gamification level and which zones generate the highest revenue per trip?* → Validates the revenue model and identifies high-value segments.
+  - **BQ — Passenger Spending & Engagement** — *How does total COP spent per passenger correlate with gamification level and which origin zones generate the highest revenue per trip?* → Validates the revenue model and identifies high-value user segments.
 
-- **Collected Data:** Ride bookings and completions, wallet transactions and balance snapshots, support ticket creation timestamps and sync times, feature interactions tagged with `online`/`offline` status at the moment of use, cache hit rates and load times, zone and hour demand distributions, user ratings and gamification points, emergency alert events with GPS coordinates and sync delay, completed trip history with spending and rating data per passenger.
+- **Collected Data:** Ride bookings and completions (origin zone, departure hour, price, seat count); wallet transactions and balance snapshots; support ticket creation timestamps and sync recovery times; feature interactions tagged with `online`/`offline` status at the moment of use; cache hit rates and load times; zone × hour demand distributions; user gamification points, level, badges, and leaderboard position; emergency alert events with GPS coordinates, dispatch timestamp, and sync delay; completed trip history (origin, destination, price paid, rating given) per passenger; female passenger ride frequency at high-risk hours (00:00–06:00 and 21:00–23:59) before and after emergency feature launch; weather conditions (temperature, precipitation probability) correlated with ride demand; NFC badge scan events.
 
-- **Justification:** The value proposition depends on reliability. A campus commute app that fails without Wi-Fi loses users permanently. By proving — through Firebase Analytics and BigQuery — that users successfully complete wallet and support actions offline (with automatic sync on reconnect), we demonstrate that the offline-first architecture delivers measurable usability improvements. Cache performance data (99.7% load time reduction on NSCache hit) further validates that engineering optimizations translate directly into user-perceived speed, supporting retention and platform adoption. The emergency button reinforces trust in the platform for female passengers, a key demographic, and the trip history feature increases engagement by giving passengers a transparent record of their usage and spending.
-
+- **Justification:** UniRide's value proposition rests on three pillars: **trust**, **reliability**, and **data-driven supply-demand matching**. Trust is established through institutional email verification, NFC badge confirmation, community moderation (report user), and the emergency button — the only campus commute platform to offer GPS-durable panic alerts for female passengers, directly addressing a key adoption barrier for this demographic. Reliability is demonstrated empirically: BQ10 tracks what fraction of wallet and support interactions occur offline — if that share is significant, the 3-layer cache and SyncManager directly protect revenue and prevent churn. Profiling data reinforces this (99.7% load time reduction on NSCache hit; −80% SwiftUI re-evaluation reduction after RideCard struct extraction), proving micro-optimizations translate into measurable UX improvements that users feel. Data-driven matching is validated by BQ9 (zone peak hours enable supply-side driver optimization) and the Spending & Engagement BQ (correlating gamification level with COP spent, proving retention mechanics generate real revenue). BQ8 closes the investment loop: a measurable increase in female late-night ride frequency after the emergency button launch confirms the feature drives platform adoption — not just safety compliance.
 ---
 
 # 3. Features List
