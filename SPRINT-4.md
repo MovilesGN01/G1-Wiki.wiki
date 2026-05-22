@@ -1276,7 +1276,7 @@ WHERE event_name IN (
 
 ## Swift (iOS)
 
-Traces repository: [Link](https://drive.google.com/drive/folders/1uMeVOjhthj-qDBxRxg6d-53JQDcgF7M0?usp=sharing)
+**Traces repository:** [Link](https://drive.google.com/drive/folders/1uMeVOjhthj-qDBxRxg6d-53JQDcgF7M0?usp=sharing)
 
 ### Profile 1 — CPU Profiler
 
