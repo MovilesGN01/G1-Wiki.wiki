@@ -1130,7 +1130,7 @@ AnimatedContainer(
 
 # 8. Business Questions (BQ)
 
-- **Dashboard Link:** [Insert Looker Studio dashboard URL after deployment]
+- **Dashboard Link:** [Link Dashboard](https://datastudio.google.com/reporting/96283e0b-1045-439d-83d3-03198c8bc384)
 
 ## Sprint 4 BQs
 
