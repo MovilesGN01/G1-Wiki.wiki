@@ -361,25 +361,7 @@
 
 # 8. Business Questions (BQ)
 
-## Sprint 2 & Sprint 3 BQs
-
-### Swift (iOS)
-
-| Sprint | BQ | Description | Visualization | Author |
-|---|---|---|---|---|
-| Sprint 2 |  |  |  |  |
-| Sprint 3 |  |  |  |  |
-
----
-
-### Flutter (Dart)
-
-| Sprint | BQ | Description | Visualization | Author |
-|---|---|---|---|---|
-| Sprint 2 |  |  |  |  |
-| Sprint 3 |  |  |  |  |
-
----
+- Dashboard Link:
 
 ## Sprint 4 BQs
 
@@ -391,7 +373,6 @@
 - Data Source:
 - Pipeline:
 - Visualization:
-- Dashboard Link:
 - Author:
 
 ---
@@ -404,5 +385,4 @@
 - Data Source:
 - Pipeline:
 - Visualization:
-- Dashboard Link:
 - Author:
