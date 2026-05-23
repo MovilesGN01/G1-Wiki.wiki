@@ -512,6 +512,79 @@ $query
 
 ---
 
+### Strategy 5 — Structured Concurrency with MainActor on ReportViewModel
+
+- **Description:** `ReportViewModel` uses Swift's structured concurrency model with explicit `MainActor` guarantees. `CloudFunctionsService.reportUser()` executes its completion handler on a background thread; `withCheckedContinuation` bridges this callback-based API into Swift `async/await` inside `sendReport()`. The `submit()` function launches a `Task` to avoid blocking the main thread during the Firebase call, and all resulting state mutations on `@Published var state` are automatically dispatched on the main thread through `@MainActor` class isolation.
+
+- **Justification:** SwiftUI's `@Published` properties must only be mutated from the main thread. Firebase Cloud Functions completion handlers arrive on background threads. Marking `ReportViewModel` as `@MainActor` provides compile-time thread safety enforcement through Swift's actor isolation system, eliminating the need for manual `DispatchQueue.main.async` calls.
+
+- **Files:** `ViewModels/ReportViewModel.swift`
+
+- **Code Snippets:**
+
+```swift
+@MainActor
+final class ReportViewModel: ObservableObject {
+    @Published var state: ReportSubmissionState = .idle
+
+    func submit(reportedUserId: String, reportedUserName: String) {
+        state = .loading
+        Task {
+            let success = await sendReport(report)
+            state = success ? .success : .failure("No connection. Your report was saved and will be sent when you reconnect.")
+        }
+    }
+
+    private func sendReport(_ report: IncidentReport) async -> Bool {
+        await withCheckedContinuation { continuation in
+            CloudFunctionsService.shared.reportUser(report: report) { result in
+                continuation.resume(returning: result)
+            }
+        }
+    }
+}
+```
+
+- **Results:** Zero main thread violations. All `ReportSubmissionState` transitions (idle → loading → success/failure) render without race conditions or Xcode runtime warnings.
+- **Author:** Sebastian Ojeda
+
+---
+
+### Strategy 2 — Offline Persistence with UserDefaults
+
+- **Description:** If `sendReport()` returns `false` due to a network failure, `ReportViewModel` serializes the pending report as `[String: String]` and persists it in `UserDefaults` under the key `"uniride_pending_report"`. On recovery, `retryPendingReportIfNeeded()` reads the stored entry, reconstructs the `IncidentReport`, re-attempts the Firebase call, and removes the entry on success. No report is lost if the user submits while offline.
+
+- **Justification:** Firebase Cloud Functions require an active network connection. UserDefaults provides a lightweight, zero-dependency persistence layer suitable for a single pending report — CoreData would be over-engineered for this use case.
+
+- **Files:** `ViewModels/ReportViewModel.swift`
+
+- **Code Snippets:**
+
+```swift
+private func savePendingReport(_ report: IncidentReport) {
+    let data: [String: String] = [
+        "reportedUserId": report.reportedUserId,
+        "reportedUserName": report.reportedUserName,
+        "category": report.category.rawValue,
+        "description": report.description
+    ]
+    UserDefaults.standard.set(data, forKey: pendingReportKey)
+}
+
+func retryPendingReportIfNeeded() {
+    guard let report = loadPendingReport() else { return }
+    Task {
+        let success = await sendReport(report)
+        if success { clearPendingReport() }
+    }
+}
+```
+
+- **Results:** Reports submitted without connectivity are persisted locally and recoverable on the next session, preventing silent data loss for the user.
+- **Author:** Juan Sebastian Ojeda
+
+---
+
 ## Flutter (Dart)
 
 ### Strategy 1 — Streams + Timer.periodic
@@ -850,6 +923,51 @@ var preferredPaymentMethod: String {
 ```
 
 - **Author:** Carlos Santoyo (metrics / preferences), Camilo Sánchez (session)
+
+---
+
+### Strategy 4 — Offline Persistence with UserDefaults
+
+- **Description:** If `sendReport()` returns `false` due to a network failure, `ReportViewModel` serializes the pending report as `[String: String]` and persists it in `UserDefaults` under the key `"uniride_pending_report"`. On recovery, `retryPendingReportIfNeeded()` reads the stored entry, reconstructs the `IncidentReport`, re-attempts the Firebase call, and removes the entry on success. No report is lost if the user submits while offline.
+
+- **Justification:** Firebase Cloud Functions require an active network connection. UserDefaults provides a lightweight, zero-dependency persistence layer suitable for a single pending report — CoreData would be over-engineered for this use case since the data is non-relational, has no query requirements, and holds at most one entry at a time.
+
+- **Stored Keys:**
+
+  | Key | Type | Description |
+  |-----|------|-------------|
+  | `uniride_pending_report` | `[String: String]` | Serialized `IncidentReport` with fields `reportedUserId`, `reportedUserName`, `category`, `description` |
+
+- **Read / Write Operations:**
+  - Write: `UserDefaults.standard.set([String: String], forKey: "uniride_pending_report")` — called on network failure
+  - Read: `UserDefaults.standard.dictionary(forKey:)` cast to `[String: String]` — called on next app session
+  - Delete: `UserDefaults.standard.removeObject(forKey:)` — called after successful retry
+
+- **Files:** `ViewModels/ReportViewModel.swift`
+
+- **Code Snippets:**
+
+```swift
+private func savePendingReport(_ report: IncidentReport) {
+    let data: [String: String] = [
+        "reportedUserId": report.reportedUserId,
+        "reportedUserName": report.reportedUserName,
+        "category": report.category.rawValue,
+        "description": report.description
+    ]
+    UserDefaults.standard.set(data, forKey: pendingReportKey)
+}
+
+func retryPendingReportIfNeeded() {
+    guard let report = loadPendingReport() else { return }
+    Task {
+        let success = await sendReport(report)
+        if success { clearPendingReport() }
+    }
+}
+```
+
+- **Author:** Juan Sebastian Ojeda
 
 ---
 
@@ -1435,6 +1553,53 @@ private func startNetworkMonitoring() {
 ```
 
 - **Author:** Carlos Santoyo
+
+---
+
+### Strategy 4 — Submit-with-Offline-Fallback and Retry on Reconnect
+
+- **Description:** Report submission uses a fire-and-forget strategy where Firebase Cloud Functions is always the primary target. If the call fails due to no connectivity, `ReportViewModel` persists the pending report in UserDefaults and surfaces an error message to the user. `retryPendingReportIfNeeded()` is designed to be triggered by an `NWPathMonitor` callback when connectivity is restored, re-attempting the Firebase call and clearing the local entry on success. The retry hook exists but is not yet wired to a monitor - it is called manually and is ready for integration.
+
+- **Connectivity Flow:**
+
+```
+submit()
+  ├── Firebase success -> clearPendingReport() -> state = .success
+  └── Firebase failure -> savePendingReport() -> state = .failure (offline message)
+        └── NWPathMonitor detects reconnect -> retryPendingReportIfNeeded()
+              ├── Firebase success -> clearPendingReport()
+              └── Firebase failure -> pending report remains in UserDefaults
+```
+
+- **Files:** `ViewModels/ReportViewModel.swift`
+
+- **Code Snippets:**
+
+```swift
+func submit(reportedUserId: String, reportedUserName: String) {
+    state = .loading
+    Task {
+        let success = await sendReport(report)
+        if success {
+            clearPendingReport()
+            state = .success
+        } else {
+            savePendingReport(report)
+            state = .failure("No connection. Your report was saved and will be sent when you reconnect.")
+        }
+    }
+}
+
+func retryPendingReportIfNeeded() {
+    guard let report = loadPendingReport() else { return }
+    Task {
+        let success = await sendReport(report)
+        if success { clearPendingReport() }
+    }
+}
+```
+
+- **Author:** Juan Sebastian Ojeda
 
 ---
 
@@ -2073,6 +2238,185 @@ private struct RideCard: View {
 
 ---
 
+### Profile 4 — Time Profiler (LazyVStack)
+
+- **Tool:** Xcode Instruments — Time Profiler (Main Thread Weight)
+- **Session:** Tapping the "Leaderboard" segment in CommunityView with 8 registered players in the leaderboard.
+- **Finding:** With `VStack`, all 8 `LeaderboardRowView` instances were instantiated and laid out simultaneously on the main thread at the moment the segment was tapped, producing a 53 ms spike. Switching to `LazyVStack` showed a higher spike of 59 ms on the same dataset, indicating that the overhead of lazy visibility management exceeds the benefit of deferred instantiation at small list sizes.
+- **Main thread weight before (VStack):** 53 ms
+- **Main thread weight after (LazyVStack):** 59 ms — **+11% overhead on 8 rows**
+- **Screenshots:**
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/7353ab4b-b3fb-4008-b1bb-eb1b997fe248" />
+
+<p align="center">
+  <!-- Before screenshot -->
+</p>
+<p align="center">
+  <!-- After screenshot -->
+</p>
+
+#### Optimization — LazyVStack in leaderboardContent
+
+- **Fix:** Replaced `VStack` with `LazyVStack` in the leaderboard `ForEach` container.
+
+```swift
+// Before
+VStack(spacing: 16) {
+    ForEach(...) { LeaderboardRowView(...) }
+}
+
+// After
+LazyVStack(spacing: 16) {
+    ForEach(...) { LeaderboardRowView(...) }
+}
+```
+
+- **Result:** At 8 rows, `LazyVStack` introduces overhead and is measurably slower than `VStack`. However, `LazyVStack` only instantiates views for visible rows — as the leaderboard grows, the cost of upfront instantiation in `VStack` grows linearly while `LazyVStack` remains bounded by the viewport. The improvement is expected to appear beyond approximately 20 simultaneous rows.
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/fee972e0-2d94-4980-9872-1b335485e8a1" />
+
+
+- **Files:** `GN1Swift/Views/CommunityView.swift`
+- **Author:** Juan Sebastian Ojeda
+
+---
+
+### Profile 5 — Color Blended Layers (lineWidth: 0)
+
+- **Tool:** Xcode Simulator — Debug > Color Blended Layers
+- **Session:** Leaderboard tab with mixed current-user and other-user rows visible simultaneously.
+- **Finding:** `LeaderboardRowView` applied a 1 pt `Color.clear` stroke on every non-current-user row via `.stroke(isCurrentUser ? Color.primaryBrand : Color.clear, lineWidth: 1)`. While visually invisible, this stroke forces the GPU to process a transparent draw call per row on every frame. The Color Blended Layers overlay did not show a visually distinguishable difference at 8 rows, confirming that the impact at current scale is sub-perceptual.
+- **Screenshots:**
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/424735b9-f7b9-45b3-a1e8-9f53ac7994ac" />
+
+<p align="center">
+  <!-- Before screenshot -->
+</p>
+<p align="center">
+  <!-- After screenshot -->
+</p>
+
+#### Optimization — lineWidth: 0 on non-current-user rows
+
+- **Fix:** Eliminated the transparent draw call by passing `lineWidth: 0` instead of drawing with `Color.clear`.
+
+```swift
+// Before
+.stroke(isCurrentUser ? Color.primaryBrand : Color.clear, lineWidth: 1)
+
+// After
+.stroke(Color.primaryBrand, lineWidth: isCurrentUser ? 1 : 0)
+```
+
+- **Result:** No quantifiable improvement was measured at the current list size. The optimization follows the course principle of avoiding overdraw — removing unnecessary GPU draw calls improves rendering budget even when the individual impact is sub-perceptual. The benefit scales linearly with the number of rows rendered per frame.
+- **Files:** `GN1Swift/Components/LeaderboardRowView.swift`
+- **Author:** Juan Sebastian Ojeda
+
+---
+
+### Profile 6 — SwiftUI Instrument (drawingGroup)
+
+- **Tool:** Xcode Instruments — SwiftUI (View Body)
+- **Session:** Navigating to "My Profile" tab with badges visible.
+- **Finding:** Each `BadgeView` renders a `ZStack` with multiple transparent and semi-transparent layers (background circle, stroke circle, SF Symbol icon, optional progress arc). Without pre-compositing, the GPU processes each layer independently on every frame. The SwiftUI instrument did not show a measurable reduction in body evaluation time at the current badge count, as the compositing cost per badge is below the instrument's resolution threshold.
+- **Screenshots:**
+
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/a1ca34be-5a4f-4e88-9689-f231271e65ff" />
+
+<p align="center">
+  <!-- Before screenshot -->
+</p>
+<p align="center">
+  <!-- After screenshot -->
+</p>
+
+#### Optimization — drawingGroup() on BadgeView ZStack
+
+- **Fix:** Added `.drawingGroup()` after the outer `ZStack` to pre-composite all transparent layers into a single opaque texture before sending it to the GPU.
+
+```swift
+// After
+ZStack {
+    Circle().fill(...)
+    Image(systemName: badge.icon)
+    // progress arc layers...
+}
+.drawingGroup()
+```
+
+- **Result:** No quantifiable improvement was measured at the current badge count. The optimization follows the course principle of improving rendering quality by reducing overdraw — `drawingGroup()` collapses N transparent layers into one opaque texture, reducing the number of GPU compositing operations per badge. The benefit scales with the number of badges and the complexity of each badge's layer stack.
+- **Files:** `GN1Swift/Components/BadgeView.swift`
+- **Author:** Juan Sebastian Ojeda
+
+---
+
+### Profile 7 — SwiftUI Instrument (Equatable views)
+
+- **Tool:** Xcode Instruments — SwiftUI (View Body)
+- **Session:** Navigating away from CommunityView and returning 5 times with the same leaderboard and badge data loaded in cache.
+- **Finding:** Without `Equatable` conformance, every return to CommunityView triggered a full re-evaluation of all `LeaderboardRowView` and `BadgeView` bodies, even when the underlying data had not changed. With 8 leaderboard players and 5 return trips, the instrument recorded **40 body evaluations** for `LeaderboardRowView`. Root cause: `isLoading = true` on every `loadTopPlayers()` call destroyed and recreated the view hierarchy, and `lastGamificationUpdate` used `Date()` as a fallback producing a different timestamp on each fetch, breaking structural equality.
+- **Before results:**
+
+  | View | Refreshes | Body evaluations |
+  |------|-----------|-----------------|
+  | `LeaderboardRowView` | 5 | 40 (8 per refresh) |
+  | `BadgeView` | 6 | 12 (proportional to badge count, which in this case was 2) |
+
+- **Screenshots:**
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/e145342e-c2ae-44e8-9cb6-4a4ccdc6de62" />
+
+<p align="center">
+  <!-- Before screenshot -->
+</p>
+<p align="center">
+  <!-- After screenshot -->
+</p>
+
+#### Optimization — Equatable conformance + isLoading guard + stable Date fallback
+
+- **Fix 1:** `Badge`, `StreakInfo`, `UserGamification`, `LeaderboardRowView` and `BadgeView` conform to `Equatable`. `.equatable()` applied at call sites tells SwiftUI to skip body evaluation when inputs are equal.
+- **Fix 2:** `isLoading` spinner only shown when no data exists yet, keeping views in the hierarchy on subsequent refreshes so `Equatable` diffing can take effect.
+- **Fix 3:** `lastGamificationUpdate` fallback changed from `Date()` to `Date(timeIntervalSince1970: 0)` to ensure stable equality across fetches.
+
+```swift
+// Equatable conformance
+struct LeaderboardRowView: View, Equatable { ... }
+struct BadgeView: View, Equatable { ... }
+
+// Call site
+LeaderboardRowView(...).equatable()
+BadgeView(...).equatable()
+
+// isLoading guard
+if viewModel.isLoading && viewModel.gamification == nil && viewModel.topPlayers.isEmpty {
+    ProgressView()
+}
+
+// Stable fallback
+self.lastGamificationUpdate = Self.parseDate(dict["lastGamificationUpdate"]) ?? Date(timeIntervalSince1970: 0)
+```
+
+- **After results:**
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/0b8a6433-adc5-4e96-86c8-2e17b2484f84" />
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/cd1ed367-c27b-4bbd-b570-6ff80f58fd31" />
+
+
+  | View | Refreshes | Body evaluations | Change |
+  |------|-----------|-----------------|--------|
+  | `LeaderboardRowView` | 4 | **0** | **−100%** |
+  | `BadgeView` | 5 | **0** | **−100%** |
+
+- **Why this result is optimal:** The first load always evaluates every body. SwiftUI has no previous state to compare against, so all views must be instantiated. On every subsequent return, `.equatable()` compares the new view against the cached one. Since the leaderboard data has not changed, all comparisons return `true` and SwiftUI skips re-evaluation entirely. The count of 8 (LeaderboardRowView) and 2 (BadgeView) represents only the unavoidable initial render. Without this optimization, every return trip would produce 8 and 2 additional evaluations respectively, which would grow linearly with the number of visits.
+- **Files:** `GN1Swift/Components/LeaderboardRowView.swift`, `GN1Swift/Components/BadgeView.swift`, `GN1Swift/Views/CommunityView.swift`, `GN1Swift/Model/UserGamification.swift`
+- **Author:** Juan Sebastian Ojeda
+
+---
+
 ## Flutter (Dart)
 
 
@@ -2372,4 +2716,4 @@ List.generate(4, (i) {
 
 In this video, we analyze the ethical implications and social impact of our project.
 
-* **Video Link:** [Watch the Ethics Reflection Video](https://canva.link/qwiti3u7ns5yusj)
+* **Video Link:** [Watch the Ethics Reflection Video](https://youtu.be/2BnDfIOooU0)
