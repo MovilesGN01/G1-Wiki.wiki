@@ -2365,9 +2365,9 @@ List.generate(4, (i) {
 })
 
 
+---
 
-
-## 10. Ethics video
+# 10. Ethics video
 
 In this video, we analyze the ethical implications and social impact of our project.
 
