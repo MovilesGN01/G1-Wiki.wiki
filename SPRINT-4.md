@@ -2364,6 +2364,7 @@ List.generate(4, (i) {
   final barH = barHeights[i]; // O(1) index lookup, no closure
 })
 
+````
 
 ---
 
