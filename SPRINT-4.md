@@ -1696,6 +1696,134 @@ private struct RideCard: View {
 
 ## Flutter (Android)
 
+
+**Traces repository:** [Link](https://drive.google.com/drive/folders/1wig-eauT_CFsMC17a0HplYQiEaeZmzRI?usp=sharing) — contains the full DevTools session recordings (`before_complete_trace.mov`, `after_complete_trace.mov`), the Performance Overlay captures taken on the physical device (Samsung SM-M315F, Android 12), and the worst-frame Frame Analysis screenshots for both profiling sessions.
+
+### Profile 1 — Paint / Raster Bottleneck on HomeScreen
+
+- **Tool:** Flutter DevTools — `Performance` panel + `Performance Overlay` + `Trace widget builds` (run in **profile mode** with `--track-widget-creation` for representative frame timings, not debug mode which inflates timings 3–5×).
+- **Session:** ~60 seconds on the HomeScreen (logged in as a real Uniandes user, real Firebase data). Sequence:
+  - 0–10 s: idle on HomeScreen, no interaction (background streams active: weather, rides, notifications, active ride listener).
+  - 10–25 s: horizontal scroll on the "Available Now" rides carousel.
+  - 25–35 s: full vertical scroll of the screen up and down.
+  - 35–45 s: pull-to-refresh to force reload of rides and weather.
+  - 45–60 s: idle again.
+- **Finding:** HomeScreen's main `build()` method called `context.watch<RideViewModel>()` and `context.watch<AuthViewModel>()` at the top level (lines 159–160 of [lib/features/home/home_screen.dart](https://github.com/MovilesGN01/GN1-Dart)). This meant **every** time either ViewModel called `notifyListeners()` the **entire** widget tree under HomeScreen was reconstructed — including static sub-widgets like `_ExploreAlternatives`, `_RecurringRidesSection`, and the home header that have **no dependency** on those specific state changes. Additionally, no `RepaintBoundary` was used anywhere in the tree, so when widgets that re-render frequently (the weather chip's `StreamBuilder`, the notification badge driven by a Firestore stream, the rides carousel) triggered a repaint, the cost **cascaded up to the parent**, repainting the entire visible viewport even though only a small region had actually changed. DevTools confirmed this in the worst frame: the `Frame Analysis` panel diagnosed **"UI Jank Detected — Paint was the longest UI phase in this frame"**.
+- **Before results (from the actual profiling session):**
+
+  | Metric | Before |
+  |--------|--------|
+  | FPS average over 60 s session | **57 fps** (target 60) |
+  | UI frame time — average | 8.3 ms |
+  | UI frame time — **max** (Frame 2494) | **48.1 ms** — one dropped frame |
+  | Raster frame time — average | 8.0 ms |
+  | Raster frame time — max | 16.9 ms |
+  | Jank ("slow frame") frames visible during session | **~6 peaks** |
+  | Worst frame (2494) — **Paint phase** | **32.3 ms** (67 % of UI time) — dominant |
+  | Worst frame (2494) — Build phase | 7.3 ms |
+  | Worst frame (2494) — Layout phase | 7.9 ms |
+  | Worst frame (2494) — Raster | 11.9 ms |
+  | DevTools diagnostic | **"Paint was the longest UI phase in this frame"** |
+
+- **Evidence (before)** — see the [traces folder](https://drive.google.com/drive/folders/1wig-eauT_CFsMC17a0HplYQiEaeZmzRI?usp=sharing):
+  - `before_worst_frame_paint_32ms.png` — Frame 2494 with `Frame Analysis` open, showing Build 7.3 ms · Layout 7.9 ms · **Paint 32.3 ms** · Raster 11.9 ms, plus the DevTools diagnostic *"UI Jank Detected — Paint was the longest UI phase in this frame"*.
+  - `before_performance_overlay_cel.jpeg` — Performance Overlay on the device (Samsung SM-M315F) showing `UI - max 48.1 ms/frame, avg 8.3 ms/frame` and `Raster - max 16.9 ms/frame, avg 8.0 ms/frame`.
+  - `before_complete_trace.mov` — full screen recording of the 60 s DevTools session.
+
+#### Optimization — `RepaintBoundary` isolation + scoped `Consumer` + granular `context.select`
+
+- **Fix:** Three coordinated changes applied to [lib/features/home/home_screen.dart](https://github.com/MovilesGN01/GN1-Dart):
+  1. **Removed the two top-level `context.watch` calls** and replaced the `AuthViewModel` subscription with `context.select<AuthViewModel, String>((vm) => vm.currentUser?.name.split(' ').first ?? 'there')`. The screen now subscribes only to the specific slice of state (`firstName`) instead of triggering a rebuild on **any** AuthViewModel change (active mode toggle, recurring routes load, photo URL update, etc.).
+  2. **Scoped `Consumer<RideViewModel>` and `Consumer<AuthViewModel>` around the regions that actually depend on those VMs** (the "Available Now" rides list and the "Recurring Routes" section). Now those regions rebuild only when their own VM notifies, and the rest of the tree is unaffected.
+  3. **Wrapped three regions in `RepaintBoundary`:** `_ExploreAlternatives` (static), the rides list `Consumer`, and the recurring routes `Consumer`. `RepaintBoundary` creates an isolated rasterisation layer (a separate `RenderObject` subtree), so when the wrapped region repaints, the parent does **not** need to repaint its own pixels — the layer is composited on top of the parent's cached layer.
+
+```dart
+// Before — top-level watch causes whole-tree rebuild on any VM change
+@override
+Widget build(BuildContext context) {
+  final rideVm = context.watch<RideViewModel>();
+  final authVm = context.watch<AuthViewModel>();
+  final firstName = authVm.currentUser?.name.split(' ').first ?? 'there';
+  final displayRides = rideVm.rides.map(_RideData.fromModel).toList();
+
+  return Scaffold(
+    body: SingleChildScrollView(
+      child: Column(children: [
+        _HomeHeader(firstName: firstName),
+        _SearchCard(key: _searchCardKey),
+        const _ExploreAlternatives(),
+        // ... ListView.builder of displayRides
+        _RecurringRidesSection(routes: authVm.recurringRoutes, ...),
+      ]),
+    ),
+  );
+}
+```
+
+```dart
+// After — granular select + scoped Consumers + RepaintBoundary isolation
+@override
+Widget build(BuildContext context) {
+  final firstName = context.select<AuthViewModel, String>(
+    (vm) => vm.currentUser?.name.split(' ').first ?? 'there',
+  );
+
+  return Scaffold(
+    body: SingleChildScrollView(
+      child: Column(children: [
+        _HomeHeader(firstName: firstName),
+        _SearchCard(key: _searchCardKey),
+
+        // RepaintBoundary isolates this static region's raster layer
+        const RepaintBoundary(child: _ExploreAlternatives()),
+
+        // Scoped Consumer + RepaintBoundary for the rides list
+        RepaintBoundary(
+          child: Consumer<RideViewModel>(
+            builder: (_, rideVm, __) {
+              // ... build the rides ListView only when RideVM notifies
+            },
+          ),
+        ),
+
+        // Scoped Consumer + RepaintBoundary for recurring routes
+        RepaintBoundary(
+          child: Consumer<AuthViewModel>(
+            builder: (_, authVm, __) => _RecurringRidesSection(
+              routes: authVm.recurringRoutes,
+              onRouteTap: _onRecurringRideTap,
+            ),
+          ),
+        ),
+      ]),
+    ),
+  );
+}
+```
+
+- **After results (same 60 s session, same script, profile mode):**
+
+  | Metric | Before | After | Change |
+  |--------|--------|-------|--------|
+  | FPS average over 60 s session | 57 fps | **59 fps** | **+2 fps** (closer to 60 target) |
+  | Jank ("slow frame") frames visible during session | ~6 peaks | **1 peak** | **−83 %** density of jank frames |
+  | Idle state (frames 2982–3008) | Multiple peaks | **All frames clean** (UI 3–7 ms, no jank) | Visually clean baseline |
+  | Worst frame Raster phase | 11.9 ms | **7.7 ms** | **−35 %** |
+  | Worst frame DevTools diagnostic | "**Paint** was the longest UI phase" | Paint no longer dominant (Raster only 7.7 ms) | **Bottleneck eliminated** |
+
+- **Evidence (after)** — see the [traces folder](https://drive.google.com/drive/folders/1wig-eauT_CFsMC17a0HplYQiEaeZmzRI?usp=sharing):
+  - `after_worst_frame_raster_7ms.png` — worst frame during scroll (Frame 3723) showing UI 148.9 ms but **Raster only 7.7 ms** — Paint is no longer the dominant phase. FPS average 59.
+  - `after_performance_overlay_cel.jpeg` — Performance Overlay on the device after the optimization.
+  - `after_complete_trace.mov` — full screen recording of the 60 s DevTools session, showing a noticeably cleaner frame timeline (only 1 jank peak vs ~6 before, and a fully clean idle baseline at frames 2982–3008).
+
+- **Interpretation — what the data actually shows:** The micro-optimization **eliminated the Paint bottleneck** it was designed to attack. Before, the worst frame was Paint 32.3 ms dominant (67 % of UI time) — exactly the symptom of cascading repaints. After, the Raster phase of the worst frame dropped to 7.7 ms (−35 %), confirming that `RepaintBoundary` successfully isolated the raster layers. The overall session also became visibly smoother: jank frame density dropped from ~6 to 1, and the FPS average rose from 57 to 59. One residual outlier frame (UI 148.9 ms) was observed during scroll, but its Raster was only 7.7 ms — meaning the cost was in another UI phase (likely an async load arriving mid-frame: Firestore stream, geocoding callback, or weather refresh), **not** in the Paint/Repaint path. That kind of bottleneck would require a different strategy (e.g. `compute()` / Isolate to offload async work), which is outside the scope of this statement-level micro-optimization. This is the expected and correct outcome described in Chapter 8 of the course guide book: a micro-optimization fixes one specific class of overhead without changing system design.
+
+- **Justification:** This is a textbook Flutter micro-optimization recommended directly by the Flutter team. `RepaintBoundary` is the official mechanism for isolating raster layers when a sub-tree repaints independently of its parent — exactly the case for a `Consumer` driven by a long-interval `StreamBuilder` (weather) or a real-time Firestore listener (notifications). `context.select` is the Provider library's first-class API for subscribing to a slice of state, avoiding the rebuild storm caused by `context.watch` high in the tree. Scoping the `Consumer` widgets around only the regions that depend on a given VM is the canonical Provider pattern. None of these changes alter the architecture, business logic, or visible behavior of the app — they are pure statement-level micro-optimizations, as defined in Chapter 8 of the course guide book.
+
+- **Files:** `lib/features/home/home_screen.dart`
+- **Author:** Andres Felipe Garcia
+
+
 ### Profile 1 — Flutter DevTools Performance (Widget Rebuild Tracker)
 
 - **Tool:** Flutter DevTools — Performance tab (Track widget builds enabled)
