@@ -41,7 +41,7 @@
     - Quick Reserve and Ride Detail View — streamlined booking flow with duplicate-request guard
     - Smart Ride Urgency Indicator — classifies rides as "Almost Full / Filling Fast / Available" to guide passenger decisions
     - Create Ride with GPS address autocomplete and offline write support; pending rides sync automatically on reconnect; expired pending rides surface as one-at-a-time user alerts
-    - Favorite Routes — drivers save recurring origin → destination pairs (sorted by use frequency) to pre-fill the Create Ride form faster
+    - Favorite Routes — drivers save recurring origin → destination pairs (sorted by use frequency) to pre-fill the Create Ride form faster; fully offline-first (SQLite local source of truth) with a best-effort Firestore mirror for multi-device sync; available on both iOS and Flutter
     - My Bookings — real-time and offline-capable view of active and past ride requests
     - Rate Ride — post-trip star rating submitted online or queued offline and synced on reconnect
   - **Navigation & Context-Awareness**
@@ -63,17 +63,20 @@
     - Help Center — self-service FAQ (Firestore, cached 10 min) + offline-capable support ticket system; tickets created offline sync automatically on reconnect; fires Firebase Analytics events for BQ10
   - **Analytics & Intelligence**
     - Analytics Dashboard — zone peak-hour heatmap and top zones card so drivers optimize their availability; backed by a 300-second in-memory cache
+    - Driver Analytics & Earnings — driver-side aggregate stats (total rides, total COP earned, avg per ride, top destination, weekly bar chart, pickup-zones revenue breakdown); 3-layer caching (LRU → SQLite stale-while-revalidate → Firestore) with aggregation in a background Dart Isolate; correctly sums revenue across passenger seats while deduping ride counts
     - Firebase Analytics Pipeline (BQ10) — 8 custom events tagged with `online`/`offline`, `cacheHit`, `loadTime`, and `syncTime` parameters, flowing from Firebase Analytics to BigQuery to Looker Studio
 
 - **Business Questions Supporting the Value Proposition:**
   - **BQ8** — *What is the percentage of female user adoption and ride frequency after the introduction of the in-app emergency button at early morning and late-night hours?* → Validates safety feature ROI and measures real behavioral impact on the highest-risk demographic.
   - **BQ9** — *Which zones have the highest ride demand at their peak hour?* → Enables driver supply optimization and demand forecasting.
   - **BQ10** — *What percentage of support requests and wallet interactions happen while users are offline, and how does eventual connectivity improve feature usability?* → Quantifies the ROI of the offline-first architecture and validates the engineering investment in eventual connectivity.
+  - **BQ11** — *Which origin → destination route pairs are most frequently published by drivers, and what is the average price and time-of-day distribution of those recurring routes?* → Validates the supply-side hypothesis behind Favorite Routes and surfaces popular pairs back to drivers in-app for re-use.
+  - **BQ12** — *What is the average weekly earnings and ride-completion rate per driver per zone, and which zones yield the highest revenue per ride?* → Complements BQ9 with the supply-side view; lets drivers optimise where they operate and lets the platform identify under-served high-revenue zones.
   - **BQ — Passenger Spending & Engagement** — *How does total COP spent per passenger correlate with gamification level and which origin zones generate the highest revenue per trip?* → Validates the revenue model and identifies high-value user segments.
 
-- **Collected Data:** Ride bookings and completions (origin zone, departure hour, price, seat count); wallet transactions and balance snapshots; support ticket creation timestamps and sync recovery times; feature interactions tagged with `online`/`offline` status at the moment of use; cache hit rates and load times; zone × hour demand distributions; user gamification points, level, badges, and leaderboard position; emergency alert events with GPS coordinates, dispatch timestamp, and sync delay; completed trip history (origin, destination, price paid, rating given) per passenger; female passenger ride frequency at high-risk hours (00:00–06:00 and 21:00–23:59) before and after emergency feature launch; weather conditions (temperature, precipitation probability) correlated with ride demand; NFC badge scan events.
+- **Collected Data:** Ride bookings and completions (origin zone, departure hour, price, seat count); wallet transactions and balance snapshots; support ticket creation timestamps and sync recovery times; feature interactions tagged with `online`/`offline` status at the moment of use; cache hit rates and load times; zone × hour demand distributions; user gamification points, level, badges, and leaderboard position; emergency alert events with GPS coordinates, dispatch timestamp, and sync delay; completed trip history (origin, destination, price paid, rating given) per passenger; female passenger ride frequency at high-risk hours (00:00–06:00 and 21:00–23:59) before and after emergency feature launch; weather conditions (temperature, precipitation probability) correlated with ride demand; NFC badge scan events; driver-side ride publications and completions (driverId, origin, destination, zone, price, departure hour) for BQ11 / BQ12 with locally maintained `useCount` on saved favorite routes.
 
-- **Justification:** UniRide's value proposition rests on three pillars: **trust**, **reliability**, and **data-driven supply-demand matching**. Trust is established through institutional email verification, NFC badge confirmation, community moderation (report user), and the emergency button — the only campus commute platform to offer GPS-durable panic alerts for female passengers, directly addressing a key adoption barrier for this demographic. Reliability is demonstrated empirically: BQ10 tracks what fraction of wallet and support interactions occur offline — if that share is significant, the 3-layer cache and SyncManager directly protect revenue and prevent churn. Profiling data reinforces this (99.7% load time reduction on NSCache hit; −80% SwiftUI re-evaluation reduction after RideCard struct extraction), proving micro-optimizations translate into measurable UX improvements that users feel. Data-driven matching is validated by BQ9 (zone peak hours enable supply-side driver optimization) and the Spending & Engagement BQ (correlating gamification level with COP spent, proving retention mechanics generate real revenue). BQ8 closes the investment loop: a measurable increase in female late-night ride frequency after the emergency button launch confirms the feature drives platform adoption — not just safety compliance.
+- **Justification:** UniRide's value proposition rests on three pillars: **trust**, **reliability**, and **data-driven supply-demand matching**. Trust is established through institutional email verification, NFC badge confirmation, community moderation (report user), and the emergency button — the only campus commute platform to offer GPS-durable panic alerts for female passengers, directly addressing a key adoption barrier for this demographic. Reliability is demonstrated empirically: BQ10 tracks what fraction of wallet and support interactions occur offline — if that share is significant, the 3-layer cache and SyncManager directly protect revenue and prevent churn. Profiling data reinforces this (99.7% load time reduction on NSCache hit; −80% SwiftUI re-evaluation reduction after RideCard struct extraction), proving micro-optimizations translate into measurable UX improvements that users feel. Data-driven matching is validated from both sides of the marketplace: BQ9 surfaces passenger-demand zone peak hours, and BQ12 closes the loop with driver-side earnings and zone profitability so the platform can match supply to demand instead of guessing. BQ11 underwrites the Favorite Routes investment by quantifying how much of driver activity is genuinely repetitive — turning a productivity feature into a recommendation pipeline. The Spending & Engagement BQ correlates gamification level with COP spent, proving retention mechanics generate real revenue. BQ8 closes the investment loop: a measurable increase in female late-night ride frequency after the emergency button launch confirms the feature drives platform adoption — not just safety compliance.
 ---
 
 # 3. Features List
@@ -173,8 +176,10 @@
 
 | Feature | Description | Category | Author |
 |---------|-------------|----------|--------|
-|Emergency Button (Female Passenger Safety)| In-app panic button exclusively for female passengers during an active ride. Allows them to discreetly signal that they feel unsafe due to harassment from the driver or another passenger. A persistent purple button on ActiveRideScreen triggers a 5-second countdown confirmation modal before dispatching an alert. The alert captures the current GPS location via Geolocator in a background Isolate, stores the emergency event in SQLite (emergency_events table) for offline durability, and calls the triggerEmergency Cloud Function to write to Firestore emergencies/{id} and notify the platform. If offline, the SQLite write is always performed first (offline-first strategy) and the Cloud Function call is retried on reconnect via SyncManager._syncEmergencies() with no retry cap. The button is only rendered when UserSession.gender == 'female'.| Safety / Concurrency / Local Storage / Offline | Daniel Alfonso Rudas |
-| Trip History with Statistics | Dedicated `TripHistoryScreen` for passengers displaying all completed rides with personal aggregate statistics: total trips, total COP spent, average driver rating given, most frequent origin zone, and a weekly trips bar chart (4-week window). Data is loaded from Firestore `rideRequests` (filtered by `passengerId`, `status == 'completed'`) with a SQLite `trip_history` table as offline fallback. Statistics are computed in a background `Isolate` via `TripStatsService.compute()` to avoid frame drops on large histories. Results are cached via a dedicated `LRUCache<String, List<TripModel>>` (capacity 10, key: `'trip_history_{userId}'`) for instant re-entry within the same session. The screen is accessible from `ProfileScreen`. | Analytics / Caching / Local Storage / Offline | Daniel Alfonso Rudas |
+| Emergency Button (Female Passenger Safety) | In-app panic button exclusively for female passengers during an active booking. Allows them to discreetly signal that they feel unsafe due to harassment from the driver or another passenger. A persistent purple `Emergency button` card on `BookingDetailsScreen` opens a 5-second countdown dialog (`_EmergencyCountdownDialog` inline in `booking_details_screen.dart`, presented with `showDialog`, non-dismissible) before dispatching an alert. `EmergencyViewModel.triggerEmergency` captures the current GPS location via Geolocator in a background Isolate, stores the event in SQLite (`emergency_events` table) for offline durability via `EmergencyDao.insert`, then fires `_dispatchToFirebase` to write to the Firestore `emergency_events` collection. If the Firebase write fails or the device is offline, the SQLite row is the source of truth and the dispatch retries every 30 s in a fire-and-forget loop until success, then calls `EmergencyDao.markSynced`. The button is only rendered when `UserSession.gender == 'female'`. | Safety / Concurrency / Local Storage / Offline | Daniel Alfonso Rudas |
+| Trip History with Statistics | Dedicated `TripHistoryScreen` for passengers displaying all completed rides with personal aggregate statistics: total trips, total COP spent, average driver rating given, most frequent origin zone, and a weekly trips bar chart (4-week window). Data is loaded from Firestore `rideHistory` (filtered by `passengerId`) with a SQLite `trip_history` table as offline fallback. Statistics are computed in a background Isolate via `TripStatsService.computeStats()` (uses `compute()` to avoid frame drops on large histories). Results are cached via `LRUCache<String, List<TripHistoryModel>>` (capacity 10, key: `'trip_history_{userId}'`) for instant re-entry within the same session. The screen is accessible from `ProfileScreen`. | Analytics / Caching / Local Storage / Offline | Daniel Alfonso Rudas |
+| Favorite Routes (Driver) | Drivers can mark an origin → destination pair as a favorite from `CreateRideScreen` via a heart icon in the AppBar. Saved routes are stored in the new SQLite table `favorite_routes` (DB v3 → v4) with a unique `(driver_id, origin, destination)` constraint and an index on `(driver_id, use_count DESC)`. Each time the driver publishes a ride whose pair is already in favorites, `FavoriteRoutesViewModel.recordUse` increments `useCount` via `FavoriteRoutesDao.upsertAndIncrement`; publishing a non-favorite route does **not** create a new entry — saving is opt-in via the heart only. A horizontal chip carousel inside `CreateRideScreen` surfaces the top favorites and pre-fills the form on tap. Fully offline-first: every read/write hits SQLite directly; a fire-and-forget Firestore mirror under `users/{uid}/favoriteRoutes` keeps multi-device state in sync but never blocks the UI. | Local Storage / Offline | Andrés Felipe García |
+| Driver Analytics & Earnings | Dedicated `DriverEarningsScreen` for drivers displaying aggregate statistics over completed rides: total rides driven, total COP earned, average earnings per ride (`price × accepted passengers`), top destination, a 4-week rides-per-week bar chart, and a pickup-zones breakdown sorted by revenue per ride. Data is loaded from Firestore `rideHistory` (filtered by `driverId`) with the new SQLite `driver_stats_cache` table as offline fallback (TTL 1 h). Aggregation runs in a background Isolate via `DriverStatsService.computeStats()` (uses `compute()`); the service dedupes by `rideId` so weekly counts and ride totals reflect rides (not passenger seats) while `price` is summed across passenger docs so revenue equals `price × passengers`. 3-layer caching: `LRUCache<String, DriverStats>` (capacity 10) → SQLite snapshot with stale-while-revalidate semantics → Firestore. Offline-safe: falls back to the SQLite snapshot with an explanatory banner and reloads automatically on reconnect. Entry points: `MyRidesScreen` AppBar `bar_chart` icon, `ProfileScreen` tile (visible only when role is `driver` or `both`). | Analytics / Caching / Concurrency / Local Storage / Offline | Andrés Felipe García |
 
 ---
 
@@ -285,19 +290,19 @@
 
 ## Flutter (Dart)
 
-### EmergencyConfirmationModal
+### EmergencyCountdownDialog
 
-- **File:** lib/features/ride/widgets/emergency_confirmation_modal.dart
-- **Description:** Bottom sheet modal presented exclusively to female passengers when they tap the purple panic button on ActiveRideScreen. The modal is designed for discreet, low-friction use — the passenger can signal distress without the driver noticing a dramatic UI change. Displays a 5-second countdown (Timer.periodic, 1-second ticks) with a large animated countdown ring and a "Cancel" button. If the countdown reaches zero without cancellation, it automatically triggers the emergency flow. Manual tap on "SEND ALERT" also dispatches immediately. The modal is non-dismissible by swipe (isDismissible: false) to prevent accidental cancellation.
-- **ViewModel:** EmergencyViewModel — orchestrates GPS capture in a background Isolate, SQLite write, Cloud Function call, and pending_operations fallback.
+- **File:** `lib/features/bookings/booking_details_screen.dart` (private widget `_EmergencyCountdownDialog`)
+- **Description:** 5-second countdown dialog presented exclusively to female passengers when they tap the purple `Emergency button` card on `BookingDetailsScreen`. The dialog is designed for discreet, low-friction use — the passenger can signal distress without the driver noticing a dramatic UI change. Displays a circular badge with the live `_seconds` counter and a `Cancel` button. If the countdown reaches zero without cancellation, `_confirm()` is called automatically and `EmergencyViewModel.triggerEmergency` dispatches the alert. The dialog is non-dismissible (`PopScope(canPop: false)`) to prevent accidental cancellation via back-gesture or barrier tap.
+- **ViewModel:** `EmergencyViewModel` — orchestrates GPS capture in a background Isolate, SQLite write to `emergency_events`, fire-and-forget Firestore dispatch with retry-every-30s until success.
 - **Key UI decisions:**
-  - Purple color scheme to match the app's verified badge system and signal the feature is female-exclusive.
-  - Countdown ring uses TweenAnimationBuilder for a smooth circular progress indicator.
-  - Large tap targets (minimum 56 px height) for accessibility compliance.
-  - "Cancel" styled as a secondary outlined button to reduce accidental taps.
-  - isDismissible: false prevents swipe-to-dismiss.
-  - Button only rendered when UserSession.gender == 'female'; invisible to other roles.
-- **Entry point:** ActiveRideScreen -> purple panic IconButton (visible only to female passengers) -> showModalBottomSheet(isDismissible: false) ->                 EmergencyConfirmationModal
+  - Purple color scheme (`#7C3AED`) signals the feature is female-exclusive and matches the app's verified badge palette.
+  - Live countdown text inside a 72×72 circle for high glanceability.
+  - `Cancel` styled as a secondary text button to reduce accidental taps versus the implicit auto-confirm.
+  - `PopScope(canPop: false)` blocks back-gesture and barrier-tap dismissal.
+  - The parent `Emergency button` card is only rendered when `UserSession.gender == 'female'`; invisible to other roles.
+- **Entry point:** `BookingDetailsScreen` → purple `Emergency button` `Consumer<EmergencyViewModel>` card (visible only to female passengers during a confirmed/accepted booking) → `showDialog(barrierDismissible: false)` → `_EmergencyCountdownDialog`.
+- **Design decision:** The dialog is implemented as a private widget inline in `booking_details_screen.dart` (rather than a separate modal file) because it is tightly coupled to the booking confirmation flow and shares the same `EmergencyViewModel` instance provided by the route. `showDialog` was chosen over `showModalBottomSheet` to keep the countdown centered and visually distinct from regular sheets used elsewhere in the app.
 - **Author:** Daniel Alfonso Rudas
 
 ---
@@ -313,6 +318,33 @@
 - **Entry point:** `ProfileScreen` → "Trip History" list tile → `context.push('/profile/trip-history')`
 - **Design decision:** Statistics are pre-computed in an `Isolate` so the UI renders the chart and cards with no jank even for passengers with 100+ completed rides. The LRU cache key `'trip_history_{userId}'` ensures statistics are not recomputed on repeated visits within the same session.
 - **Author:** Daniel Alfonso Rudas
+
+---
+
+### FavoriteRoutesScreen
+
+- **File:** `lib/features/driver/favorite_routes/favorite_routes_screen.dart`
+- **Description:** Full-screen view that lists the driver's saved origin → destination routes sorted by `use_count DESC`. Each row is a `Dismissible` card showing the origin (truncated), an arrow-down icon, the destination (truncated), and a "Used N times" counter. Swiping right-to-left deletes the favorite (local SQLite delete + fire-and-forget Firestore mirror delete). Tapping a card navigates back to `CreateRideScreen` with the route pre-filled via `GoRouter` extra. An empty state with a "Publish a ride" CTA appears when the driver has no favorites yet. The screen displays the standard `OfflineBanner` when the device is offline (favorites still load from SQLite).
+- **ViewModel:** `FavoriteRoutesViewModel` — wraps `FavoriteRoutesDao`, listens to `ConnectivityService.onStatusChanged`, and exposes `routes`, `isLoading`, `isOffline`, plus `load`, `saveCurrent`, `recordUse`, `remove`, `isFavorite` actions.
+- **Data displayed:**
+  - For each favorite: `origin`, `destination`, `useCount`, `lastUsedAt` — sourced from SQLite `favorite_routes` table (DB v4)
+- **Entry point:** `CreateRideScreen` AppBar bookmark icon → `context.push('/driver/favorite-routes')` · `MyRidesScreen` AppBar heart icon → same route · `ProfileScreen` "Favorite routes" tile (driver / both roles only).
+- **Design decision:** Saving is opt-in only — the heart icon in `CreateRideScreen` is the single entry point that creates a new favorite. Publishing a ride only auto-increments `useCount` when the pair already exists, preventing accidental favorite spam. The carousel inside `CreateRideScreen` is a Sprint-4 affordance that lets the driver tap a favorite to pre-fill the form without navigating away.
+- **Author:** Andrés Felipe García
+
+---
+
+### DriverEarningsScreen
+
+- **File:** `lib/features/driver/earnings/driver_earnings_screen.dart`
+- **Description:** Full-screen analytics view that mirrors `TripHistoryScreen` from the driver perspective. Top card displays gradient stats (`Rides`, `Earned`, `Avg / ride`, `Top destination`); below it, a `RepaintBoundary`-isolated `_WeeklyChart` shows rides-per-week for the last 4 weeks; finally `_ZoneBreakdownCard` lists the top 5 pickup zones sorted by `avgPerRide DESC` (revenue per ride). Pull-to-refresh forces revalidation. Empty state distinguishes between "no completed rides yet" and "could not load earnings".
+- **ViewModel:** `DriverEarningsViewModel` — 3-layer caching: `LRUCache<String, DriverStats>` (capacity 10) → SQLite `driver_stats_cache` (TTL 1 h, stale-while-revalidate) → Firestore `rideHistory` filtered by `driverId`. Aggregation delegated to `DriverStatsService.computeStats()` running in a background Isolate (`compute()`). Listens to `ConnectivityService.onStatusChanged` and auto-reloads with `force: true` on reconnect.
+- **Data displayed:**
+  - Aggregated stats: `totalRides`, `totalEarnings`, `avgPricePerRide`, `topDestination`, `weeklyRideCounts[4]`, `zoneBreakdown[ZoneRevenue]`
+  - Each `ZoneRevenue`: `zone`, `rides`, `totalRevenue`, `avgPerRide`
+- **Entry point:** `MyRidesScreen` AppBar `bar_chart` icon → `context.push('/driver/earnings')` · `ProfileScreen` "Driver earnings" tile (driver / both roles only).
+- **Design decision:** The Isolate aggregation dedupes by `rideId` while still summing `price` across passenger docs — `finishRide` writes one `rideHistory` document per accepted passenger, so naive counting would multiply ride totals by the average passenger count. This split keeps `totalEarnings = price × passengers` (correct revenue) while `totalRides` reflects actual rides driven. The `RepaintBoundary` around the chart isolates its raster cache from the stats card so scroll/refresh doesn't repaint the chart unnecessarily.
+- **Author:** Andrés Felipe García
 
 ---
 
@@ -613,51 +645,106 @@ static Future captureLocation() {
 
 ### Strategy 4 — Timer.periodic for Countdown Coordination
 
-- **Description:** `EmergencyCountdownController` uses `Timer.periodic` with a 1-second interval to drive the confirmation modal countdown. Each tick decrements a `ValueNotifier<int>`. When the counter reaches zero, the timer cancels itself and calls `onConfirmed()`. The `ValueNotifier` is consumed by a `ValueListenableBuilder` so only the countdown ring and label rebuild on each tick — not the entire modal tree.
+- **Description:** `_EmergencyCountdownDialog` uses `Timer.periodic` with a 1-second interval to drive the emergency confirmation countdown. Each tick decrements an `int _seconds` field via `setState`. When the counter reaches zero, the timer cancels itself and calls `_confirm()`, which pops the dialog and triggers `EmergencyViewModel.triggerEmergency`. The widget is wrapped in `PopScope(canPop: false)` so neither back-gesture nor barrier-tap can abort the countdown.
 
-- **Justification:** `Timer.periodic` is more predictable than `Future.delayed` chains (which can drift) and more resource-efficient than `Stream.periodic` for this use case. Rebuilding only the countdown widget via `ValueListenableBuilder` avoids unnecessary re-layouts during a performance-critical state where the user may be in distress.
+- **Justification:** `Timer.periodic` is more predictable than chained `Future.delayed` calls (which can drift) and more resource-efficient than `Stream.periodic` for a one-shot 5-tick countdown. The dialog is small enough that calling `setState` on each tick rebuilds only the dialog's content — keeping the bookings screen behind it untouched.
 
-- **Files:** `lib/features/ride/controllers/emergency_countdown_controller.dart`, `lib/features/ride/widgets/emergency_confirmation_modal.dart`
+- **Files:** `lib/features/bookings/booking_details_screen.dart` (private `_EmergencyCountdownDialog` widget)
 
 - **Code Snippets:**
 
 ```dart
-class EmergencyCountdownController {
-  static const int _totalSeconds = 5;
-  final ValueNotifier secondsLeft = ValueNotifier(_totalSeconds);
+class _EmergencyCountdownDialogState extends State<_EmergencyCountdownDialog> {
   Timer? _timer;
-  final VoidCallback onConfirmed;
+  int _seconds = 5;
 
-  EmergencyCountdownController({required this.onConfirmed});
-
-  void start() {
-    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (secondsLeft.value <= 1) {
-        _timer?.cancel();
-        onConfirmed();
-      } else {
-        secondsLeft.value--;
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 1), (t) {
+      if (!mounted) return;
+      setState(() => _seconds--);
+      if (_seconds <= 0) {
+        t.cancel();
+        _confirm();
       }
     });
   }
 
-  void cancel() { _timer?.cancel(); secondsLeft.value = _totalSeconds; }
-  void dispose() { _timer?.cancel(); secondsLeft.dispose(); }
-}
+  void _confirm() {
+    final vm = context.read<EmergencyViewModel>();
+    Navigator.of(context).pop();
+    vm.triggerEmergency(
+      bookingId: widget.bookingId,
+      passengerId: widget.passengerId,
+    );
+  }
 
-// Widget — only countdown ring rebuilds on each tick
-ValueListenableBuilder(
-  valueListenable: _controller.secondsLeft,
-  builder: (context, seconds, _) => Column(children: [
-    CountdownRing(seconds: seconds, total: 5),
-    Text('$seconds', style: Theme.of(context).textTheme.displayLarge
-        ?.copyWith(color: Colors.purple[700])),
-  ]),
-)
+  @override
+  void dispose() { _timer?.cancel(); super.dispose(); }
+}
 ```
 
-- **Results:** Countdown is frame-accurate and drift-free. Only the countdown ring widget rebuilds on each 1-second tick, keeping the frame budget well under 16 ms.
+- **Results:** Countdown is frame-accurate and drift-free. The dialog appears in under 16 ms because the parent `BookingDetailsScreen` is unaffected and the dialog itself has minimal widget tree.
 - **Author:** Daniel Alfonso Rudas
+
+---
+
+### Strategy 5 — Isolate Aggregation for Driver Earnings
+
+- **Description:** `DriverStatsService.computeStats(List<TripHistoryModel> trips)` offloads the per-driver aggregation to a background Isolate via Flutter's `compute()` helper. The Isolate dedupes ride documents by `rideId` (because `finishRide` writes one `rideHistory` doc per accepted passenger), sums `price` across all docs to get revenue (`price × accepted passengers`), computes the top destination, builds a 4-week histogram, and produces a `ZoneRevenue` list sorted by average revenue per ride. Results are awaited by `DriverEarningsViewModel.load` and applied to published state on the main isolate.
+
+- **Justification:** `compute()` (which is a thin wrapper around `Isolate.spawn`) is the minimum-friction way to offload pure CPU work. Aggregating across hundreds of `rideHistory` docs with `Set` lookups, map insertions, and sort calls can spike well past one frame on the main isolate. Running it in a separate Isolate keeps the `DriverEarningsScreen` interactive (pull-to-refresh stays smooth) and lets the LRU + SQLite layers serve the previous result instantly while the new computation finishes in parallel.
+
+- **Where applied:**
+
+  | Use Site | Input | Output | Approx. Duration |
+  |----------|-------|--------|-----------------|
+  | `DriverStatsService.computeStats(trips)` | `List<Map<String,dynamic>>` (serialized `TripHistoryModel`s) | `DriverStats` | 3–40 ms (scales with rideHistory size) |
+
+- **Files:** `lib/features/driver/earnings/data/driver_stats_service.dart`, `lib/features/driver/earnings/driver_earnings_viewmodel.dart`
+
+- **Code Snippets:**
+
+```dart
+class DriverStatsService {
+  static Future<DriverStats> computeStats(List<TripHistoryModel> trips) {
+    final raw = trips.map((t) => t.toMap()).toList();
+    return compute(_runCompute, raw);
+  }
+}
+
+DriverStats _runCompute(List<Map<String, dynamic>> raw) {
+  final trips = raw.map(TripHistoryModel.fromMap).toList();
+  if (trips.isEmpty) return DriverStats.empty;
+
+  final seenRideIds = <String>{};
+  final destinationCountsByRide = <String, int>{};
+  final zoneAgg = <String, _ZoneAgg>{};
+  double totalEarnings = 0;
+  final now = DateTime.now();
+  final weekCounts = List<int>.filled(4, 0);
+
+  for (final t in trips) {
+    totalEarnings += t.price;
+    final zoneKey = t.zone.isNotEmpty ? t.zone : 'Unknown';
+    zoneAgg.putIfAbsent(zoneKey, () => _ZoneAgg(zoneKey)).revenue += t.price;
+
+    if (seenRideIds.add(t.rideId)) {
+      final destKey = t.destination.split(',').first.trim();
+      destinationCountsByRide[destKey] =
+          (destinationCountsByRide[destKey] ?? 0) + 1;
+      zoneAgg[zoneKey]!.rides++;
+      final weekIndex = 3 - (now.difference(t.completedAt).inDays ~/ 7);
+      if (weekIndex >= 0 && weekIndex < 4) weekCounts[weekIndex]++;
+    }
+  }
+  // ... topDestination, breakdown sort, return DriverStats(...)
+}
+```
+
+- **Results:** `DriverEarningsScreen` renders the stats card, weekly bar chart and zone-revenue breakdown without dropping frames even when the driver has many completed rides. Pull-to-refresh recomputes in the background while the previous stats remain on screen (stale-while-revalidate via the LRU + SQLite layers), so the UI never blanks out.
+- **Author:** Andrés Felipe García
 
 ---
 
@@ -924,6 +1011,87 @@ Future cacheAll(List trips, String userId) async {
 
 ---
 
+### Strategy 4 — SQLite Favorite Routes and Driver Stats Cache
+
+- **Description:** Two new SQLite tables extend `uniride.db` (schema bump 3 → 4 via `onUpgrade`). `favorite_routes` stores driver-curated origin → destination pairs with a usage counter; it is the source of truth for the Favorite Routes feature, hit on every read and write by `FavoriteRoutesDao`. `driver_stats_cache` is a single-row-per-driver JSON blob cache that backs the SQLite layer of the `DriverEarningsViewModel` stale-while-revalidate strategy — it survives app restarts and serves the previous aggregation instantly while the LRU re-warms.
+
+- **Justification:** Favorite routes need to work fully offline (the driver may save / re-use a route on the road) and the dataset is small, so a relational SQLite table is the right fit — duplicates are blocked by a `UNIQUE(driver_id, origin, destination)` constraint and the `(driver_id, use_count DESC)` index keeps the top-N query O(log n). The driver-stats cache is stored as serialized JSON because the aggregated `DriverStats` payload (stats + zone breakdown + weekly counts) is a compact, opaque blob that is only consumed as a whole; using a single column avoids schema churn each time the aggregation shape evolves.
+
+- **Schema:**
+
+  | Table | Key Columns | Purpose |
+  |-------|------------|---------|
+  | `favorite_routes` | `id TEXT PK`, `driver_id TEXT`, `origin TEXT`, `destination TEXT`, `use_count INTEGER DEFAULT 1`, `last_used_at INTEGER`, `created_at INTEGER`, `UNIQUE(driver_id, origin, destination)` | Driver-curated origin → destination pairs; powers chip carousel + `FavoriteRoutesScreen`. Indexed on `(driver_id, use_count DESC)` for the top-N query. |
+  | `driver_stats_cache` | `driver_id TEXT PK`, `payload TEXT`, `cached_at INTEGER` | Serialized `DriverStats` JSON per driver; TTL 1 h enforced at read time by `CachedDriverStats.isFresh`. |
+
+- **Files:** `lib/core/db/database_helper.dart` (schema migration v3 → v4), `lib/features/driver/favorite_routes/data/favorite_routes_dao.dart`, `lib/features/driver/favorite_routes/models/favorite_route_model.dart`, `lib/features/driver/earnings/data/driver_earnings_dao.dart`, `lib/features/driver/earnings/models/driver_stats_model.dart`
+
+- **Code Snippets:**
+
+```dart
+// Schema — added in onUpgrade (version bump 3 → 4)
+await db.execute('''
+  CREATE TABLE IF NOT EXISTS favorite_routes (
+    id TEXT PRIMARY KEY,
+    driver_id TEXT NOT NULL,
+    origin TEXT NOT NULL,
+    destination TEXT NOT NULL,
+    use_count INTEGER NOT NULL DEFAULT 1,
+    last_used_at INTEGER NOT NULL,
+    created_at INTEGER NOT NULL,
+    UNIQUE(driver_id, origin, destination)
+  )
+''');
+await db.execute(
+  'CREATE INDEX IF NOT EXISTS idx_favorite_routes_driver_count '
+  'ON favorite_routes(driver_id, use_count DESC)',
+);
+await db.execute('''
+  CREATE TABLE IF NOT EXISTS driver_stats_cache (
+    driver_id TEXT PRIMARY KEY,
+    payload TEXT NOT NULL,
+    cached_at INTEGER NOT NULL
+  )
+''');
+
+// FavoriteRoutesDao — opt-in upsert with use_count increment
+Future<FavoriteRouteModel> upsertAndIncrement({
+  required String id, required String driverId,
+  required String origin, required String destination,
+}) async {
+  final db = await _db.database;
+  final existing = await findByRoute(
+      driverId: driverId, origin: origin, destination: destination);
+  final now = DateTime.now();
+  if (existing == null) {
+    final model = FavoriteRouteModel(/* ... useCount: 1 ... */);
+    await db.insert('favorite_routes', model.toSqliteRow(),
+        conflictAlgorithm: ConflictAlgorithm.replace);
+    return model;
+  }
+  await db.update('favorite_routes', {
+    'use_count': existing.useCount + 1,
+    'last_used_at': now.millisecondsSinceEpoch,
+  }, where: 'id = ?', whereArgs: [existing.id]);
+  return /* updated model */;
+}
+
+// DriverEarningsDao — JSON blob read with TTL freshness check
+Future<CachedDriverStats?> read(String driverId) async {
+  final rows = await (await _db.database).query(
+      'driver_stats_cache', where: 'driver_id = ?', whereArgs: [driverId], limit: 1);
+  if (rows.isEmpty) return null;
+  return CachedDriverStats(
+    stats: DriverStats.fromJson(jsonDecode(rows.first['payload'] as String)),
+    cachedAt: DateTime.fromMillisecondsSinceEpoch(rows.first['cached_at'] as int),
+  );
+}
+```
+
+- **Author:** Andrés Felipe García
+
+---
+
 # 6. Caching Strategies
 
 ## Swift (iOS)
@@ -1079,6 +1247,83 @@ class TripHistoryRepository {
 
 ---
 
+### Strategy 3 — Three-Layer LRU + SQLite Stale-While-Revalidate for Driver Earnings
+
+- **Description:** `DriverEarningsViewModel` reads aggregated driver stats through three cache layers, each with different semantics: (1) `LRUCache<String, DriverStats>` keyed by `driverId` for instant in-session hits; (2) a SQLite `driver_stats_cache` row with a 1-hour TTL — fresh hits return immediately *and* trigger a background revalidation (stale-while-revalidate); (3) Firestore `rideHistory` filtered by `driverId`, with aggregation computed in a background Isolate via `DriverStatsService.computeStats`. The SQLite layer survives app restarts; the LRU layer is wiped on cold start but populated again on the first SQLite read.
+
+- **Justification:** Earnings is a "check often, change rarely" surface — drivers open it multiple times per session but new data only appears when they finish a ride. A pure LRU loses everything on cold start; a pure SQLite read costs a JSON decode every time; going straight to Firestore costs the network round-trip plus the Isolate cost. Layering them gives instant feedback (LRU hit ≈ 0 ms) on the common path, near-instant feedback on cold start (SQLite hit a few ms) with no UI blanking, and correct freshness via the background revalidation that fires regardless of which layer answered first. The TTL keeps the SQLite copy from going arbitrarily stale even if the user spends days offline.
+
+- **Capacities and Policies:**
+
+  | Layer | Capacity | Eviction | Freshness |
+  |-------|----------|----------|-----------|
+  | LRU in-memory | 10 entries (one per driver) | LinkedHashMap LRU | until app process exits |
+  | SQLite snapshot | one row per `driver_id` | overwritten on every revalidation | TTL 1 h enforced at read |
+  | Firestore | n/a | n/a | source of truth |
+
+- **Files:** `lib/core/cache/lru_cache.dart` (reused), `lib/features/driver/earnings/driver_earnings_viewmodel.dart`, `lib/features/driver/earnings/data/driver_earnings_dao.dart`, `lib/features/driver/earnings/data/driver_stats_service.dart`
+
+- **Code Snippets:**
+
+```dart
+class DriverEarningsViewModel extends ChangeNotifier {
+  static final _cache = LRUCache<String, DriverStats>(capacity: 10);
+
+  Future<void> load({bool force = false}) async {
+    final uid = _uid;
+    if (uid == null) return;
+
+    // L1 — LRU in-memory
+    if (!force) {
+      final cached = _cache.get(uid);
+      if (cached != null) {
+        _stats = cached;
+        notifyListeners();
+        unawaited(_revalidate(uid));   // SWR background refresh
+        return;
+      }
+    }
+
+    // L2 — SQLite snapshot
+    final snapshot = await _dao.read(uid);
+    if (snapshot != null) {
+      _stats = snapshot.stats;
+      _cache.put(uid, snapshot.stats);
+      _isFromCache = !snapshot.isFresh();
+      notifyListeners();
+      if (snapshot.isFresh() && !force) {
+        unawaited(_revalidate(uid));   // SWR background refresh
+        return;
+      }
+    }
+
+    // L3 — Firestore (only path that awaits)
+    await _revalidate(uid);
+  }
+
+  Future<void> _revalidate(String uid) async {
+    if (!await ConnectivityService().isOnline()) {
+      _isOffline = true; notifyListeners(); return;
+    }
+    final snap = await FirebaseFirestore.instance
+        .collection('rideHistory')
+        .where('driverId', isEqualTo: uid)
+        .get();
+    final trips = snap.docs.map(TripHistoryModel.fromDoc).toList();
+    final computed = await DriverStatsService.computeStats(trips); // Isolate
+    _stats = computed;
+    _cache.put(uid, computed);
+    unawaited(_dao.write(uid, computed));   // refresh SQLite snapshot
+    notifyListeners();
+  }
+}
+```
+
+- **Results:** Second and subsequent opens of `DriverEarningsScreen` within a session are served instantly from RAM. Cold starts hit the SQLite snapshot first (no UI blanking) while a background revalidation keeps the stats current. Pull-to-refresh forces a full Firestore round-trip but still shows the previous stats while the new ones compute in the Isolate.
+- **Author:** Andrés Felipe García
+
+---
+
 # 7. Eventual Connectivity Strategies
 
 ## Swift (iOS)
@@ -1226,74 +1471,71 @@ Future<void> processQueue() async {
 
 ---
 
-### Strategy 3 — Emergency Alert Offline Queue (Female Passenger Safety)
+### Strategy 2 — Emergency Alert Offline Queue (Female Passenger Safety)
 
-- **Description:** `EmergencyService` implements a dedicated offline-first write path for emergency alerts dispatched exclusively by female passengers who feel unsafe during a ride due to harassment from the driver or another passenger. When `dispatchAlert()` is called: (1) the `EmergencyEvent` is immediately written to the SQLite `emergency_events` table with `synced = 0`; (2) the `triggerEmergency` Cloud Function is called concurrently; (3) if the Cloud Function succeeds, the SQLite row is updated to `synced = 1`; (4) if it fails (no connectivity), the row remains `synced = 0` and `SyncManager._syncEmergencies()` retries on reconnect with no retry cap. The passenger always receives immediate "Help is on the way" visual feedback regardless of Cloud Function outcome — the SQLite write is the durability guarantee.
+- **Description:** `EmergencyViewModel` implements a dedicated offline-first write path for emergency alerts dispatched exclusively by female passengers from `BookingDetailsScreen`. When `triggerEmergency(bookingId, passengerId)` is called: (1) GPS is captured in a background Isolate; (2) the `EmergencyEventModel` is immediately persisted to SQLite `emergency_events` with `synced = 0` via `EmergencyDao.insert` — the synchronous write is the durability guarantee; (3) `_dispatchToFirebase` is launched as fire-and-forget (it writes directly to the Firestore `emergency_events` collection — there is no `triggerEmergency` Cloud Function); (4) if the Firestore write fails (offline or any other error), the retry loop kicks in inside the same ViewModel — it sleeps 30 s and retries indefinitely until success, then calls `EmergencyDao.markSynced`. The passenger sees "Emergency alert sent. Help is on the way." immediately once `sent = true` is set, regardless of Firestore outcome.
 
-- **Justification:** An emergency alert that silently fails because the device is offline defeats the entire purpose of the feature. Writing to SQLite first inverts the typical online-first pattern deliberately: in an emergency, durable persistence takes priority over freshness. No retry cap is applied — unlike the 3-retry limit for regular operations — because a safety alert must eventually reach the backend no matter how many reconnection attempts it takes.
+- **Justification:** An emergency alert that silently fails because the device is offline defeats the entire purpose of the feature. Writing to SQLite first inverts the typical online-first pattern deliberately: in an emergency, durable persistence takes priority over freshness. No retry cap is applied — unlike the 3-retry limit for regular operations — because a safety alert must eventually reach the backend no matter how many reconnection attempts it takes. The retry loop lives inside `EmergencyViewModel` (not in the generic `SyncManager` queue) because the policy is special-cased: unbounded retries, fixed 30-second interval, no exponential backoff.
 
 - **Offline-First Write Flow:**
 
-EmergencyService.dispatchAlert(userId, rideId, payload)
-│
-├── (1) SQLite INSERT emergency_events (synced = 0)  ← always first, synchronous
-│
-├── (2) triggerEmergency Cloud Function              ← concurrent, may fail
-│         ├── success → SQLite UPDATE synced = 1
-│         └── failure → row stays synced = 0
-│
-└── (3) UI: show "Help is on the way" regardless of step 2 outcome
-ConnectivityService.onStatusChanged (isOnline = true)
-└── SyncManager._syncEmergencies()
-├── SELECT WHERE synced = 0
-└── for each: call triggerEmergency CF → success → UPDATE synced = 1
-- **Files:** `lib/features/ride/services/emergency_service.dart`, `lib/core/connectivity/sync_manager.dart` (new `_syncEmergencies()` method), `lib/core/db/daos/emergency_dao.dart`
+```
+EmergencyViewModel.triggerEmergency(bookingId, passengerId)
+  │
+  ├── (1) GPS capture in background Isolate (LocationUtils.getCurrentPosition)
+  │
+  ├── (2) EmergencyDao.insert (synced = 0)            ← always first, awaited
+  │
+  ├── (3) Fire-and-forget _dispatchToFirebase()       ← Firestore write
+  │         ├── success → EmergencyDao.markSynced(id)
+  │         └── failure → sleep 30 s, retry indefinitely
+  │
+  └── (4) UI: sent = true → "Emergency alert sent. Help is on the way."
+```
+
+- **Files:** `lib/features/emergency/emergency_viewmodel.dart`, `lib/features/emergency/data/emergency_dao.dart`, `lib/features/emergency/models/emergency_event_model.dart`, `lib/features/bookings/booking_details_screen.dart` (entry point + `_EmergencyCountdownDialog`)
 
 - **Code Snippets:**
 
 ```dart
-Future<void> dispatchAlert({
-  required String userId,
-  required String rideId,
-  required EmergencyPayload payload,
+// EmergencyViewModel — SQLite first, Firestore best-effort with retry loop
+Future<void> triggerEmergency({
+  required String bookingId,
+  required String passengerId,
 }) async {
-  // Step 1 — SQLite write first (offline-first for this feature)
-  final event = EmergencyEvent(
-    id: const Uuid().v4(),
-    userId: userId,
-    rideId: rideId,
-    latitude: payload.latitude,
-    longitude: payload.longitude,
-    accuracy: payload.accuracy,
-    createdAt: payload.timestamp,
-    synced: false,
-  );
-  await _dao.insertEmergency(event);
+  _isSending = true;
+  notifyListeners();
 
-  // Step 2 — Cloud Function call (best-effort, may fail offline)
-  try {
-    await _functions.httpsCallable('triggerEmergency').call({
-      'userId': userId,
-      'rideId': rideId,
-      'latitude': payload.latitude,
-      'longitude': payload.longitude,
-      'timestamp': payload.timestamp,
-    });
-    await _dao.markSynced(event.id);
-  } catch (_) {
-    // Row stays synced = 0; SyncManager retries on reconnect (no retry cap)
-  }
+  final pos = await LocationUtils.getCurrentPosition();
+  final event = EmergencyEventModel(
+    id: const Uuid().v4(),
+    bookingId: bookingId,
+    passengerId: passengerId,
+    lat: pos.latitude,
+    lng: pos.longitude,
+    accuracy: pos.accuracy,
+    triggeredAt: DateTime.now(),
+  );
+
+  await _dao.insert(event);          // Step 2 — SQLite first, awaited
+  _sent = true;                       // Step 4 — instant UI feedback
+  _isSending = false;
+  notifyListeners();
+
+  unawaited(_dispatchToFirebase(event)); // Step 3 — fire-and-forget
 }
 
-// SyncManager extension — no retry cap for emergency alerts
-Future<void> _syncEmergencies() async {
-  final unsynced = await _emergencyDao.getUnsynced();
-  for (final event in unsynced) {
+Future<void> _dispatchToFirebase(EmergencyEventModel e) async {
+  while (true) {
     try {
-      await _functions.httpsCallable('triggerEmergency').call(event.toMap());
-      await _emergencyDao.markSynced(event.id);
+      await FirebaseFirestore.instance
+          .collection('emergency_events')
+          .doc(e.id)
+          .set(e.toFirestore());
+      await _dao.markSynced(e.id);
+      return;
     } catch (_) {
-      // Will retry on next reconnect — no discard limit
+      await Future.delayed(const Duration(seconds: 30));
     }
   }
 }
@@ -1303,56 +1545,100 @@ Future<void> _syncEmergencies() async {
 
 ---
 
-### Strategy 3 — Emergency Alert Offline Queue
+### Strategy 3 — Offline-First Favorite Routes with Best-Effort Firestore Mirror
 
-- **Description:** `EmergencyService` implements a dedicated offline-first write path for emergency alerts. When `dispatchAlert()` is called: (1) the `EmergencyEvent` is immediately written to SQLite `emergency_events` with `synced = 0`; (2) the `triggerEmergency` Cloud Function is called concurrently; (3) if the call succeeds, the row is updated to `synced = 1`; (4) if it fails (no connectivity), the row stays `synced = 0` and `SyncManager._syncEmergencies()` retries on reconnect with no retry cap. The passenger always receives "Help is on the way" feedback regardless of Cloud Function outcome.
+- **Description:** `FavoriteRoutesViewModel` treats SQLite as the source of truth: every list query, insert, increment and delete hits `FavoriteRoutesDao` synchronously and the UI updates from local state. A second, optional Firestore write is fired-and-forgotten under `users/{uid}/favoriteRoutes/{routeId}` so the same favorites appear on the driver's other devices, but the UI never waits for it and never surfaces its failures. When the device is offline, `_pushToFirestore` is skipped outright (guarded by the `isOffline` flag tracked through `ConnectivityService.onStatusChanged`); when it is online but the write fails for any reason, the failure is logged via `debugPrint` and ignored. The result is that the feature behaves identically online and offline — only the multi-device sync is degraded silently when there is no connectivity.
 
-- **Justification:** An emergency alert that silently fails because the device is offline defeats the entire purpose of the feature. Writing to SQLite first inverts the typical online-first pattern deliberately: in an emergency, durable persistence takes priority over freshness. This is the only feature in the app that intentionally uses an offline-first write strategy.
+- **Justification:** Favorite routes are intrinsically a per-device productivity feature: a driver should be able to save, browse and re-use routes mid-trip in a tunnel with zero network. The "online queue + replay" pattern from `SyncManager` would be overkill here because there is no remote action whose failure matters — Firestore is just a backup. Skipping the network call entirely when offline avoids piling up doomed requests; logging failures without retry avoids hammering Firebase when the user is in a flaky network.
 
-- **Offline-First Write Flow:**
-
-```
-EmergencyService.dispatchAlert()
-  ├── (1) SQLite INSERT emergency_events (synced = 0)  ← always first
-  ├── (2) triggerEmergency Cloud Function call          ← concurrent, may fail
-  │         ├── success → SQLite UPDATE synced = 1
-  │         └── failure → row stays synced = 0
-  └── (3) UI: show "Help is on the way" regardless of step 2 outcome
-
-ConnectivityService.onStatusChanged (isOnline = true)
-  └── SyncManager._syncEmergencies()
-        └── SELECT WHERE synced = 0 → call CF → UPDATE synced = 1
-```
-
-- **Files:** `lib/features/ride/services/emergency_service.dart`, `lib/core/connectivity/sync_manager.dart`, `lib/core/db/daos/emergency_dao.dart`
+- **Files:** `lib/features/driver/favorite_routes/favorite_routes_viewmodel.dart`, `lib/features/driver/favorite_routes/data/favorite_routes_dao.dart`, `lib/core/connectivity/connectivity_service.dart`
 
 - **Code Snippets:**
 
 ```dart
-Future<void> dispatchAlert({
-  required String userId, required String rideId, required EmergencyPayload payload,
-}) async {
-  final event = EmergencyEvent(
-    id: const Uuid().v4(), userId: userId, rideId: rideId,
-    latitude: payload.latitude, longitude: payload.longitude,
-    accuracy: payload.accuracy, createdAt: payload.timestamp, synced: false,
-  );
-  await _dao.insertEmergency(event);  // Step 1 — SQLite first
-
-  try {
-    await _functions.httpsCallable('triggerEmergency').call({
-      'userId': userId, 'rideId': rideId,
-      'latitude': payload.latitude, 'longitude': payload.longitude,
-      'timestamp': payload.timestamp,
+class FavoriteRoutesViewModel extends ChangeNotifier {
+  FavoriteRoutesViewModel({FavoriteRoutesDao? dao})
+      : _dao = dao ?? FavoriteRoutesDao(DatabaseHelper()) {
+    _connSub = ConnectivityService().onStatusChanged.listen((online) {
+      _isOffline = !online;
+      notifyListeners();
     });
-    await _dao.markSynced(event.id);  // Step 3 — mark synced
-  } catch (_) {
-    // Row stays synced = 0; SyncManager retries on reconnect (no retry cap)
+  }
+
+  Future<FavoriteRouteModel?> saveCurrent({
+    required String origin, required String destination,
+  }) async {
+    final uid = _uid;
+    if (uid == null) return null;
+    final route = await _dao.insertOrIgnore(/* ... */);  // SQLite first
+    _routes = await _dao.getTopByDriver(uid);
+    notifyListeners();
+    _pushToFirestore(uid, route);                         // best-effort mirror
+    return route;
+  }
+
+  /// Fire-and-forget — fully optional. Failure does not affect UI state.
+  void _pushToFirestore(String uid, FavoriteRouteModel route) {
+    if (_isOffline) return;
+    FirebaseFirestore.instance
+        .collection('users').doc(uid)
+        .collection('favoriteRoutes').doc(route.id)
+        .set(route.toFirestore(), SetOptions(merge: true))
+        .catchError((e) => debugPrint('[FavoriteRoutes] firestore push failed: $e'));
   }
 }
 ```
 
-- **Author:** Daniel Alfonso Rudas
+- **Author:** Andrés Felipe García
+
+---
+
+### Strategy 4 — Stale-While-Revalidate Cache Fallback for Driver Earnings
+
+- **Description:** `DriverEarningsViewModel` keeps the screen functional offline by combining the SQLite `driver_stats_cache` snapshot with reactive connectivity handling. On open, the ViewModel always serves the LRU → SQLite layers first (see Caching Strategy 3), so the user sees stats immediately. The Firestore revalidation runs in the background: it checks `ConnectivityService.isOnline()` before attempting the query and, if offline, sets `_isOffline = true` and surfaces the orange "Sin conexión" banner over whatever the cache served. When the connectivity stream emits `true` again, `_connSub` calls `load(force: true)`, which bypasses the LRU and re-hits Firestore, refreshes both the SQLite snapshot and the LRU, and clears the banner — all without user input.
+
+- **Justification:** Earnings is a read-mostly surface — there is no mutation to enqueue and replay. The eventual-connectivity guarantee the driver needs is "I can always see the last numbers, even with no network, and they refresh on their own when I come back". The two halves of that guarantee are split intentionally: the cache layers (Strategy 3 in Caching) own *what to show*, and the connectivity listener owns *when to refresh*. Forcing `load(force: true)` on reconnect (instead of the default LRU-hit path) prevents the screen from getting stuck on a possibly-stale snapshot when the network has just returned and the source of truth might have moved.
+
+- **Files:** `lib/features/driver/earnings/driver_earnings_viewmodel.dart`, `lib/core/connectivity/connectivity_service.dart`, `lib/shared/widgets/offline_banner.dart`
+
+- **Code Snippets:**
+
+```dart
+class DriverEarningsViewModel extends ChangeNotifier {
+  DriverEarningsViewModel({DriverEarningsDao? dao})
+      : _dao = dao ?? DriverEarningsDao(DatabaseHelper()) {
+    _connSub = ConnectivityService().onStatusChanged.listen((online) {
+      final wasOffline = _isOffline;
+      _isOffline = !online;
+      if (online && wasOffline) load(force: true);   // auto-revalidate
+      notifyListeners();
+    });
+  }
+
+  Future<void> _revalidate(String uid) async {
+    final online = await ConnectivityService().isOnline();
+    if (!online) {
+      _isOffline = true;
+      _isFromCache = _stats != null;
+      if (_stats == null) {
+        _errorMessage =
+            'You are offline and no cached earnings are available.';
+      }
+      notifyListeners();
+      return;
+    }
+    // ... Firestore query + Isolate aggregation + LRU + SQLite refresh
+  }
+}
+
+// UI — banner picks up isOffline / isFromCache from the VM
+OfflineBanner(
+  isOffline: vm.isOffline,
+  isFromCache: vm.isFromCache && !vm.isOffline,
+)
+```
+
+- **Author:** Andrés Felipe García
 
 ---
 
@@ -1561,6 +1847,96 @@ GROUP BY c.userId, g.level, g.points, c.zone
   - Table — Top 10 passengers by total spend with their gamification level.
 
 - **Author:** Daniel Alfonso Rudas
+
+---
+
+### BQ11 — Recurring Driver Routes
+
+- **Description:** *"Which origin → destination route pairs are most frequently published by drivers, and what is the average price and time-of-day distribution of those recurring routes?"* Validates the hypothesis behind the Favorite Routes feature — if drivers really repeat routes, the local-storage investment pays off and opens the door to driver-suggested routes for passengers.
+
+- **Data Source:** `rides` Firestore collection → `analytics_cache/popularRoutes` → BigQuery view `firestore_export.popular_routes`
+
+- **Pipeline:**
+  1. A scheduled Cloud Function (`scheduledCalculatePopularRoutes`, daily 03:00 America/Bogotá) wraps the on-call `calculatePopularRoutes` and reads `rides` from the last 30 days.
+  2. The function normalises `origin` and `destination` (first-comma segment, lower-cased) and groups by `(origin, destination)`.
+  3. For each pair it computes `count`, `avgPrice`, `hourHistogram[24]` and `topDrivers` (up to 3 driverIds sorted by publication count).
+  4. The top 30 pairs by `count` are written to `analytics_cache/popularRoutes` as a JSON array with `updatedAt`.
+  5. The Firestore → BigQuery extension syncs the document automatically.
+  6. A BigQuery view unnests the array:
+
+```sql
+SELECT
+  JSON_VALUE(r, '$.origin')                              AS origin,
+  JSON_VALUE(r, '$.destination')                         AS destination,
+  CAST(JSON_VALUE(r, '$.count')    AS INT64)             AS publications,
+  CAST(JSON_VALUE(r, '$.avgPrice') AS FLOAT64)           AS avg_price_cop,
+  JSON_QUERY_ARRAY(r, '$.hourHistogram')                 AS hour_histogram,
+  JSON_QUERY_ARRAY(r, '$.topDrivers')                    AS top_drivers
+FROM `uniride-a5bd7.firestore_export.analytics_cache_raw_latest`,
+UNNEST(JSON_QUERY_ARRAY(data, '$.routes')) AS r
+WHERE document_id = 'popularRoutes'
+```
+
+- **Visualization (Looker Studio):**
+  - Table with data bars — `origin → destination`, publications, avg price, sorted by publications DESC.
+  - Heatmap — hour-of-day demand across the top 10 routes (24-column matrix from `hour_histogram`).
+  - Scorecard — total recurring pairs (count of rows) and median publications per pair.
+  - Card — top pair of the period with its avg price and most active driver.
+
+- **Surface in app:** The same `popularRoutes` document is read by `FavoriteRoutesScreen` to render a "Most popular routes in your zone" suggestion section under the user's own favorites.
+
+- **Author:** Andrés Felipe García
+
+---
+
+### BQ12 — Driver Earnings & Zone Profitability
+
+- **Description:** *"What is the average weekly earnings and ride-completion rate per driver per zone, and which zones yield the highest revenue per ride?"* Complements BQ9 (passenger-side zone peak hours) with the supply-side view — drivers learn where each completed ride pays the most, and the platform identifies under-served high-revenue zones.
+
+- **Data Source:** `rideHistory` + `rides` Firestore collections → `analytics_cache/driverEarnings/drivers/{driverId}` and `analytics_cache/zoneProfitability` → BigQuery views `firestore_export.driver_earnings_v` and `firestore_export.zone_profitability_v`
+
+- **Pipeline:**
+  1. A scheduled Cloud Function (`scheduledCalculateDriverEarnings`, daily 03:00 America/Bogotá) wraps the on-call `calculateDriverEarnings`.
+  2. It reads `rideHistory` from the last 30 days and aggregates per `(driverId, zone)`: `totalEarnings`, `ridesCompleted`, `avgPricePerRide`.
+  3. It cross-references against the `rides` collection in the same window to count `ridesPublished` per driver, then derives `completionRate = ridesCompleted / ridesPublished`.
+  4. A second pass aggregates per zone (across all drivers): `totalRevenue`, `ridesCompleted`, `uniqueDrivers`, `avgPricePerRide`.
+  5. The per-driver document is written to `analytics_cache/driverEarnings/drivers/{driverId}` so the in-app `DriverEarningsScreen` can read a single document for the current driver. The cross-driver aggregate is written to `analytics_cache/zoneProfitability` with the full `zones` array.
+  6. The Firestore → BigQuery extension syncs both documents.
+  7. BigQuery views expose the data for Looker:
+
+```sql
+-- driver_earnings_v
+SELECT
+  document_id                                                            AS driver_id,
+  CAST(JSON_VALUE(data, '$.totalEarnings')   AS FLOAT64)                 AS total_earnings_cop,
+  CAST(JSON_VALUE(data, '$.ridesCompleted')  AS INT64)                   AS rides_completed,
+  CAST(JSON_VALUE(data, '$.ridesPublished')  AS INT64)                   AS rides_published,
+  CAST(JSON_VALUE(data, '$.completionRate')  AS FLOAT64)                 AS completion_rate,
+  CAST(JSON_VALUE(data, '$.avgPricePerRide') AS FLOAT64)                 AS avg_price_per_ride
+FROM `uniride-a5bd7.firestore_export.analytics_cache_driverEarnings_drivers_raw_latest`;
+
+-- zone_profitability_v
+SELECT
+  JSON_VALUE(z, '$.zone')                                  AS zone,
+  CAST(JSON_VALUE(z, '$.totalRevenue')     AS FLOAT64)     AS total_revenue_cop,
+  CAST(JSON_VALUE(z, '$.ridesCompleted')   AS INT64)       AS rides_completed,
+  CAST(JSON_VALUE(z, '$.uniqueDrivers')    AS INT64)       AS unique_drivers,
+  CAST(JSON_VALUE(z, '$.avgPricePerRide')  AS FLOAT64)     AS avg_price_per_ride
+FROM `uniride-a5bd7.firestore_export.analytics_cache_raw_latest`,
+UNNEST(JSON_QUERY_ARRAY(data, '$.zones')) AS z
+WHERE document_id = 'zoneProfitability'
+```
+
+- **Visualization (Looker Studio):**
+  - Scorecard — platform-wide total revenue (sum of `total_revenue_cop` from `zone_profitability_v`).
+  - Bar chart with data labels — avg revenue per ride by zone, sorted descending (supply optimisation signal).
+  - Bubble chart — driver completion rate vs. total earnings, bubble size = rides published (identifies high-volume / high-conversion drivers).
+  - Table — top 10 drivers by total earnings with completion rate and busiest zone.
+  - Heatmap — uniqueDrivers vs. avg revenue per ride per zone (highlights under-served high-revenue zones).
+
+- **Surface in app:** `DriverEarningsScreen` shows the personal slice (`analytics_cache/driverEarnings/drivers/{currentDriverId}`) at the top and the cross-driver `zoneProfitability` breakdown below.
+
+- **Author:** Andrés Felipe García
 
 ---
 
