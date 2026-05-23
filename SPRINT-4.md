@@ -1835,8 +1835,8 @@ Session duration: **40.9 s** · Total Flutter frames captured: **2214** · Displ
 
 | Phase | Time | vs Frame 1411 (before) |
 |-------|------|------------------------|
-| Build (UI) | 153.73 ms | +65.52 ms ⚠️ (see interpretation) |
-| **Raster** | **9.45 ms** | **−26.28 ms** (**−74 %**) ✅ |
+| Build (UI) | 153.73 ms | +65.52 ms (see interpretation) |
+| **Raster** | **9.45 ms** | **−26.28 ms** (**−74 %**) |
 | Total | 163.19 ms | +39.24 ms |
 
 <p align="center">
