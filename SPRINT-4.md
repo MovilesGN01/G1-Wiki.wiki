@@ -1697,7 +1697,7 @@ private struct RideCard: View {
 ## Flutter (Android)
 
 
-**Traces repository:** [Link](https://drive.google.com/drive/folders/1wig-eauT_CFsMC17a0HplYQiEaeZmzRI?usp=sharing) — contains the full DevTools session recordings (`before_complete_trace.mov`, `after_complete_trace.mov`), the Performance Overlay captures taken on the physical device (Samsung SM-M315F, Android 12), and the worst-frame Frame Analysis screenshots for both profiling sessions.
+**Traces repository:** [Link](https://drive.google.com/drive/folders/1wig-eauT_CFsMC17a0HplYQiEaeZmzRI?usp=sharing) — contains the full DevTools session recordings (`before_complete_trace.mov`, `after_complete_trace.mov`), the Performance Overlay captures taken on the physical device (Samsung, Android 12), and the worst-frame Frame Analysis screenshots for both profiling sessions.
 
 ### Profile 1 — Paint / Raster Bottleneck on HomeScreen
 
