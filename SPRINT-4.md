@@ -14,7 +14,7 @@
 > Due to Apple Developer Program signing restrictions, a distributable .ipa file is not included. The project has been delivered via source code in this repository.
 >
 > **How to review:**
-> * The stable version is available in the [Latest Release](https://github.com/MovilesGN01/GN1-Swift/releases/tag/1.0.0).
+> * The stable version is available in the [Latest Release](https://github.com/MovilesGN01/GN1-Swift/releases/tag/4.0).
 > * The application can be executed directly from Xcode using any iOS Simulator.
 > * I am available for a live demo or to provide a screen recording if a functional validation is required.
 
