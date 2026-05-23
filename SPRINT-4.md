@@ -2310,7 +2310,7 @@ LazyVStack(spacing: 16) {
 .stroke(Color.primaryBrand, lineWidth: isCurrentUser ? 1 : 0)
 ```
 
-- **Result:** No quantifiable improvement was measured at the current list size. The optimization follows the course principle of avoiding overdraw — removing unnecessary GPU draw calls improves rendering budget even when the individual impact is sub-perceptual. The benefit scales linearly with the number of rows rendered per frame.
+- **Result:** No quantifiable improvement was measured at the current list size. The optimization follows the course principle of avoiding overdraw, removing unnecessary GPU draw calls improves rendering budget even when the individual impact is sub-perceptual. The benefit scales linearly with the number of rows rendered per frame.
 - **Files:** `GN1Swift/Components/LeaderboardRowView.swift`
 - **Author:** Juan Sebastian Ojeda
 
@@ -2346,7 +2346,7 @@ ZStack {
 .drawingGroup()
 ```
 
-- **Result:** No quantifiable improvement was measured at the current badge count. The optimization follows the course principle of improving rendering quality by reducing overdraw — `drawingGroup()` collapses N transparent layers into one opaque texture, reducing the number of GPU compositing operations per badge. The benefit scales with the number of badges and the complexity of each badge's layer stack.
+- **Result:** No quantifiable improvement was measured at the current badge count. The optimization follows the course principle of improving rendering quality by reducing overdraw, `drawingGroup()` collapses N transparent layers into one opaque texture, reducing the number of GPU compositing operations per badge. The benefit scales with the number of badges and the complexity of each badge's layer stack.
 - **Files:** `GN1Swift/Components/BadgeView.swift`
 - **Author:** Juan Sebastian Ojeda
 
