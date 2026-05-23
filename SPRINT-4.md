@@ -2363,3 +2363,12 @@ final barHeights = List<double>.unmodifiable(
 List.generate(4, (i) {
   final barH = barHeights[i]; // O(1) index lookup, no closure
 })
+
+
+
+
+## 10. Ethics video
+
+In this video, we analyze the ethical implications and social impact of our project.
+
+* **Video Link:** [Watch the Ethics Reflection Video](https://canva.link/qwiti3u7ns5yusj)
