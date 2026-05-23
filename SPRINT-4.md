@@ -1694,7 +1694,8 @@ private struct RideCard: View {
 
 ---
 
-## Flutter (Android)
+## Flutter (Dart)
+
 
 **Traces repository:** [Link](https://drive.google.com/drive/folders/1wig-eauT_CFsMC17a0HplYQiEaeZmzRI?usp=sharing) — contains the two raw DevTools timeline JSON exports (`before_dart_devtools_2026-05-22_20_15_36.403.json`, `after_dart_devtools_2026-05-22_20_25_45.732.json`) and the full screen recordings of each session (`before_complete_trace.mov`, `after_complete_trace.mov`). All numbers in this section are computed directly from those JSON traces.
 
@@ -1736,12 +1737,12 @@ Session duration: **76.4 s** · Total Flutter frames captured: **1966** · Displ
 
 <p align="center">
   <em>Screenshot — DevTools <code>Frame Analysis</code> panel for Frame 1411 (before optimization)</em><br>
-  <img src="<img width="2560" height="1664" alt="image" src="https://github.com/user-attachments/assets/05a0f745-4fc8-4772-a883-7a3143b90e6d" />" alt="Frame 1411 before — Build 88.21 ms / Raster 35.73 ms" style="max-width:100%;height:auto;">
+  <img src="https://github.com/user-attachments/assets/05a0f745-4fc8-4772-a883-7a3143b90e6d" alt="Frame 1411 before — Build 88.21 ms / Raster 35.73 ms" style="max-width:100%;height:auto;">
 </p>
 
 <p align="center">
   <em>Screenshot — Performance Overlay on the device (Samsung) during the same session</em><br>
-  <img src="<img width="769" height="1600" alt="image" src="https://github.com/user-attachments/assets/8d39f191-9433-4b37-8633-7dbcc7ac7ed9" />" alt="Performance Overlay on device — before" style="max-width:100%;height:auto;">
+  <img src="https://github.com/user-attachments/assets/8d39f191-9433-4b37-8633-7dbcc7ac7ed9" alt="Performance Overlay on device — before" style="max-width:100%;height:auto;">
 </p>
 
 #### Optimization — `RepaintBoundary` isolation + scoped `Consumer` + granular `context.select`
@@ -1840,12 +1841,12 @@ Session duration: **40.9 s** · Total Flutter frames captured: **2214** · Displ
 
 <p align="center">
   <em>Screenshot — DevTools <code>Frame Analysis</code> panel for Frame 2376 (after optimization)</em><br>
-  <img src="<img width="2560" height="1664" alt="image" src="https://github.com/user-attachments/assets/ccd30416-c692-441e-8615-549ec421eae2" />" alt="Frame 2376 after — Build 153.73 ms but Raster only 9.45 ms" style="max-width:100%;height:auto;">
+  <img src="https://github.com/user-attachments/assets/ccd30416-c692-441e-8615-549ec421eae2" alt="Frame 2376 after — Build 153.73 ms but Raster only 9.45 ms" style="max-width:100%;height:auto;">
 </p>
 
 <p align="center">
   <em>Screenshot — Performance Overlay on the device after the optimization</em><br>
-  <img src="<img width="1080" height="2288" alt="image" src="https://github.com/user-attachments/assets/19916af3-386c-4aed-8d29-d0885c3dde61" />" alt="Performance Overlay on device — after" style="max-width:100%;height:auto;">
+  <img src="https://github.com/user-attachments/assets/19916af3-386c-4aed-8d29-d0885c3dde61" alt="Performance Overlay on device — after" style="max-width:100%;height:auto;">
 </p>
 
 #### Interpretation
@@ -1868,6 +1869,7 @@ This is a textbook Flutter micro-optimization recommended directly by the Flutte
 
 - **Files:** `lib/features/home/home_screen.dart`
 - **Author:** Andres Felipe Garcia
+
 
 
 ### Profile 1 — Flutter DevTools Performance (Widget Rebuild Tracker)
